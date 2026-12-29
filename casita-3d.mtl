@@ -1,0 +1,46 @@
+# Casita 3D Architectural Materials (Metric)
+newmtl wall_white
+Kd 0.94 0.93 0.91
+Ka 0.2 0.2 0.2
+
+newmtl wall_gray
+Kd 0.62 0.64 0.65
+Ka 0.15 0.15 0.15
+
+newmtl bath_tile
+Kd 0.90 0.87 0.82
+Ka 0.2 0.2 0.2
+
+newmtl floor_ceramic
+Kd 0.78 0.75 0.70
+Ka 0.2 0.2 0.2
+
+newmtl threshold_black
+Kd 0.10 0.10 0.11
+
+newmtl aluminum
+Kd 0.75 0.77 0.79
+
+newmtl glass_clear
+Kd 0.75 0.88 0.95
+d 0.35
+
+newmtl glass_pink
+Kd 0.82 0.45 0.72
+d 0.45
+
+newmtl glass_green
+Kd 0.25 0.65 0.58
+d 0.38
+
+newmtl wood_white
+Kd 0.95 0.95 0.94
+
+newmtl wood_brown
+Kd 0.46 0.31 0.20
+
+newmtl appliance_white
+Kd 0.93 0.93 0.91
+
+newmtl steel_dark
+Kd 0.22 0.24 0.26
