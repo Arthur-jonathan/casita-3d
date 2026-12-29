@@ -901,14 +901,17 @@
 
     const gWalls = new THREE.Group();
     const gRoof = new THREE.Group();
+    const gGarage = new THREE.Group();
     const gFixedBath = new THREE.Group();
     gDynamicFurn = new THREE.Group();
     const gElec = new THREE.Group();
     const gLabels = new THREE.Group();
-    root.add(gWalls, gRoof, gFixedBath, gDynamicFurn, gElec, gLabels);
+    root.add(gWalls, gRoof, gGarage, gFixedBath, gDynamicFurn, gElec, gLabels);
 
-    const site = new THREE.Mesh(new THREE.PlaneGeometry(26, 30), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.95 }));
-    site.rotation.x = -Math.PI / 2; site.position.set(2.6, -0.11, 6.8); site.receiveShadow = true;
+    // Lower site plane to ground/garage floor level (y = -2.65 m)
+    const GH = 2.65; // Garage floor-to-slab height (underneath the house!)
+    const site = new THREE.Mesh(new THREE.PlaneGeometry(28, 32), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.95 }));
+    site.rotation.x = -Math.PI / 2; site.position.set(2.6, -GH - 0.06, 6.8); site.receiveShadow = true;
     root.add(site);
 
     function addFloorRect(x, z, w, d) {
@@ -941,26 +944,57 @@
     const matMuro = new THREE.MeshStandardMaterial({ color: 0xd6d3cd, roughness: 0.92 });
     addBox(gWalls, matMuro, 5.24, 0, 4.56, T, 2.35, 2.27);
     addBox(gWalls, matMuro, 5.24, 0, 6.68, 0.47, 2.35, T);
-    addBox(gWalls, matMuro, 5.56, 0, 6.68, T, 2.55, 4.14);
+    addBox(gWalls, matMuro, 5.56, 0, 6.68, T, 2.35, 4.14);
     const extRoof = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.03, 2.12), matGlass);
     extRoof.position.set(4.76, 2.38, 5.62); gRoof.add(extRoof);
 
-    // 60 cm Grated Corridor Metal Grille (GRADE at X=4.69) separating the 60 cm corridor from the Staircase!
+    // 60 cm Grated Corridor Metal Grille (GRADE at X=4.69) protecting the drop to the staircase!
     const matGrille = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.35 });
     for (let z = 6.72; z <= 10.80; z += 0.14) {
-      addBox(gWalls, matGrille, 4.68, 0, z, 0.02, 2.25, 0.02, false);
+      addBox(gWalls, matGrille, 4.68, 0, z, 0.02, 1.35, 0.02, false);
     }
-    [0.08, 1.12, 2.22].forEach(hy => addBox(gWalls, matGrille, 4.68, hy, 6.68, 0.025, 0.03, 4.14, false));
+    [0.08, 0.70, 1.32].forEach(hy => addBox(gWalls, matGrille, 4.68, hy, 6.68, 0.025, 0.03, 4.14, false));
 
-    // REAL 3D EXTERIOR STAIRCASE (ESCADA) — RISING NORTH -> SOUTH (lowest step at Y=6.68, highest at Y=10.54)!
+    // ================== GROUND-FLOOR GARAGE (GARAGEM EMBAIXO, y = -2.65..0.00 m) ==================
     const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b5ae, roughness: 0.88 });
-    for (let s = 0; s < 14; s++) {
-      const sh = (s + 1) * 0.18;
-      addBox(gWalls, matConcrete, 4.71, 0, 6.76 + s * 0.28, 0.85, sh, 0.28);
+    const matGarFloor = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.92 });
+    const matGarWall = new THREE.MeshStandardMaterial({ color: 0xcbd0d6, roughness: 0.92 });
+    // Garage concrete floor slab (under the entire house + stairwell!)
+    addBox(gGarage, matGarFloor, -0.15, -GH - 0.05, -0.15, 5.90, 0.10, 14.00, false);
+    // Garage structural concrete columns supporting the elevated house
+    [[-0.10, -0.10], [5.14, -0.10], [-0.10, 4.40], [5.14, 4.40], [-0.10, 6.60], [5.52, 6.60], [-0.10, 10.75], [5.52, 10.75], [-0.10, 13.64], [3.94, 13.64]].forEach(([px, pz]) => {
+      addBox(gGarage, matConcrete, px, -GH, pz, 0.22, GH - 0.08, 0.22);
+    });
+    // Garage perimeter masonry walls (West & South closed; East & North partially open to see inside!)
+    addBox(gGarage, matGarWall, -0.15, -GH, -0.15, T, GH - 0.05, 13.94); // West wall
+    addBox(gGarage, matGarWall, -0.15, -GH, 13.64, 4.24, GH - 0.05, T);   // South wall
+    addBox(gGarage, matGarWall, 5.56, -GH, 6.68, T, GH - 0.05, 4.14);    // Stairwell East wall down to ground
+    addBox(gGarage, matGarWall, 5.24, -GH, 4.56, T, GH - 0.05, 2.12);    // Under-laundry East wall
+    // Front Garage Gate (Portão de Garagem — slatted dark steel, slightly open/translucent frame)
+    addBox(gGarage, matGrille, 0.12, -GH, -0.12, 4.98, 0.06, 0.06, false);
+    addBox(gGarage, matGrille, 0.12, -0.18, -0.12, 4.98, 0.08, 0.06, false);
+    for (let gx = 0.20; gx < 5.05; gx += 0.22) {
+      addBox(gGarage, matGrille, gx, -GH + 0.06, -0.11, 0.03, GH - 0.24, 0.03, false);
     }
-    // Handrail aligned cleanly along the 14 steps (North -> South ascent!)
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.04, 4.05), matGrille);
-    rail.position.set(4.76, 1.95, 8.72); rail.rotation.x = -0.57; gWalls.add(rail);
+    // Parked Car Silhouette inside garage for real-world scale!
+    const matCar = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.35, metalness: 0.55 });
+    addBox(gGarage, matCar, 1.45, -GH + 0.32, 1.80, 1.82, 0.68, 4.25); // car body
+    addBox(gGarage, new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.2, metalness: 0.7 }), 1.58, -GH + 1.00, 2.85, 1.56, 0.52, 2.15); // cabin
+    [[1.42, 2.55], [3.16, 2.55], [1.42, 5.15], [3.16, 5.15]].forEach(([wx, wz]) => {
+      const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 16), matSteelDark);
+      wh.rotation.z = Math.PI / 2; wh.position.set(wx + 0.06, -GH + 0.32, wz); gGarage.add(wh);
+    });
+
+    // REAL 3D EXTERIOR STAIRCASE (ESCADA) connecting GARAGE (y=-2.65, South Z=10.54) UP to HOUSE/LAVANDERIA (y=0.00, North Z=6.68)!
+    for (let s = 0; s < 14; s++) {
+      const stepTopY = -GH + (s + 1) * (GH / 14);
+      const stepH = (s + 1) * (GH / 14);
+      const stepZ = 10.54 - s * 0.28; // Lowest at South (garage floor), highest at North (meets Nova Lavanderia!)
+      addBox(gGarage, matConcrete, 4.71, -GH, stepZ, 0.85, stepH, 0.28);
+    }
+    // Handrail cleanly sloped parallel to stair ascent (from y=-1.65 at South Z=10.6 to y=+0.95 at North Z=6.7)
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.04, 4.65), matGrille);
+    rail.position.set(4.74, -0.35, 8.65); rail.rotation.x = 0.60; gGarage.add(rail);
 
     addBox(gWalls, matWhiteWall, 4.18, 2.10, 4.41, 0.86, H - 2.10, T); // P1 header on Y=4.41
     addBox(gWalls, matWhiteWall, 0.34, 2.10, 2.29, 0.74, H - 2.10, T);
@@ -1354,14 +1388,15 @@
 
     // Camera Presets
     const CAMERAS = [
-      { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [12.8, 13.8, 10.2], target: [0.1, 0.3, 0.2], desc: 'Vista panorâmica 3D da Casita inteira com porta P1 corrigida, corredor externo 1m (Nova Lavanderia), Nova Cozinha e Escritório.' },
+      { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [14.2, 13.8, 10.8], target: [0.1, -0.3, 0.2], desc: 'Vista panorâmica 3D da Casita elevada sobre a Garagem, com escada de acesso até a Nova Lavanderia, corredor 60 cm com grade, Nova Cozinha e Escritório.' },
       { name: 'Planta 3D (Topo)', tag: 'Topo', pos: [0, 18.8, 0.3], target: [0, 0, 0], desc: 'Vista superior em 3D para conferir circulação, porta P1 no encontro com a janela e distribuição dos ambientes.' },
-      { name: 'Sala — Porta P1, Janela e Sofá', tag: 'Sala', pos: [0.55 - CX, 1.55, 4.75 - CZ], target: [4.5 - CX, 1.15, 4.65 - CZ], desc: 'Porta P1 na parede que encontra a janela J4 abrindo para o corredor de 1 m, mesa de jantar colada na Nova Cozinha e TV na canaleta.' },
-      { name: 'Nova Lavanderia + Grade 60cm + Escada', tag: 'Lavanderia', pos: [7.80 - CX, 4.35, 8.20 - CZ], target: [4.65 - CX, 0.95, 7.20 - CZ], desc: 'Lavanderia (>1 m) com Electrolux e Tanque, corredor lateral de 60 cm com grade metálica até o final do quarto e escada externa subindo de Norte para Sul.' },
+      { name: 'Garagem (Térreo) + Escada', tag: 'Garagem', pos: [10.5, -0.2, -5.5], target: [0.5, -1.2, -1.5], desc: 'Pavimento térreo com garagem sob toda a casa, portão frontal, pilares estruturais e escada lateral subindo até a Nova Lavanderia.' },
+      { name: 'Sala — Porta P1, Janela e Sofá', tag: 'Sala', pos: [0.55 - CX, 1.55, 4.75 - CZ], target: [4.5 - CX, 1.15, 4.65 - CZ], desc: 'Porta P1 na parede que encontra a janela J4 abrindo para o corredor da Nova Lavanderia, mesa de jantar colada na Nova Cozinha e TV na canaleta.' },
+      { name: 'Nova Lavanderia + Grade 60cm + Escada', tag: 'Lavanderia', pos: [8.40 - CX, 3.85, 9.20 - CZ], target: [4.65 - CX, -0.30, 7.60 - CZ], desc: 'Lavanderia (>1 m) com Electrolux e Tanque, corredor lateral de 60 cm com grade metálica e escada descendo até a garagem.' },
       { name: 'Nova Cozinha (Pia Mármore + Suggar)', tag: 'Cozinha', pos: [4.45 - CX, 1.55, 1.95 - CZ], target: [2.25 - CX, 1.10, 1.05 - CZ], desc: 'Pia de mármore em toda a parede divisa c/ banheiro (2,09×0,60 m), Cuba Gourmet 72 cm, Fogão na ponta norte + Suggar de parede (1,58 m), Geladeira e Bancada na parede leste.' },
       { name: 'Banheiro (Box + Pia + Vaso)', tag: 'Banheiro', pos: [0.65 - CX, 1.45, 2.1 - CZ], target: [1.05 - CX, 1.15, 0.55 - CZ], desc: 'Azulejo 25×25 com faixa decorativa a 1,55 m, viga inclinada NO, box vidro verde e cuba.' },
       { name: 'Quarto (Cama Queen + Guarda-roupa)', tag: 'Quarto', pos: [3.75 - CX, 2.15, 10.55 - CZ], target: [2.05 - CX, 0.80, 7.65 - CZ], desc: 'Guarda-roupa na parede norte + penteadeira + Cama Queen com 93 cm livres aos pés.' },
-      { name: 'Escritório (ant. Cozinha)', tag: 'Escritório', pos: [1.35 - CX, 1.95, 13.40 - CZ], target: [2.55 - CX, 0.85, 11.50 - CZ], desc: 'Antiga cozinha transformada em Escritório do casal: bancada dupla de 2,30 m com 2 cadeiras, estante de livros e armário de apoio.' }
+      { name: 'Escritório (ant. Cozinha)', tag: 'Escritório', pos: [1.35 - CX, 1.95, 13.40 - CZ], target: [2.55 - CX, 0.85, 11.50 - CZ], desc: 'Antiga cozinha transformada em Escritório do casal: bancada dupla de 2,40 m com 2 cadeiras, estante de livros e armário de apoio.' }
     ];
 
     let animCam = null;
@@ -1393,6 +1428,7 @@
     };
     window.toggleLayer = function (name, val) {
       if (name === 'roof') gRoof.visible = val;
+      if (name === 'garage') gGarage.visible = val;
       if (name === 'furn') gDynamicFurn.visible = val;
       if (name === 'elec') gElec.visible = val;
       if (name === 'labels') gLabels.visible = val;
