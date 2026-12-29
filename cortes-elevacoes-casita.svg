@@ -24,9 +24,9 @@
   <rect x="81.3" y="290" width="138.6" height="8.1" fill="#334155"/>
   <text x="150.6" y="310.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">PIA MÁRMORE PAREDE COMPLETA (2,09 × 0,60 m)</text>
 
-  <!-- Right side: Corte Transversal Corredor 20cm + Grade + Escada + Quarto -->
-  <text x="600" y="54" font-size="13" font-weight="800" fill="#0f172a">CORTE QUARTO + CORREDOR 20 CM C/ GRADE + ESCADA</text>
-  <text x="600" y="70" font-size="9.5" fill="#475569">Vão lateral estreito (20 cm) protegido por grade metálica ao lado da escada externa</text>
+  <!-- Right side: Corte Transversal Corredor 60cm + Grade + Escada + Quarto -->
+  <text x="600" y="54" font-size="13" font-weight="800" fill="#0f172a">CORTE QUARTO + CORREDOR 60 CM C/ GRADE + ESCADA</text>
+  <text x="600" y="70" font-size="9.5" fill="#475569">Corredor lateral de 60 cm protegido por grade metálica ao lado da escada externa</text>
   <rect x="600" y="136.3" width="169.9" height="153.7" fill="#ffffff" stroke="#1e293b"/>
   <!-- Cama Queen inside Quarto -->
   <rect x="601.7" y="229.1" width="4.6" height="60.9" fill="#7a5236"/>
@@ -35,12 +35,12 @@
   <!-- Quarto East Wall + J5 -->
   <rect x="769.9" y="136.3" width="8.7" height="153.7" fill="#1e293b"/>
   <rect x="769.9" y="171.1" width="8.7" height="58" fill="#bae6fd" stroke="#0369a1"/>
-  <!-- 20 cm gap + Metal Grille (Grade) + Exterior Staircase -->
-  <rect x="778.6" y="290" width="11.6" height="8.1" fill="#64748b"/>
-  <line x1="790.2" y1="290" x2="790.2" y2="159.5" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6,3"/>
-  <rect x="790.2" y="208.8" width="60.9" height="81.2" fill="#cbd5e1" stroke="#334155"/>
-  <text x="820.4" y="249.4" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">ESCADA</text>
-  <text x="784.4" y="310.3" text-anchor="middle" font-size="7.5" font-weight="700" fill="#991b1b">20cm</text>
+  <!-- 60 cm corridor + Metal Grille (Grade) + Exterior Staircase -->
+  <rect x="778.6" y="290" width="34.8" height="8.1" fill="#64748b"/>
+  <line x1="813.4" y1="290" x2="813.4" y2="159.5" stroke="#0f172a" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <rect x="813.4" y="208.8" width="50.5" height="81.2" fill="#cbd5e1" stroke="#334155"/>
+  <text x="838.4" y="249.4" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">ESCADA</text>
+  <text x="796" y="310.3" text-anchor="middle" font-size="8" font-weight="700" fill="#991b1b">60cm</text>
   <text x="684.7" y="310.3" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">QUARTO (2,93 m)</text>
 
   <!-- Bottom Longitudinal Section A-A -->
