@@ -651,18 +651,20 @@
     // Walls
     ctx.fillStyle = '#1e293b';
     WALL_SEGMENTS.forEach(([x, y, w, h]) => ctx.fillRect(px(x), py(y), ps(w), ps(h)));
-    // 20cm grated corridor + Exterior Staircase alongside Quarto!
-    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(px(4.09), py(6.68), ps(0.20), ps(4.14));
-    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(px(4.29), py(6.68), ps(0.95), ps(4.14));
+    // 60cm grated corridor + Exterior Staircase (rises North -> South!) alongside Quarto!
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(px(4.09), py(6.68), ps(0.60), ps(4.14));
+    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(px(4.69), py(6.68), ps(0.87), ps(4.14));
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 0.8;
     for (let i = 0; i < 14; i++) {
       const sy = py(6.80 + i * 0.28);
-      ctx.beginPath(); ctx.moveTo(px(4.29), sy); ctx.lineTo(px(5.24), sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px(4.69), sy); ctx.lineTo(px(5.56), sy); ctx.stroke();
     }
     ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.setLineDash([4, 2]);
-    ctx.beginPath(); ctx.moveTo(px(4.29), py(6.68)); ctx.lineTo(px(4.29), py(10.82)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(4.69), py(6.68)); ctx.lineTo(px(4.69), py(10.82)); ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = '#64748b'; ctx.fillRect(px(5.24), py(4.56), ps(0.15), ps(6.26));
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(px(5.24), py(4.56), ps(0.15), ps(2.12));
+    ctx.fillRect(px(5.56), py(6.68), ps(0.15), ps(4.14));
     // Black threshold
     ctx.fillStyle = '#09090b';
     ctx.fillRect(px(2.52), py(2.29), ps(0.88), ps(0.15));
@@ -917,7 +919,7 @@
     addFloorRect(0, 0, 1.87, 2.29); addFloorRect(2.02, 0.20, 3.22, 2.09);
     addFloorRect(0, 2.44, 4.06, 4.09); addFloorRect(4.06, 2.44, 1.18, 1.97);
     addFloorRect(4.21, 4.56, 1.03, 2.12); // Nova Lavanderia (>1m, ~20-35cm passage beside machine)
-    addFloorRect(4.09, 6.68, 0.20, 4.14); // Corredor estreito de 20 cm até final da parede do quarto!
+    addFloorRect(4.09, 6.68, 0.60, 4.14); // Corredor lateral de 60 cm com grade até final da parede do quarto!
     addFloorRect(0, 6.53, 0.86, 6.83); addFloorRect(1.01, 6.68, 2.93, 4.14);
     addFloorRect(1.01, 10.97, 2.93, 2.67);
     addFloorRect(0.34, 2.29, 0.74, 0.15); addFloorRect(4.18, 4.41, 0.86, 0.15);
@@ -935,27 +937,30 @@
 
     // Walls + Headers + Sills (P1 NOW ON Y=4.41 meeting window wall J4!)
     WALL_SEGMENTS.forEach(([x, z, w, d]) => addBox(gWalls, matWhiteWall, x, 0, z, w, H, d));
-    // Exterior outer boundary wall (Lavanderia + Staircase)
-    addBox(gWalls, new THREE.MeshStandardMaterial({ color: 0xd6d3cd, roughness: 0.92 }), 5.24, 0, 4.56, T, 2.35, 6.26);
+    // Exterior outer boundary walls (Lavanderia + Staircase)
+    const matMuro = new THREE.MeshStandardMaterial({ color: 0xd6d3cd, roughness: 0.92 });
+    addBox(gWalls, matMuro, 5.24, 0, 4.56, T, 2.35, 2.27);
+    addBox(gWalls, matMuro, 5.24, 0, 6.68, 0.47, 2.35, T);
+    addBox(gWalls, matMuro, 5.56, 0, 6.68, T, 2.55, 4.14);
     const extRoof = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.03, 2.12), matGlass);
     extRoof.position.set(4.76, 2.38, 5.62); gRoof.add(extRoof);
 
-    // 20 cm Narrow Grated Corridor Metal Grille (GRADE) separating the 20 cm shaft from the Staircase!
+    // 60 cm Grated Corridor Metal Grille (GRADE at X=4.69) separating the 60 cm corridor from the Staircase!
     const matGrille = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.35 });
     for (let z = 6.72; z <= 10.80; z += 0.14) {
-      addBox(gWalls, matGrille, 4.28, 0, z, 0.02, 2.25, 0.02, false);
+      addBox(gWalls, matGrille, 4.68, 0, z, 0.02, 2.25, 0.02, false);
     }
-    [0.08, 1.12, 2.22].forEach(hy => addBox(gWalls, matGrille, 4.28, hy, 6.68, 0.025, 0.03, 4.14, false));
+    [0.08, 1.12, 2.22].forEach(hy => addBox(gWalls, matGrille, 4.68, hy, 6.68, 0.025, 0.03, 4.14, false));
 
-    // REAL 3D EXTERIOR STAIRCASE (ESCADA) rising along the East side behind the metal grille!
+    // REAL 3D EXTERIOR STAIRCASE (ESCADA) — RISING NORTH -> SOUTH (lowest step at Y=6.68, highest at Y=10.54)!
     const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b5ae, roughness: 0.88 });
     for (let s = 0; s < 14; s++) {
       const sh = (s + 1) * 0.18;
-      addBox(gWalls, matConcrete, 4.30, 0, 10.54 - s * 0.28, 0.94, sh, 0.28);
+      addBox(gWalls, matConcrete, 4.71, 0, 6.76 + s * 0.28, 0.85, sh, 0.28);
     }
-    // Handrail on staircase
+    // Handrail sloped North -> South matching stair ascent!
     const rail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.04, 4.25), matGrille);
-    rail.position.set(4.36, 2.15, 8.75); rail.rotation.x = 0.56; gWalls.add(rail);
+    rail.position.set(4.76, 2.15, 8.75); rail.rotation.x = -0.56; gWalls.add(rail);
 
     addBox(gWalls, matWhiteWall, 4.18, 2.10, 4.41, 0.86, H - 2.10, T); // P1 header on Y=4.41
     addBox(gWalls, matWhiteWall, 0.34, 2.10, 2.29, 0.74, H - 2.10, T);
@@ -1103,7 +1108,7 @@
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
       sp.scale.set(1.30, 0.40, 1); return sp;
     }
-    [['BANHEIRO','4,28 m²',0.93,2.92,1.14],['NOVA COZINHA','6,30 m²',3.63,2.92,1.20],['SALA + HALL','18,93 m²',2.30,2.92,4.45],['NOVA LAVANDERIA','Corredor 1m',4.75,2.75,5.60],['CORREDOR','5,74 m²',0.43,2.92,9.75],['QUARTO','11,92 m²',2.50,2.92,8.70],['ESCRITÓRIO','7,82 m²',2.45,2.92,12.30]].forEach(([t,s,x,y,z]) => {
+    [['BANHEIRO','4,28 m²',0.93,2.92,1.14],['NOVA COZINHA','6,30 m²',3.63,2.92,1.20],['SALA + HALL','18,93 m²',2.30,2.92,4.45],['NOVA LAVANDERIA','>1m → 60cm Grade',4.75,2.75,5.60],['CORREDOR','5,74 m²',0.43,2.92,9.75],['QUARTO','11,92 m²',2.50,2.92,8.70],['ESCRITÓRIO','7,82 m²',2.45,2.92,12.30]].forEach(([t,s,x,y,z]) => {
       const sp = makeLabelSprite(t, s); sp.position.set(x, y, z); gLabels.add(sp);
     });
 
@@ -1352,7 +1357,7 @@
       { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [12.8, 13.8, 10.2], target: [0.1, 0.3, 0.2], desc: 'Vista panorâmica 3D da Casita inteira com porta P1 corrigida, corredor externo 1m (Nova Lavanderia), Nova Cozinha e Escritório.' },
       { name: 'Planta 3D (Topo)', tag: 'Topo', pos: [0, 18.8, 0.3], target: [0, 0, 0], desc: 'Vista superior em 3D para conferir circulação, porta P1 no encontro com a janela e distribuição dos ambientes.' },
       { name: 'Sala — Porta P1, Janela e Sofá', tag: 'Sala', pos: [0.55 - CX, 1.55, 4.75 - CZ], target: [4.5 - CX, 1.15, 4.65 - CZ], desc: 'Porta P1 na parede que encontra a janela J4 abrindo para o corredor de 1 m, mesa de jantar colada na Nova Cozinha e TV na canaleta.' },
-      { name: 'Nova Lavanderia + Grade 20cm + Escada', tag: 'Lavanderia', pos: [4.85 - CX, 2.85, 8.60 - CZ], target: [4.65 - CX, 0.85, 5.85 - CZ], desc: 'Lavanderia (>1 m) com Electrolux e Tanque deixando ~20 cm de passagem, estreitando para 20 cm com grade metálica ao lado da escada externa até o final do quarto.' },
+      { name: 'Nova Lavanderia + Grade 60cm + Escada', tag: 'Lavanderia', pos: [7.80 - CX, 4.35, 8.20 - CZ], target: [4.65 - CX, 0.95, 7.20 - CZ], desc: 'Lavanderia (>1 m) com Electrolux e Tanque, corredor lateral de 60 cm com grade metálica até o final do quarto e escada externa subindo de Norte para Sul.' },
       { name: 'Nova Cozinha (Pia Mármore + Suggar)', tag: 'Cozinha', pos: [4.45 - CX, 1.55, 1.95 - CZ], target: [2.25 - CX, 1.10, 1.05 - CZ], desc: 'Pia de mármore em toda a parede divisa c/ banheiro (2,09×0,60 m), Cuba Gourmet 72 cm, Fogão na ponta norte + Suggar de parede (1,58 m), Geladeira e Bancada na parede leste.' },
       { name: 'Banheiro (Box + Pia + Vaso)', tag: 'Banheiro', pos: [0.65 - CX, 1.45, 2.1 - CZ], target: [1.05 - CX, 1.15, 0.55 - CZ], desc: 'Azulejo 25×25 com faixa decorativa a 1,55 m, viga inclinada NO, box vidro verde e cuba.' },
       { name: 'Quarto (Cama Queen + Guarda-roupa)', tag: 'Quarto', pos: [3.75 - CX, 2.15, 10.55 - CZ], target: [2.05 - CX, 0.80, 7.65 - CZ], desc: 'Guarda-roupa na parede norte + penteadeira + Cama Queen com 93 cm livres aos pés.' },
