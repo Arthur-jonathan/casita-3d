@@ -41,35 +41,37 @@
     { id: 'bancada', name: 'Bancada 85×60', room: 'cozinha', cat: 'bancada', x: 1.82, y: 11.00, w: 0.85, d: 0.60, h: 0.88, color: '#f4f4f2', style: 'counter' }
   ];
 
-  // Preset 2: PROJETO NOVO DO CASAL (Nova Cozinha + Escritório + Nova Lavanderia no Corredor 1m + Sala & Quarto Otimizados!)
+  // Preset 2: PROJETO COMPLETO DE INTERIORES REV. 03 (Preservando 100% dos móveis existentes + Pia Mármore + Cuba 72cm + Suggar + Lavanderia + Escada!)
   const PRESET_OTIMIZADO = [
-    // NOVA COZINHA (antiga Lavanderia 3,12 x 2,09 m): Pia + Fogão + Geladeira sob janela J1 + Bancada na parede sul!
-    { id: 'opt_pia', name: 'Pia Cozinha 1,50×0,55', room: 'lavanderia', cat: 'pia', x: 2.06, y: 0.22, w: 1.50, d: 0.55, h: 0.88, color: '#f4f4f2', style: 'sink' },
-    { id: 'opt_fogao', name: 'Fogão 74×47', room: 'lavanderia', cat: 'fogao', x: 3.68, y: 0.22, w: 0.74, d: 0.47, h: 0.86, color: '#f4f4f2', style: 'stove' },
-    { id: 'opt_gelad', name: 'Geladeira 60×66', room: 'lavanderia', cat: 'geladeira', x: 4.56, y: 0.22, w: 0.60, d: 0.66, h: 1.75, color: '#cbd5e1', style: 'fridge' },
-    { id: 'opt_banc', name: 'Bancada Apoio 85×60', room: 'lavanderia', cat: 'bancada', x: 3.65, y: 1.67, w: 0.85, d: 0.60, h: 0.88, color: '#d9c5ae', style: 'counter' },
+    // NOVA COZINHA (antiga Lavanderia 3,12 x 2,09 m):
+    // Parede Oeste (divisa Banheiro): Pia Mármore 2,09x0,60 + Cuba Gourmet 72cm + Fogão ponta norte + Suggar parede!
+    { id: 'opt_pia_marmore', name: 'Pia Mármore (2,09×0,60) + Cuba 72cm + Suggar', room: 'lavanderia', cat: 'pia', x: 2.02, y: 0.20, w: 0.60, d: 2.09, h: 0.90, color: '#e8e6e1', style: 'marble_kitchen_west' },
+    // Parede Leste: Geladeira existente (60x66) + Bancada existente (85x60) + Armário Aéreo c/ LED
+    { id: 'opt_gelad', name: 'Geladeira Existente (60×66)', room: 'lavanderia', cat: 'geladeira', x: 4.56, y: 0.24, w: 0.66, d: 0.60, h: 1.75, color: '#cbd5e1', style: 'fridge_w' },
+    { id: 'opt_banc', name: 'Bancada Existente (85×60) + Aéreo', room: 'lavanderia', cat: 'bancada', x: 4.62, y: 0.94, w: 0.60, d: 0.85, h: 0.88, color: '#d9c5ae', style: 'counter_upper' },
 
-    // NOVA LAVANDERIA (Corredor Externo ~1 m fora da porta P1, ao lado da janela J4): Máquina + Tanque!
-    { id: 'opt_maq', name: 'Máquina Electrolux (63×68,5)', room: 'lavanderia_ext', cat: 'eletro', x: 4.58, y: 5.18, w: 0.63, d: 0.685, h: 0.85, color: '#ece8da', style: 'washer' },
-    { id: 'opt_tanque', name: 'Tanque (59×42)', room: 'lavanderia_ext', cat: 'tanque', x: 4.78, y: 5.94, w: 0.42, d: 0.59, h: 0.88, color: '#f3f2ed', style: 'tanque' },
+    // NOVA LAVANDERIA (Corredor >1 m fora da porta P1, sobrando ~20-35cm passagem -> estreita p/ 20cm c/ grade + escada!):
+    { id: 'opt_tanque', name: 'Tanque Existente (59×42)', room: 'lavanderia_ext', cat: 'tanque', x: 4.78, y: 5.15, w: 0.42, d: 0.59, h: 0.88, color: '#f3f2ed', style: 'tanque' },
+    { id: 'opt_maq', name: 'Máquina Electrolux (63×68,5)', room: 'lavanderia_ext', cat: 'eletro', x: 4.55, y: 5.82, w: 0.685, d: 0.63, h: 0.85, color: '#ece8da', style: 'washer' },
 
-    // SALA: TV na parede Sul (canaleta), Sofá 3L, Mesa Jantar 4L colada na Nova Cozinha, Aparador Slim Oeste!
-    { id: 'opt_rack', name: 'Rack + TV 55" (s/ canaleta)', room: 'sala', cat: 'rack', x: 1.70, y: 6.13, w: 2.00, d: 0.38, h: 0.55, color: '#8d6748', style: 'rack_tv', rot: 0 },
-    { id: 'opt_sofa', name: 'Sofá 3L Retrátil (2,15×0,92)', room: 'sala', cat: 'sofa', x: 1.62, y: 3.72, w: 2.15, d: 0.92, h: 0.86, color: '#5c6670', style: 'sofa', rot: 0 },
-    { id: 'opt_tapete', name: 'Tapete Sala 2,00×1,50', room: 'sala', cat: 'tapete', x: 1.70, y: 4.55, w: 2.00, d: 1.50, h: 0.015, color: '#d6cfc4', style: 'rug' },
-    { id: 'opt_mesa', name: 'Mesa Jantar 4L (1,15×0,72)', room: 'sala', cat: 'mesa', x: 3.68, y: 2.58, w: 1.15, d: 0.72, h: 0.76, color: '#9c7350', style: 'dining_table' },
-    { id: 'opt_aparador', name: 'Aparador Slim (1,40×0,34)', room: 'sala', cat: 'armario', x: 0.03, y: 3.85, w: 0.34, d: 1.40, h: 0.82, color: '#a88463', style: 'dresser' },
+    // SALA (Design de Interiores harmonizado c/ paredes cinza + piso bege + móveis existentes!):
+    { id: 'opt_rack', name: 'Painel Ripado + Rack TV 55" (canaleta)', room: 'sala', cat: 'rack', x: 1.65, y: 6.13, w: 2.10, d: 0.38, h: 0.55, color: '#9c7350', style: 'rack_ripado' },
+    { id: 'opt_sofa', name: 'Sofá 3L Retrátil Linho (2,15×0,92)', room: 'sala', cat: 'sofa', x: 1.62, y: 3.72, w: 2.15, d: 0.92, h: 0.86, color: '#847f78', style: 'sofa' },
+    { id: 'opt_tapete', name: 'Tapete Sala Off-White (2,20×1,60)', room: 'sala', cat: 'tapete', x: 1.58, y: 4.48, w: 2.20, d: 1.60, h: 0.015, color: '#e3ddd2', style: 'rug' },
+    { id: 'opt_mesa', name: 'Mesa Jantar 4L Madeira (1,15×0,75)', room: 'sala', cat: 'mesa', x: 3.72, y: 2.58, w: 1.15, d: 0.75, h: 0.76, color: '#9c7350', style: 'dining_table' },
+    { id: 'opt_arm_sala', name: 'Armarinho Branco (Foto Sala) + Espelho', room: 'sala', cat: 'armario', x: 0.03, y: 4.10, w: 0.36, d: 0.85, h: 0.75, color: '#f4f4f2', style: 'buffet_mirror' },
+    { id: 'opt_planta', name: 'Planta Decorativa (Vaso)', room: 'sala', cat: 'custom', x: 0.08, y: 5.50, w: 0.36, d: 0.36, h: 1.35, color: '#2f6f4e', style: 'plant' },
 
-    // QUARTO: Guarda-roupa parede Norte + Penteadeira + Cama Queen (93 cm livres aos pés) + Criado-mudo Sul!
-    { id: 'opt_gr', name: 'Guarda-roupa (Parede Norte)', room: 'quarto', cat: 'armario', x: 1.05, y: 6.70, w: 1.78, d: 0.46, h: 2.15, color: '#f4f4f2', style: 'wardrobe_h' },
-    { id: 'opt_pent', name: 'Penteadeira / Cômoda', room: 'quarto', cat: 'mesa', x: 2.90, y: 6.70, w: 1.00, d: 0.46, h: 0.76, color: '#d9c5ae', style: 'desk' },
-    { id: 'opt_cama', name: 'Cama Queen (1,58×1,98)', room: 'quarto', cat: 'cama', x: 1.04, y: 7.78, w: 1.98, d: 1.58, h: 0.56, color: '#e2e8f0', style: 'bed_e' },
-    { id: 'opt_cm2', name: 'Criado-mudo Sul', room: 'quarto', cat: 'armario', x: 1.04, y: 9.39, w: 0.36, d: 0.32, h: 0.52, color: '#8d6748', style: 'dresser' },
+    // QUARTO (Preservando 100% o Guarda-roupa + Cômoda marrom das fotos na parede Norte + Cama Queen!):
+    { id: 'opt_gr', name: 'Guarda-roupa Existente (1,78×0,46)', room: 'quarto', cat: 'armario', x: 1.05, y: 6.70, w: 1.78, d: 0.46, h: 2.15, color: '#f4f4f2', style: 'wardrobe_h' },
+    { id: 'opt_comoda_ex', name: 'Cômoda Marrom Existente (0,85×0,45)', room: 'quarto', cat: 'armario', x: 2.92, y: 6.70, w: 0.85, d: 0.45, h: 0.74, color: '#7a5236', style: 'dresser' },
+    { id: 'opt_cama', name: 'Cama Queen + Cabeceira Linho', room: 'quarto', cat: 'cama', x: 1.04, y: 7.78, w: 1.98, d: 1.58, h: 0.56, color: '#e2e8f0', style: 'bed_e' },
+    { id: 'opt_cm2', name: 'Mesa Cabeceira Suspensa', room: 'quarto', cat: 'armario', x: 1.04, y: 9.39, w: 0.36, d: 0.32, h: 0.52, color: '#9c7350', style: 'dresser' },
 
-    // ESCRITÓRIO (antiga Cozinha 2,93 x 2,67 m): Mesa Dupla Home Office 2,30m + Estante Livros + Armário Apoio!
-    { id: 'opt_office_desk', name: 'Mesa Dupla Home Office (2,30×0,62)', room: 'cozinha', cat: 'mesa', x: 1.30, y: 10.99, w: 2.30, d: 0.62, h: 0.76, color: '#a88463', style: 'office_double' },
-    { id: 'opt_estante', name: 'Estante Livros (1,50×0,40)', room: 'cozinha', cat: 'armario', x: 3.52, y: 11.95, w: 0.40, d: 1.50, h: 2.00, color: '#f4f4f2', style: 'bookshelf' },
-    { id: 'opt_arm_off', name: 'Armário Impressora (1,20×0,44)', room: 'cozinha', cat: 'armario', x: 1.80, y: 13.18, w: 1.20, d: 0.44, h: 0.80, color: '#e2e8f0', style: 'dresser' }
+    // ESCRITÓRIO (antiga Cozinha 2,93 x 2,67 m — Ergonomia NR-17 para o casal!):
+    { id: 'opt_office_desk', name: 'Bancada Dupla NR-17 (2,40×0,60) + Nichos', room: 'cozinha', cat: 'mesa', x: 1.25, y: 10.99, w: 2.40, d: 0.60, h: 0.75, color: '#a88463', style: 'office_double' },
+    { id: 'opt_estante', name: 'Estante Livros (1,50×0,38)', room: 'cozinha', cat: 'armario', x: 3.54, y: 11.95, w: 0.38, d: 1.50, h: 2.05, color: '#f4f4f2', style: 'bookshelf' },
+    { id: 'opt_arm_off', name: 'Armário Impressora (1,05×0,42)', room: 'cozinha', cat: 'armario', x: 1.85, y: 13.20, w: 1.05, d: 0.42, h: 0.78, color: '#e2e8f0', style: 'dresser' }
   ];
 
   // Quick-Add Catalog Items
@@ -102,7 +104,7 @@
 
   // Persist to localStorage & load from URL hash if shared!
   function saveLocal() {
-    try { localStorage.setItem('casita_studio_v3', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('casita_studio_v4', JSON.stringify(state)); } catch (e) {}
   }
   function loadInitialState() {
     // 1. Try URL hash (#layout=...)
@@ -118,9 +120,9 @@
         }
       } catch (e) {}
     }
-    // 2. Try localStorage (v3)
+    // 2. Try localStorage (v4)
     try {
-      const saved = localStorage.getItem('casita_studio_v3');
+      const saved = localStorage.getItem('casita_studio_v4');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -649,6 +651,18 @@
     // Walls
     ctx.fillStyle = '#1e293b';
     WALL_SEGMENTS.forEach(([x, y, w, h]) => ctx.fillRect(px(x), py(y), ps(w), ps(h)));
+    // 20cm grated corridor + Exterior Staircase alongside Quarto!
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(px(4.09), py(6.68), ps(0.20), ps(4.14));
+    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(px(4.29), py(6.68), ps(0.95), ps(4.14));
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 0.8;
+    for (let i = 0; i < 14; i++) {
+      const sy = py(6.80 + i * 0.28);
+      ctx.beginPath(); ctx.moveTo(px(4.29), sy); ctx.lineTo(px(5.24), sy); ctx.stroke();
+    }
+    ctx.save(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.setLineDash([4, 2]);
+    ctx.beginPath(); ctx.moveTo(px(4.29), py(6.68)); ctx.lineTo(px(4.29), py(10.82)); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#64748b'; ctx.fillRect(px(5.24), py(4.56), ps(0.15), ps(6.26));
     // Black threshold
     ctx.fillStyle = '#09090b';
     ctx.fillRect(px(2.52), py(2.29), ps(0.88), ps(0.15));
@@ -902,7 +916,8 @@
     }
     addFloorRect(0, 0, 1.87, 2.29); addFloorRect(2.02, 0.20, 3.22, 2.09);
     addFloorRect(0, 2.44, 4.06, 4.09); addFloorRect(4.06, 2.44, 1.18, 1.97);
-    addFloorRect(4.21, 4.56, 1.03, 2.12); // Corredor externo ~1m (Nova Lavanderia)
+    addFloorRect(4.21, 4.56, 1.03, 2.12); // Nova Lavanderia (>1m, ~20-35cm passage beside machine)
+    addFloorRect(4.09, 6.68, 0.20, 4.14); // Corredor estreito de 20 cm até final da parede do quarto!
     addFloorRect(0, 6.53, 0.86, 6.83); addFloorRect(1.01, 6.68, 2.93, 4.14);
     addFloorRect(1.01, 10.97, 2.93, 2.67);
     addFloorRect(0.34, 2.29, 0.74, 0.15); addFloorRect(4.18, 4.41, 0.86, 0.15);
@@ -920,10 +935,27 @@
 
     // Walls + Headers + Sills (P1 NOW ON Y=4.41 meeting window wall J4!)
     WALL_SEGMENTS.forEach(([x, z, w, d]) => addBox(gWalls, matWhiteWall, x, 0, z, w, H, d));
-    // Exterior 1m Corridor outer boundary wall (muro leste 2.20m + translucent cover)
-    addBox(gWalls, new THREE.MeshStandardMaterial({ color: 0xd6d3cd, roughness: 0.92 }), 5.24, 0, 4.56, T, 2.25, 2.12);
+    // Exterior outer boundary wall (Lavanderia + Staircase)
+    addBox(gWalls, new THREE.MeshStandardMaterial({ color: 0xd6d3cd, roughness: 0.92 }), 5.24, 0, 4.56, T, 2.35, 6.26);
     const extRoof = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.03, 2.12), matGlass);
     extRoof.position.set(4.76, 2.38, 5.62); gRoof.add(extRoof);
+
+    // 20 cm Narrow Grated Corridor Metal Grille (GRADE) separating the 20 cm shaft from the Staircase!
+    const matGrille = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.35 });
+    for (let z = 6.72; z <= 10.80; z += 0.14) {
+      addBox(gWalls, matGrille, 4.28, 0, z, 0.02, 2.25, 0.02, false);
+    }
+    [0.08, 1.12, 2.22].forEach(hy => addBox(gWalls, matGrille, 4.28, hy, 6.68, 0.025, 0.03, 4.14, false));
+
+    // REAL 3D EXTERIOR STAIRCASE (ESCADA) rising along the East side behind the metal grille!
+    const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b5ae, roughness: 0.88 });
+    for (let s = 0; s < 14; s++) {
+      const sh = (s + 1) * 0.18;
+      addBox(gWalls, matConcrete, 4.30, 0, 10.54 - s * 0.28, 0.94, sh, 0.28);
+    }
+    // Handrail on staircase
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.04, 4.25), matGrille);
+    rail.position.set(4.36, 2.15, 8.75); rail.rotation.x = 0.56; gWalls.add(rail);
 
     addBox(gWalls, matWhiteWall, 4.18, 2.10, 4.41, 0.86, H - 2.10, T); // P1 header on Y=4.41
     addBox(gWalls, matWhiteWall, 0.34, 2.10, 2.29, 0.74, H - 2.10, T);
@@ -1075,6 +1107,28 @@
       const sp = makeLabelSprite(t, s); sp.position.set(x, y, z); gLabels.add(sp);
     });
 
+    // Procedural veined marble texture for the Nova Cozinha full-wall countertop!
+    function makeMarbleTexture() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f3f2ef'; ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = 'rgba(130, 136, 145, 0.28)';
+      for (let i = 0; i < 28; i++) {
+        ctx.lineWidth = 1 + Math.random() * 2.5;
+        ctx.beginPath();
+        let vx = Math.random() * 512, vy = 0;
+        ctx.moveTo(vx, vy);
+        for (let k = 0; k < 6; k++) { vx += (Math.random() - 0.5) * 90; vy += 90; ctx.lineTo(vx, vy); }
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+    const matMarble = new THREE.MeshStandardMaterial({ map: makeMarbleTexture(), roughness: 0.18, metalness: 0.05 });
+    const matInox = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.22 });
+    const matWoodOak = new THREE.MeshStandardMaterial({ color: 0x9c7350, roughness: 0.62 });
+    const matFoliage = new THREE.MeshStandardMaterial({ color: 0x2f6f4e, roughness: 0.8 });
+
     // ================== DYNAMIC 3D FURNITURE BUILDER (CATALOG + UPLOADED PRODUCT IMAGES!) ==================
     const texLoader3D = new THREE.TextureLoader();
 
@@ -1126,6 +1180,62 @@
           addBox(grp, matMain, x, seatH, y, w, h * 0.30, 0.16);
           addBox(grp, matMain, x, seatH, y + d - 0.16, w, h * 0.30, 0.16);
         }
+      } else if (style === 'marble_kitchen_west') {
+        // FULL-WALL MARBLE COUNTERTOP (2.09 x 0.60 m) + LOWER CABINETS + 72cm GOURMET SINK + STOVE + WALL SUGGAR!
+        // Lower white custom cabinetry + toe kick
+        addBox(grp, matWoodWhite, x, 0.10, y + 0.76, w - 0.03, h - 0.15, d - 0.76);
+        addBox(grp, matSteelDark, x, 0.00, y + 0.76, w - 0.07, 0.10, d - 0.76, false);
+        // Full-wall veined marble slab (60 cm deep x 2.09 m long) + 12 cm marble backsplash (frontão)!
+        addBox(grp, matMarble, x, h - 0.05, y + 0.75, w, 0.05, d - 0.75);
+        addBox(grp, matMarble, x, h, y, 0.025, 0.12, d, false);
+        // 72 cm Stainless Gourmet Sink (Cuba Gourmet 72x44 cm at Y=1.26..1.98) + matte black gooseneck gourmet faucet!
+        addBox(grp, matInox, x + 0.09, h - 0.045, y + 1.06, 0.44, 0.052, 0.72, false);
+        addBox(grp, matSteelDark, x + 0.13, h - 0.038, y + 1.10, 0.36, 0.048, 0.64, false); // deep basin shadow
+        addBox(grp, matWoodOak, x + 0.11, h + 0.006, y + 1.08, 0.40, 0.014, 0.20, false); // cutting board accessory!
+        // Tall matte-black gooseneck gourmet faucet
+        addBox(grp, matSteelDark, x + 0.04, h, y + 1.40, 0.035, 0.36, 0.035, false);
+        addBox(grp, matSteelDark, x + 0.04, h + 0.34, y + 1.40, 0.18, 0.03, 0.035, false);
+        addBox(grp, matSteelDark, x + 0.20, h + 0.27, y + 1.40, 0.03, 0.09, 0.035, false);
+        // Existing Stove (74x47 cm) tucked flush at the NORTH end (y..y+0.74)!
+        addBox(grp, matWoodWhite, x + 0.02, 0.00, y + 0.01, 0.52, h - 0.02, 0.74);
+        addBox(grp, matSteelDark, x + 0.525, 0.16, y + 0.09, 0.02, 0.46, 0.58, false); // oven glass facing East
+        addBox(grp, matInox, x + 0.02, h - 0.02, y + 0.01, 0.52, 0.018, 0.74, false);
+        // 5 stove burners
+        [[0.16,0.16],[0.38,0.16],[0.16,0.58],[0.38,0.58],[0.27,0.37]].forEach(([bx, bz]) => {
+          const br = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.018, 12), matSteelDark);
+          br.position.set(x + bx, h + 0.005, y + bz); grp.add(br);
+        });
+        // WALL-MOUNTED DEPURADOR SUGGAR SLIM (80 cm wide x 48 cm deep at h=1.58m on solid West wall above stove!)
+        addBox(grp, matSteelDark, x, 1.58, y, 0.48, 0.10, 0.80);
+        addBox(grp, matInox, x + 0.46, 1.59, y + 0.02, 0.025, 0.08, 0.76, false); // Suggar front control strip
+        addBox(grp, new THREE.MeshBasicMaterial({ color: 0xfff7ed }), x + 0.12, 1.572, y + 0.12, 0.08, 0.01, 0.56, false); // LED light bar!
+      } else if (style === 'fridge_w') {
+        // Fridge on East wall facing West
+        addBox(grp, matAlum, x, 0, y, w, h, d);
+        addBox(grp, matSteelDark, x - 0.006, h * 0.66, y + 0.04, 0.01, 0.018, d - 0.08, false);
+      } else if (style === 'counter_upper') {
+        // Existing Bancada 85x60 + Marble/Stone top + Overhead Cabinet w/ warm LED!
+        addBox(grp, matWoodWhite, x, 0, y, w, h - 0.04, d);
+        addBox(grp, matMarble, x - 0.01, h - 0.04, y - 0.01, w + 0.02, 0.04, d + 0.02);
+        addBox(grp, matWoodWhite, x + 0.22, 1.52, y, w - 0.22, 0.72, d); // overhead cabinet
+        addBox(grp, new THREE.MeshBasicMaterial({ color: 0xffedd5 }), x + 0.25, 1.512, y + 0.05, 0.04, 0.01, d - 0.10, false);
+      } else if (style === 'rack_ripado') {
+        // Slatted wood TV wall panel (Painel Ripado Freijó) + Floating Slim Rack + TV 55"!
+        addBox(grp, matMain, x, 0.18, y, w, h - 0.18, d);
+        for (let sx = x + 0.04; sx < x + w - 0.04; sx += 0.075) {
+          addBox(grp, matWoodOak, sx, 0.55, y + d - 0.03, 0.035, 1.75, 0.025, false);
+        }
+        const tvW = Math.min(1.26, w * 0.65);
+        addBox(grp, matSteelDark, x + (w - tvW) / 2, 0.92, y + d - 0.07, tvW, 0.72, 0.035);
+      } else if (style === 'buffet_mirror') {
+        // Existing white low Sala cabinet + Large designer wall mirror above it on the gray West wall!
+        addBox(grp, matWoodWhite, x, 0, y, w, h, d);
+        addBox(grp, matMirror, x - 0.01, 0.95, y - 0.20, 0.018, 1.20, d + 0.40, false);
+      } else if (style === 'plant') {
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.34, 16), matWoodOak);
+        pot.position.set(x + w / 2, 0.17, y + d / 2); grp.add(pot);
+        const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 1), matFoliage);
+        leaves.position.set(x + w / 2, 0.82, y + d / 2); leaves.scale.set(1, 1.45, 1); grp.add(leaves);
       } else if (style === 'rack_tv') {
         addBox(grp, matMain, x, 0.05, y, w, h - 0.05, d);
         // Flat screen TV 55" mounted above rack
@@ -1180,12 +1290,13 @@
         // 2 widescreen monitors
         addBox(grp, matSteelDark, x + w * 0.14, h + 0.06, y + 0.10, 0.56, 0.34, 0.03);
         addBox(grp, matSteelDark, x + w * 0.60, h + 0.06, y + 0.10, 0.56, 0.34, 0.03);
-        // 2 ergonomic chairs in front
+        // 2 ergonomic chairs in front + overhead organizer niches on wall!
         const chm = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 });
         addBox(grp, chm, x + w * 0.17, 0.42, y + d + 0.04, 0.46, 0.06, 0.44);
         addBox(grp, chm, x + w * 0.17, 0.48, y + d + 0.42, 0.46, 0.52, 0.06);
         addBox(grp, chm, x + w * 0.63, 0.42, y + d + 0.04, 0.46, 0.06, 0.44);
         addBox(grp, chm, x + w * 0.63, 0.48, y + d + 0.42, 0.46, 0.52, 0.06);
+        addBox(grp, matWoodWhite, x + 0.10, 1.62, y, w - 0.20, 0.36, 0.26); // wall shelves above desk!
       } else if (style === 'bookshelf') {
         addBox(grp, matMain, x, 0, y, w, h, d);
         for (let sh = 0.35; sh < h - 0.2; sh += 0.38) {
@@ -1241,8 +1352,8 @@
       { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [12.8, 13.8, 10.2], target: [0.1, 0.3, 0.2], desc: 'Vista panorâmica 3D da Casita inteira com porta P1 corrigida, corredor externo 1m (Nova Lavanderia), Nova Cozinha e Escritório.' },
       { name: 'Planta 3D (Topo)', tag: 'Topo', pos: [0, 18.8, 0.3], target: [0, 0, 0], desc: 'Vista superior em 3D para conferir circulação, porta P1 no encontro com a janela e distribuição dos ambientes.' },
       { name: 'Sala — Porta P1, Janela e Sofá', tag: 'Sala', pos: [0.55 - CX, 1.55, 4.75 - CZ], target: [4.5 - CX, 1.15, 4.65 - CZ], desc: 'Porta P1 na parede que encontra a janela J4 abrindo para o corredor de 1 m, mesa de jantar colada na Nova Cozinha e TV na canaleta.' },
-      { name: 'Nova Lavanderia (Corredor 1m)', tag: 'Lavanderia', pos: [4.72 - CX, 2.25, 7.30 - CZ], target: [4.75 - CX, 0.85, 5.15 - CZ], desc: 'Corredor externo lateral (~1 m) saindo pela porta P1 ao lado da janela J4, com Máquina Electrolux (63×68,5) e Tanque (59×42).' },
-      { name: 'Nova Cozinha (ant. Lavanderia)', tag: 'Cozinha', pos: [4.75 - CX, 1.58, 1.85 - CZ], target: [2.75 - CX, 0.95, 0.65 - CZ], desc: 'Antiga lavanderia transformada em Nova Cozinha: Pia 1,50 + Fogão 74 + Geladeira 60 sob a janela J1 de 3 m + Bancada 85×60.' },
+      { name: 'Nova Lavanderia + Grade 20cm + Escada', tag: 'Lavanderia', pos: [4.85 - CX, 2.85, 8.60 - CZ], target: [4.65 - CX, 0.85, 5.85 - CZ], desc: 'Lavanderia (>1 m) com Electrolux e Tanque deixando ~20 cm de passagem, estreitando para 20 cm com grade metálica ao lado da escada externa até o final do quarto.' },
+      { name: 'Nova Cozinha (Pia Mármore + Suggar)', tag: 'Cozinha', pos: [4.45 - CX, 1.55, 1.95 - CZ], target: [2.25 - CX, 1.10, 1.05 - CZ], desc: 'Pia de mármore em toda a parede divisa c/ banheiro (2,09×0,60 m), Cuba Gourmet 72 cm, Fogão na ponta norte + Suggar de parede (1,58 m), Geladeira e Bancada na parede leste.' },
       { name: 'Banheiro (Box + Pia + Vaso)', tag: 'Banheiro', pos: [0.65 - CX, 1.45, 2.1 - CZ], target: [1.05 - CX, 1.15, 0.55 - CZ], desc: 'Azulejo 25×25 com faixa decorativa a 1,55 m, viga inclinada NO, box vidro verde e cuba.' },
       { name: 'Quarto (Cama Queen + Guarda-roupa)', tag: 'Quarto', pos: [3.75 - CX, 2.15, 10.55 - CZ], target: [2.05 - CX, 0.80, 7.65 - CZ], desc: 'Guarda-roupa na parede norte + penteadeira + Cama Queen com 93 cm livres aos pés.' },
       { name: 'Escritório (ant. Cozinha)', tag: 'Escritório', pos: [1.35 - CX, 1.95, 13.40 - CZ], target: [2.55 - CX, 0.85, 11.50 - CZ], desc: 'Antiga cozinha transformada em Escritório do casal: bancada dupla de 2,30 m com 2 cadeiras, estante de livros e armário de apoio.' }
