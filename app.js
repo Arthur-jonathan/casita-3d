@@ -63,11 +63,12 @@
     { id: 'opt_tapete', name: 'Tapete Sala Off-White (2,00×1,45)', room: 'sala', cat: 'tapete', x: 1.92, y: 4.65, w: 2.00, d: 1.45, h: 0.015, color: '#e3ddd2', style: 'rug' },
     { id: 'opt_planta', name: 'Planta Decorativa (Vaso)', room: 'sala', cat: 'custom', x: 0.08, y: 5.55, w: 0.36, d: 0.36, h: 1.35, color: '#2f6f4e', style: 'plant' },
 
-    // QUARTO (Preservando 100% o Guarda-roupa + Cômoda marrom das fotos na parede Norte + Cama Queen!):
+    // QUARTO (Preservando 100% o Guarda-roupa + Cômoda marrom das fotos na parede Norte + Cama Queen + TV 43" Articulada!):
     { id: 'opt_gr', name: 'Guarda-roupa Existente (1,78×0,46)', room: 'quarto', cat: 'armario', x: 1.05, y: 6.70, w: 1.78, d: 0.46, h: 2.15, color: '#f4f4f2', style: 'wardrobe_h' },
     { id: 'opt_comoda_ex', name: 'Cômoda Marrom Existente (0,85×0,45)', room: 'quarto', cat: 'armario', x: 2.92, y: 6.70, w: 0.85, d: 0.45, h: 0.74, color: '#7a5236', style: 'dresser' },
     { id: 'opt_cama', name: 'Cama Queen + Cabeceira Linho', room: 'quarto', cat: 'cama', x: 1.04, y: 7.78, w: 1.98, d: 1.58, h: 0.56, color: '#e2e8f0', style: 'bed_e' },
     { id: 'opt_cm2', name: 'Mesa Cabeceira Suspensa', room: 'quarto', cat: 'armario', x: 1.04, y: 9.39, w: 0.36, d: 0.32, h: 0.52, color: '#9c7350', style: 'dresser' },
+    { id: 'opt_tv_quarto', name: 'TV 43" c/ Suporte Articulado', room: 'quarto', cat: 'rack', x: 3.68, y: 9.60, w: 0.24, d: 0.96, h: 0.58, color: '#1e293b', style: 'tv_articulated' },
 
     // ESCRITÓRIO (antiga Cozinha 2,93 x 2,67 m — Ergonomia NR-17 para o casal!):
     { id: 'opt_office_desk', name: 'Bancada Dupla NR-17 (2,40×0,60) + Nichos', room: 'cozinha', cat: 'mesa', x: 1.25, y: 10.99, w: 2.40, d: 0.60, h: 0.75, color: '#a88463', style: 'office_double' },
@@ -105,7 +106,7 @@
 
   // Persist to localStorage & load from URL hash if shared!
   function saveLocal() {
-    try { localStorage.setItem('casita_studio_v6', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('casita_studio_v7', JSON.stringify(state)); } catch (e) {}
   }
   function loadInitialState() {
     // 1. Try URL hash (#layout=...)
@@ -121,9 +122,9 @@
         }
       } catch (e) {}
     }
-    // 2. Try localStorage (v6)
+    // 2. Try localStorage (v7)
     try {
-      const saved = localStorage.getItem('casita_studio_v6');
+      const saved = localStorage.getItem('casita_studio_v7');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -1303,6 +1304,24 @@
         pot.position.set(x + w / 2, 0.17, y + d / 2); grp.add(pot);
         const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 1), matFoliage);
         leaves.position.set(x + w / 2, 0.82, y + d / 2); leaves.scale.set(1, 1.45, 1); grp.add(leaves);
+      } else if (style === 'tv_articulated') {
+        // Wall-mounted 43" Smart TV on articulated arm in the solid SE corner beside window J5 (angled toward bed!)
+        const mountY = 1.48;
+        // Solid wall plate + articulated swing arm
+        addBox(grp, matSteelDark, x + w - 0.04, mountY - 0.08, y + d / 2 - 0.08, 0.04, 0.16, 0.16, false);
+        addBox(grp, matSteelDark, x + w - 0.20, mountY - 0.025, y + d / 2 - 0.025, 0.18, 0.05, 0.05, false);
+        // Angled 43" flat-screen bezel & subtle screen sheen facing the Queen bed pillows!
+        const tvPivot = new THREE.Group();
+        tvPivot.position.set(x + w - 0.22, mountY, y + d / 2);
+        tvPivot.rotation.y = -0.34;
+        const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.035, h, d), matSteelDark);
+        bezel.castShadow = true; tvPivot.add(bezel);
+        const screen = new THREE.Mesh(
+          new THREE.PlaneGeometry(d - 0.05, h - 0.05),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.45 })
+        );
+        screen.rotation.y = -Math.PI / 2; screen.position.x = -0.019; tvPivot.add(screen);
+        grp.add(tvPivot);
       } else if (style === 'rack_tv') {
         addBox(grp, matMain, x, 0.05, y, w, h - 0.05, d);
         // Flat screen TV 55" mounted above rack
@@ -1423,7 +1442,7 @@
       { name: 'Nova Lavanderia + Grade 60cm + Escada', tag: 'Lavanderia', pos: [8.40 - CX, 3.85, 9.20 - CZ], target: [4.65 - CX, -0.30, 7.60 - CZ], desc: 'Lavanderia (>1 m) com Electrolux e Tanque, corredor lateral de 60 cm com grade metálica e escada descendo até a garagem.' },
       { name: 'Nova Cozinha (Pia Mármore + Suggar)', tag: 'Cozinha', pos: [4.45 - CX, 1.55, 1.95 - CZ], target: [2.25 - CX, 1.10, 1.05 - CZ], desc: 'Pia de mármore em toda a parede divisa c/ banheiro (2,09×0,60 m), Cuba Gourmet 72 cm, Fogão na ponta norte + Suggar de parede (1,58 m), Geladeira e Bancada na parede leste.' },
       { name: 'Banheiro (Box + Pia + Vaso)', tag: 'Banheiro', pos: [0.65 - CX, 1.45, 2.1 - CZ], target: [1.05 - CX, 1.15, 0.55 - CZ], desc: 'Azulejo 25×25 com faixa decorativa a 1,55 m, viga inclinada NO, box vidro verde e cuba.' },
-      { name: 'Quarto (Cama Queen + Guarda-roupa)', tag: 'Quarto', pos: [3.75 - CX, 2.15, 10.55 - CZ], target: [2.05 - CX, 0.80, 7.65 - CZ], desc: 'Guarda-roupa na parede norte + penteadeira + Cama Queen com 93 cm livres aos pés.' },
+      { name: 'Quarto (Cama + Guarda-roupa + TV)', tag: 'Quarto', pos: [1.80 - CX, 1.95, 10.60 - CZ], target: [2.85 - CX, 1.05, 8.35 - CZ], desc: 'Guarda-roupa + cômoda existente na parede norte, Cama Queen com 93 cm livres aos pés e TV 43" com suporte articulado ao lado da janela J5 (sem tampar luz ou ventilação!).' },
       { name: 'Escritório (ant. Cozinha)', tag: 'Escritório', pos: [1.35 - CX, 1.95, 13.40 - CZ], target: [2.55 - CX, 0.85, 11.50 - CZ], desc: 'Antiga cozinha transformada em Escritório do casal: bancada dupla de 2,40 m com 2 cadeiras, estante de livros e armário de apoio.' }
     ];
 
