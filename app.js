@@ -7,23 +7,24 @@
 
   // ================== ROOM BOUNDS FOR SMART PLACEMENT & COLLISION ==================
   const ROOM_BOUNDS = {
-    banheiro:   { x0: 0.00, x1: 1.87, y0: 0.00, y1: 2.29, name: 'Banheiro' },
-    lavanderia: { x0: 2.02, x1: 5.24, y0: 0.20, y1: 2.29, name: 'Lavanderia' },
-    sala:       { x0: 0.00, x1: 4.06, y0: 2.44, y1: 6.53, name: 'Sala' },
-    hall:       { x0: 4.06, x1: 5.24, y0: 2.44, y1: 4.41, name: 'Hall Entrada' },
-    corredor:   { x0: 0.00, x1: 0.86, y0: 6.53, y1: 13.36, name: 'Corredor' },
-    quarto:     { x0: 1.01, x1: 3.94, y0: 6.68, y1: 10.82, name: 'Quarto' },
-    cozinha:    { x0: 1.01, x1: 3.94, y0: 10.97, y1: 13.64, name: 'Cozinha' }
+    banheiro:       { x0: 0.00, x1: 1.87, y0: 0.00, y1: 2.29, name: 'Banheiro' },
+    lavanderia:     { x0: 2.02, x1: 5.24, y0: 0.20, y1: 2.29, name: 'Nova Cozinha' },
+    lavanderia_ext: { x0: 4.21, x1: 5.24, y0: 4.56, y1: 6.68, name: 'Nova Lavanderia (Corr. 1m)' },
+    sala:           { x0: 0.00, x1: 4.06, y0: 2.44, y1: 6.53, name: 'Sala' },
+    hall:           { x0: 4.06, x1: 5.24, y0: 2.44, y1: 4.41, name: 'Hall Entrada' },
+    corredor:       { x0: 0.00, x1: 0.86, y0: 6.53, y1: 13.36, name: 'Corredor' },
+    quarto:         { x0: 1.01, x1: 3.94, y0: 6.68, y1: 10.82, name: 'Quarto' },
+    cozinha:        { x0: 1.01, x1: 3.94, y0: 10.97, y1: 13.64, name: 'Escritório' }
   };
 
-  // Door swing clearance boxes (kept clear in optimizer!)
+  // Door swing clearance boxes (P1 NOW ON Y=4.41 meeting window wall J4!)
   const DOOR_ZONES = [
-    { name: 'Porta Entrada P1', x0: 4.36, x1: 5.24, y0: 3.46, y1: 4.36 },
+    { name: 'Porta Entrada P1', x0: 4.16, x1: 5.06, y0: 3.55, y1: 4.44 },
     { name: 'Porta Banheiro P2', x0: 0.32, x1: 1.10, y0: 1.53, y1: 2.30 },
-    { name: 'Vão Lavanderia V1', x0: 2.50, x1: 3.42, y0: 2.15, y1: 2.75 },
+    { name: 'Vão Nova Cozinha V1', x0: 2.50, x1: 3.42, y0: 2.15, y1: 2.75 },
     { name: 'Vão Corredor V2', x0: 0.00, x1: 0.90, y0: 6.10, y1: 6.75 },
     { name: 'Porta Quarto P3', x0: 1.01, x1: 1.88, y0: 9.73, y1: 10.62 },
-    { name: 'Vão Cozinha V3', x0: 0.95, x1: 1.55, y0: 12.35, y1: 13.36 }
+    { name: 'Vão Escritório V3', x0: 0.95, x1: 1.55, y0: 12.35, y1: 13.36 }
   ];
 
   // ================== CURATED FURNITURE PRESETS ==================
@@ -34,52 +35,53 @@
     { id: 'embalado', name: 'Eletro Embalado (foto)', room: 'lavanderia', cat: 'eletro', x: 4.20, y: 1.62, w: 0.65, d: 0.65, h: 0.96, color: '#f4f4f2', style: 'box' },
     { id: 'guarda_roupa', name: 'Guarda-roupa 1,78×0,46', room: 'quarto', cat: 'armario', x: 1.02, y: 6.72, w: 0.46, d: 1.78, h: 2.15, color: '#f4f4f2', style: 'wardrobe' },
     { id: 'comoda', name: 'Cômoda Madeira', room: 'quarto', cat: 'armario', x: 1.02, y: 8.54, w: 0.45, d: 0.85, h: 0.72, color: '#7a5236', style: 'dresser' },
-    { id: 'pia', name: 'Pia Cozinha 1,50×0,55', room: 'cozinha', cat: 'pia', x: 3.39, y: 11.15, w: 0.55, d: 1.50, h: 0.88, color: '#f4f4f2', style: 'sink' },
+    { id: 'pia', name: 'Pia 1,50×0,55', room: 'cozinha', cat: 'pia', x: 3.39, y: 11.15, w: 0.55, d: 1.50, h: 0.88, color: '#f4f4f2', style: 'sink' },
     { id: 'fogao', name: 'Fogão 74×47', room: 'cozinha', cat: 'fogao', x: 3.47, y: 12.76, w: 0.47, d: 0.74, h: 0.86, color: '#f4f4f2', style: 'stove' },
     { id: 'geladeira', name: 'Geladeira 60×66', room: 'cozinha', cat: 'geladeira', x: 1.12, y: 11.00, w: 0.60, d: 0.66, h: 1.75, color: '#cbd5e1', style: 'fridge' },
     { id: 'bancada', name: 'Bancada 85×60', room: 'cozinha', cat: 'bancada', x: 1.82, y: 11.00, w: 0.85, d: 0.60, h: 0.88, color: '#f4f4f2', style: 'counter' }
   ];
 
-  // Preset 2: OTIMIZADO CASAL (Structurally Engineered Best Space Combination!)
+  // Preset 2: PROJETO NOVO DO CASAL (Nova Cozinha + Escritório + Nova Lavanderia no Corredor 1m + Sala & Quarto Otimizados!)
   const PRESET_OTIMIZADO = [
-    // SALA: TV on South wall (uses existing conduit!), Sofa facing TV w/ 1.50m gap, Dining 4-seat NE, Slim Buffet West, Entry Bench!
+    // NOVA COZINHA (antiga Lavanderia 3,12 x 2,09 m): Pia + Fogão + Geladeira sob janela J1 + Bancada na parede sul!
+    { id: 'opt_pia', name: 'Pia Cozinha 1,50×0,55', room: 'lavanderia', cat: 'pia', x: 2.06, y: 0.22, w: 1.50, d: 0.55, h: 0.88, color: '#f4f4f2', style: 'sink' },
+    { id: 'opt_fogao', name: 'Fogão 74×47', room: 'lavanderia', cat: 'fogao', x: 3.68, y: 0.22, w: 0.74, d: 0.47, h: 0.86, color: '#f4f4f2', style: 'stove' },
+    { id: 'opt_gelad', name: 'Geladeira 60×66', room: 'lavanderia', cat: 'geladeira', x: 4.56, y: 0.22, w: 0.60, d: 0.66, h: 1.75, color: '#cbd5e1', style: 'fridge' },
+    { id: 'opt_banc', name: 'Bancada Apoio 85×60', room: 'lavanderia', cat: 'bancada', x: 3.65, y: 1.67, w: 0.85, d: 0.60, h: 0.88, color: '#d9c5ae', style: 'counter' },
+
+    // NOVA LAVANDERIA (Corredor Externo ~1 m fora da porta P1, ao lado da janela J4): Máquina + Tanque!
+    { id: 'opt_maq', name: 'Máquina Electrolux (63×68,5)', room: 'lavanderia_ext', cat: 'eletro', x: 4.58, y: 5.18, w: 0.63, d: 0.685, h: 0.85, color: '#ece8da', style: 'washer' },
+    { id: 'opt_tanque', name: 'Tanque (59×42)', room: 'lavanderia_ext', cat: 'tanque', x: 4.78, y: 5.94, w: 0.42, d: 0.59, h: 0.88, color: '#f3f2ed', style: 'tanque' },
+
+    // SALA: TV na parede Sul (canaleta), Sofá 3L, Mesa Jantar 4L colada na Nova Cozinha, Aparador Slim Oeste!
     { id: 'opt_rack', name: 'Rack + TV 55" (s/ canaleta)', room: 'sala', cat: 'rack', x: 1.70, y: 6.13, w: 2.00, d: 0.38, h: 0.55, color: '#8d6748', style: 'rack_tv', rot: 0 },
     { id: 'opt_sofa', name: 'Sofá 3L Retrátil (2,15×0,92)', room: 'sala', cat: 'sofa', x: 1.62, y: 3.72, w: 2.15, d: 0.92, h: 0.86, color: '#5c6670', style: 'sofa', rot: 0 },
     { id: 'opt_tapete', name: 'Tapete Sala 2,00×1,50', room: 'sala', cat: 'tapete', x: 1.70, y: 4.55, w: 2.00, d: 1.50, h: 0.015, color: '#d6cfc4', style: 'rug' },
-    { id: 'opt_mesa', name: 'Mesa Jantar 4L (1,10×0,70)', room: 'sala', cat: 'mesa', x: 3.56, y: 2.66, w: 1.10, d: 0.70, h: 0.76, color: '#9c7350', style: 'dining_table' },
+    { id: 'opt_mesa', name: 'Mesa Jantar 4L (1,15×0,72)', room: 'sala', cat: 'mesa', x: 3.68, y: 2.58, w: 1.15, d: 0.72, h: 0.76, color: '#9c7350', style: 'dining_table' },
     { id: 'opt_aparador', name: 'Aparador Slim (1,40×0,34)', room: 'sala', cat: 'armario', x: 0.03, y: 3.85, w: 0.34, d: 1.40, h: 0.82, color: '#a88463', style: 'dresser' },
-    { id: 'opt_banco', name: 'Sapateira Hall (0,75×0,32)', room: 'hall', cat: 'armario', x: 4.86, y: 2.52, w: 0.34, d: 0.75, h: 0.48, color: '#7a5236', style: 'dresser' },
 
-    // QUARTO: Guarda-roupa rotated to NORTH wall -> unlocks 93 cm walkway + Cama Queen on West wall + Penteadeira/Home Office NE!
+    // QUARTO: Guarda-roupa parede Norte + Penteadeira + Cama Queen (93 cm livres aos pés) + Criado-mudo Sul!
     { id: 'opt_gr', name: 'Guarda-roupa (Parede Norte)', room: 'quarto', cat: 'armario', x: 1.05, y: 6.70, w: 1.78, d: 0.46, h: 2.15, color: '#f4f4f2', style: 'wardrobe_h' },
-    { id: 'opt_desk', name: 'Escrivaninha / Penteadeira', room: 'quarto', cat: 'mesa', x: 2.90, y: 6.70, w: 1.00, d: 0.46, h: 0.76, color: '#d9c5ae', style: 'desk' },
+    { id: 'opt_pent', name: 'Penteadeira / Cômoda', room: 'quarto', cat: 'mesa', x: 2.90, y: 6.70, w: 1.00, d: 0.46, h: 0.76, color: '#d9c5ae', style: 'desk' },
     { id: 'opt_cama', name: 'Cama Queen (1,58×1,98)', room: 'quarto', cat: 'cama', x: 1.04, y: 7.78, w: 1.98, d: 1.58, h: 0.56, color: '#e2e8f0', style: 'bed_e' },
     { id: 'opt_cm2', name: 'Criado-mudo Sul', room: 'quarto', cat: 'armario', x: 1.04, y: 9.39, w: 0.36, d: 0.32, h: 0.52, color: '#8d6748', style: 'dresser' },
 
-    // COZINHA: Exact measured appliances + slim pantry cabinet on South wall
-    { id: 'opt_pia', name: 'Pia Cozinha 1,50×0,55', room: 'cozinha', cat: 'pia', x: 3.39, y: 11.15, w: 0.55, d: 1.50, h: 0.88, color: '#f4f4f2', style: 'sink' },
-    { id: 'opt_fogao', name: 'Fogão 74×47', room: 'cozinha', cat: 'fogao', x: 3.47, y: 12.76, w: 0.47, d: 0.74, h: 0.86, color: '#f4f4f2', style: 'stove' },
-    { id: 'opt_gelad', name: 'Geladeira 60×66', room: 'cozinha', cat: 'geladeira', x: 1.12, y: 11.00, w: 0.60, d: 0.66, h: 1.75, color: '#cbd5e1', style: 'fridge' },
-    { id: 'opt_banc', name: 'Bancada 85×60', room: 'cozinha', cat: 'bancada', x: 1.82, y: 11.00, w: 0.85, d: 0.60, h: 0.88, color: '#f4f4f2', style: 'counter' },
-    { id: 'opt_desp', name: 'Armário Despensa Slim', room: 'cozinha', cat: 'armario', x: 1.75, y: 13.24, w: 1.20, d: 0.38, h: 1.85, color: '#f4f4f2', style: 'dresser' },
-
-    // LAVANDERIA: Tanque + Electrolux + Armário Multiuso East + Bancada Dobrar
-    { id: 'opt_tanque', name: 'Tanque 59×42', room: 'lavanderia', cat: 'tanque', x: 2.04, y: 1.66, w: 0.42, d: 0.59, h: 0.88, color: '#f3f2ed', style: 'tanque' },
-    { id: 'opt_maq', name: 'Máquina Electrolux', room: 'lavanderia', cat: 'eletro', x: 2.10, y: 0.94, w: 0.685, d: 0.63, h: 0.85, color: '#ece8da', style: 'washer' },
-    { id: 'opt_arm_lav', name: 'Armário Multiuso', room: 'lavanderia', cat: 'armario', x: 4.80, y: 0.45, w: 0.42, d: 0.95, h: 1.85, color: '#f4f4f2', style: 'dresser' },
-    { id: 'opt_banc_lav', name: 'Bancada Passar/Dobrar', room: 'lavanderia', cat: 'bancada', x: 3.80, y: 1.82, w: 1.15, d: 0.45, h: 0.88, color: '#d9c5ae', style: 'counter' }
+    // ESCRITÓRIO (antiga Cozinha 2,93 x 2,67 m): Mesa Dupla Home Office 2,30m + Estante Livros + Armário Apoio!
+    { id: 'opt_office_desk', name: 'Mesa Dupla Home Office (2,30×0,62)', room: 'cozinha', cat: 'mesa', x: 1.30, y: 10.99, w: 2.30, d: 0.62, h: 0.76, color: '#a88463', style: 'office_double' },
+    { id: 'opt_estante', name: 'Estante Livros (1,50×0,40)', room: 'cozinha', cat: 'armario', x: 3.52, y: 11.95, w: 0.40, d: 1.50, h: 2.00, color: '#f4f4f2', style: 'bookshelf' },
+    { id: 'opt_arm_off', name: 'Armário Impressora (1,20×0,44)', room: 'cozinha', cat: 'armario', x: 1.80, y: 13.18, w: 1.20, d: 0.44, h: 0.80, color: '#e2e8f0', style: 'dresser' }
   ];
 
   // Quick-Add Catalog Items
   const QUICK_CATALOG = [
     { name: 'Sofá 3L Compacto', cat: 'sofa', room: 'sala', w: 2.10, d: 0.90, h: 0.86, color: '#5c6670', style: 'sofa' },
     { name: 'Rack + TV 55"', cat: 'rack', room: 'sala', w: 1.80, d: 0.38, h: 0.55, color: '#8d6748', style: 'rack_tv' },
-    { name: 'Mesa Jantar 4L', cat: 'mesa', room: 'sala', w: 1.20, d: 0.80, h: 0.76, color: '#9c7350', style: 'dining_table' },
-    { name: 'Poltrona Leitura', cat: 'sofa', room: 'sala', w: 0.80, d: 0.82, h: 0.84, color: '#b47b56', style: 'sofa' },
+    { name: 'Mesa Jantar 4L', cat: 'mesa', room: 'sala', w: 1.15, d: 0.75, h: 0.76, color: '#9c7350', style: 'dining_table' },
+    { name: 'Mesa Home Office', cat: 'mesa', room: 'cozinha', w: 1.50, d: 0.60, h: 0.76, color: '#a88463', style: 'office_double' },
+    { name: 'Estante Livros', cat: 'armario', room: 'cozinha', w: 0.40, d: 1.20, h: 2.00, color: '#f4f4f2', style: 'bookshelf' },
     { name: 'Cama Queen', cat: 'cama', room: 'quarto', w: 1.98, d: 1.58, h: 0.56, color: '#e2e8f0', style: 'bed_e' },
-    { name: 'Cama Casal', cat: 'cama', room: 'quarto', w: 1.88, d: 1.38, h: 0.54, color: '#e2e8f0', style: 'bed_e' },
-    { name: 'Escrivaninha', cat: 'mesa', room: 'quarto', w: 1.10, d: 0.50, h: 0.76, color: '#d9c5ae', style: 'desk' },
-    { name: 'Armário Multiuso', cat: 'armario', room: 'lavanderia', w: 0.80, d: 0.42, h: 1.85, color: '#f4f4f2', style: 'dresser' }
+    { name: 'Armário Cozinha', cat: 'armario', room: 'lavanderia', w: 0.85, d: 0.52, h: 0.88, color: '#f4f4f2', style: 'counter' },
+    { name: 'Poltrona Leitura', cat: 'sofa', room: 'cozinha', w: 0.80, d: 0.80, h: 0.84, color: '#b47b56', style: 'sofa' }
   ];
 
   // ================== APPLICATION STATE ==================
@@ -100,7 +102,7 @@
 
   // Persist to localStorage & load from URL hash if shared!
   function saveLocal() {
-    try { localStorage.setItem('casita_studio_v2', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('casita_studio_v3', JSON.stringify(state)); } catch (e) {}
   }
   function loadInitialState() {
     // 1. Try URL hash (#layout=...)
@@ -116,9 +118,9 @@
         }
       } catch (e) {}
     }
-    // 2. Try localStorage
+    // 2. Try localStorage (v3)
     try {
-      const saved = localStorage.getItem('casita_studio_v2');
+      const saved = localStorage.getItem('casita_studio_v3');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -652,13 +654,14 @@
     ctx.fillRect(px(2.52), py(2.29), ps(0.88), ps(0.15));
 
     // Room labels
-    ctx.fillStyle = 'rgba(15,23,42,0.35)';
-    ctx.font = 'bold 11px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(15,23,42,0.38)';
+    ctx.font = 'bold 10.5px Segoe UI'; ctx.textAlign = 'center';
     ctx.fillText('BANHEIRO', px(0.93), py(1.32));
-    ctx.fillText('LAVANDERIA', px(3.60), py(1.15));
+    ctx.fillText('NOVA COZINHA', px(3.60), py(1.15));
     ctx.fillText('SALA', px(2.10), py(4.50));
+    ctx.fillText('LAV. EXT.', px(4.72), py(4.92));
     ctx.fillText('QUARTO', px(2.48), py(8.70));
-    ctx.fillText('COZINHA', px(2.48), py(12.35));
+    ctx.fillText('ESCRITÓRIO', px(2.48), py(12.35));
 
     // Dynamic furniture items (draw rugs first!)
     const sorted = [...state.items].sort((a, b) => (a.cat === 'tapete' ? -1 : 1) - (b.cat === 'tapete' ? -1 : 1));
@@ -899,9 +902,11 @@
     }
     addFloorRect(0, 0, 1.87, 2.29); addFloorRect(2.02, 0.20, 3.22, 2.09);
     addFloorRect(0, 2.44, 4.06, 4.09); addFloorRect(4.06, 2.44, 1.18, 1.97);
+    addFloorRect(4.21, 4.56, 1.03, 2.12); // Corredor externo ~1m (Nova Lavanderia)
     addFloorRect(0, 6.53, 0.86, 6.83); addFloorRect(1.01, 6.68, 2.93, 4.14);
     addFloorRect(1.01, 10.97, 2.93, 2.67);
-    addFloorRect(0.34, 2.29, 0.74, 0.15); addFloorRect(0.86, 9.75, 0.15, 0.85); addFloorRect(0.86, 12.37, 0.15, 0.97);
+    addFloorRect(0.34, 2.29, 0.74, 0.15); addFloorRect(4.18, 4.41, 0.86, 0.15);
+    addFloorRect(0.86, 9.75, 0.15, 0.85); addFloorRect(0.86, 12.37, 0.15, 0.97);
 
     const soleira = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.018, 0.16), matBlackStone);
     soleira.position.set(2.96, 0.009, 2.365); root.add(soleira);
@@ -913,9 +918,14 @@
       group.add(m); return m;
     }
 
-    // Walls + Headers + Sills
+    // Walls + Headers + Sills (P1 NOW ON Y=4.41 meeting window wall J4!)
     WALL_SEGMENTS.forEach(([x, z, w, d]) => addBox(gWalls, matWhiteWall, x, 0, z, w, H, d));
-    addBox(gWalls, matWhiteWall, 5.24, 2.10, 3.48, T, H - 2.10, 0.86);
+    // Exterior 1m Corridor outer boundary wall (muro leste 2.20m + translucent cover)
+    addBox(gWalls, new THREE.MeshStandardMaterial({ color: 0xd6d3cd, roughness: 0.92 }), 5.24, 0, 4.56, T, 2.25, 2.12);
+    const extRoof = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.03, 2.12), matGlass);
+    extRoof.position.set(4.76, 2.38, 5.62); gRoof.add(extRoof);
+
+    addBox(gWalls, matWhiteWall, 4.18, 2.10, 4.41, 0.86, H - 2.10, T); // P1 header on Y=4.41
     addBox(gWalls, matWhiteWall, 0.34, 2.10, 2.29, 0.74, H - 2.10, T);
     addBox(gWalls, matWhiteWall, 2.52, 2.15, 2.29, 0.88, H - 2.15, T);
     addBox(gWalls, matWhiteWall, 0.00, 2.15, 6.53, 0.86, H - 2.15, T);
@@ -927,13 +937,13 @@
     addBox(gWalls, matWhiteWall, 4.06, 0, 4.74, T, 1.05, 1.46); addBox(gWalls, matWhiteWall, 4.06, 2.05, 4.74, T, H - 2.05, 1.46);
     addBox(gWalls, matWhiteWall, 3.94, 0, 8.00, T, 1.05, 1.50); addBox(gWalls, matWhiteWall, 3.94, 2.05, 8.00, T, H - 2.05, 1.50);
 
-    // Sala Gray Accent Walls
+    // Sala Gray Accent Walls (East wall X=5.24 is now SOLID GRAY; Y=4.41 return wall has P1 cutout!)
     const eps = 0.005;
     addBox(gWalls, matGrayWall, 0, 0.08, 2.44, eps, H - 0.08, 4.09, false);
-    addBox(gWalls, matGrayWall, 5.24 - eps, 0.08, 2.44, eps, H - 0.08, 1.04, false);
-    addBox(gWalls, matGrayWall, 5.24 - eps, 2.10, 3.48, eps, H - 2.10, 0.86, false);
-    addBox(gWalls, matGrayWall, 5.24 - eps, 0.08, 4.34, eps, H - 0.08, 0.07, false);
-    addBox(gWalls, matGrayWall, 4.06, 0.08, 4.41 - eps, 1.18, H - 0.08, eps, false);
+    addBox(gWalls, matGrayWall, 5.24 - eps, 0.08, 2.44, eps, H - 0.08, 1.97, false); // Solid gray East wall!
+    addBox(gWalls, matGrayWall, 4.06, 0.08, 4.41 - eps, 0.12, H - 0.08, eps, false); // West jamb of P1
+    addBox(gWalls, matGrayWall, 5.04, 0.08, 4.41 - eps, 0.20, H - 0.08, eps, false); // East jamb of P1
+    addBox(gWalls, matGrayWall, 4.18, 2.10, 4.41 - eps, 0.86, H - 2.10, eps, false); // Header over P1
     addBox(gWalls, matGrayWall, 4.06 - eps, 0.08, 4.41, eps, H - 0.08, 0.33, false);
     addBox(gWalls, matGrayWall, 4.06 - eps, 0.08, 6.20, eps, H - 0.08, 0.33, false);
     addBox(gWalls, matGrayWall, 4.06 - eps, 0.08, 4.74, eps, 0.97, 1.46, false);
@@ -1006,12 +1016,14 @@
     });
     const j5g = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.92, 0.50), matGlass); j5g.position.set(4.015, 1.55, 8.75); gWalls.add(j5g);
 
-    // P1 Aluminum Front Door
-    addBox(gWalls, matAlum, 5.28, 0, 3.48, 0.06, 2.10, 0.04); addBox(gWalls, matAlum, 5.28, 0, 4.30, 0.06, 2.10, 0.04);
-    addBox(gWalls, matAlum, 5.29, 0.02, 3.52, 0.04, 0.52, 0.78);
-    const p1g = new THREE.Mesh(new THREE.BoxGeometry(0.012, 1.48, 0.78), matGlassFrosted); p1g.position.set(5.31, 1.30, 3.91); gWalls.add(p1g);
-    for (let i = 1; i <= 3; i++) addBox(gWalls, matAlum, 5.29, 0.54, 3.48 + i * 0.215, 0.03, 1.52, 0.018, false);
-    addBox(gWalls, matSteelDark, 5.25, 0.98, 3.54, 0.08, 0.03, 0.09, false);
+    // P1 Aluminum Front Door — ON Y=4.41 (X=4.18..5.04) meeting window wall J4, opening into 1m exterior corridor!
+    addBox(gWalls, matAlum, 4.18, 0, 4.45, 0.04, 2.10, 0.06);
+    addBox(gWalls, matAlum, 5.00, 0, 4.45, 0.04, 2.10, 0.06);
+    addBox(gWalls, matAlum, 4.18, 2.06, 4.45, 0.86, 0.04, 0.06);
+    addBox(gWalls, matAlum, 4.22, 0.02, 4.46, 0.78, 0.52, 0.04); // bottom louvers
+    const p1g = new THREE.Mesh(new THREE.BoxGeometry(0.78, 1.48, 0.012), matGlassFrosted); p1g.position.set(4.61, 1.30, 4.48); gWalls.add(p1g);
+    for (let i = 1; i <= 3; i++) addBox(gWalls, matAlum, 4.18 + i * 0.215, 0.54, 4.465, 0.018, 1.52, 0.03, false);
+    addBox(gWalls, matSteelDark, 4.92, 0.98, 4.42, 0.09, 0.03, 0.08, false);
 
     // P2 & P3 Interior Doors (properly swung inward!)
     const doorP2 = new THREE.Group(); doorP2.position.set(0.36, 0, 2.29); doorP2.rotation.y = 1.30;
@@ -1059,7 +1071,7 @@
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
       sp.scale.set(1.30, 0.40, 1); return sp;
     }
-    [['BANHEIRO','4,28 m²',0.93,2.92,1.14],['LAVANDERIA','6,30 m²',3.63,2.92,1.20],['SALA + HALL','18,93 m²',2.30,2.92,4.45],['CORREDOR','5,74 m²',0.43,2.92,9.75],['QUARTO','11,92 m²',2.50,2.92,8.70],['COZINHA','7,82 m²',2.45,2.92,12.30]].forEach(([t,s,x,y,z]) => {
+    [['BANHEIRO','4,28 m²',0.93,2.92,1.14],['NOVA COZINHA','6,30 m²',3.63,2.92,1.20],['SALA + HALL','18,93 m²',2.30,2.92,4.45],['NOVA LAVANDERIA','Corredor 1m',4.75,2.75,5.60],['CORREDOR','5,74 m²',0.43,2.92,9.75],['QUARTO','11,92 m²',2.50,2.92,8.70],['ESCRITÓRIO','7,82 m²',2.45,2.92,12.30]].forEach(([t,s,x,y,z]) => {
       const sp = makeLabelSprite(t, s); sp.position.set(x, y, z); gLabels.add(sp);
     });
 
@@ -1159,6 +1171,26 @@
         addBox(grp, matMain, x, h - 0.035, y, w, 0.035, d);
         addBox(grp, matSteelDark, x + 0.02, 0, y + 0.02, 0.04, h - 0.035, d - 0.04);
         addBox(grp, matSteelDark, x + w - 0.06, 0, y + 0.02, 0.04, h - 0.035, d - 0.04);
+      } else if (style === 'office_double') {
+        // Dual Home Office workstation with 2 monitors & 2 ergonomic chairs!
+        addBox(grp, matMain, x, h - 0.04, y, w, 0.04, d);
+        addBox(grp, matSteelDark, x + 0.03, 0, y + 0.03, 0.04, h - 0.04, d - 0.06);
+        addBox(grp, matSteelDark, x + w / 2 - 0.02, 0, y + 0.03, 0.04, h - 0.04, d - 0.06);
+        addBox(grp, matSteelDark, x + w - 0.07, 0, y + 0.03, 0.04, h - 0.04, d - 0.06);
+        // 2 widescreen monitors
+        addBox(grp, matSteelDark, x + w * 0.14, h + 0.06, y + 0.10, 0.56, 0.34, 0.03);
+        addBox(grp, matSteelDark, x + w * 0.60, h + 0.06, y + 0.10, 0.56, 0.34, 0.03);
+        // 2 ergonomic chairs in front
+        const chm = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 });
+        addBox(grp, chm, x + w * 0.17, 0.42, y + d + 0.04, 0.46, 0.06, 0.44);
+        addBox(grp, chm, x + w * 0.17, 0.48, y + d + 0.42, 0.46, 0.52, 0.06);
+        addBox(grp, chm, x + w * 0.63, 0.42, y + d + 0.04, 0.46, 0.06, 0.44);
+        addBox(grp, chm, x + w * 0.63, 0.48, y + d + 0.42, 0.46, 0.52, 0.06);
+      } else if (style === 'bookshelf') {
+        addBox(grp, matMain, x, 0, y, w, h, d);
+        for (let sh = 0.35; sh < h - 0.2; sh += 0.38) {
+          addBox(grp, matSteelDark, x - 0.01, sh, y + 0.04, 0.02, 0.025, d - 0.08, false);
+        }
       } else if (style === 'rug') {
         addBox(grp, matMain, x, 0.004, y, w, 0.014, d, false);
       } else {
@@ -1206,14 +1238,14 @@
 
     // Camera Presets
     const CAMERAS = [
-      { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [12.8, 13.8, 10.2], target: [0.1, 0.3, 0.2], desc: 'Vista panorâmica 3D da Casita inteira (54,99 m²). Clique em qualquer móvel para editar ou alterne os layouts à esquerda.' },
-      { name: 'Planta 3D (Topo)', tag: 'Topo', pos: [0, 18.8, 0.3], target: [0, 0, 0], desc: 'Vista superior em 3D para conferir circulação, abertura de portas e aproveitamento de espaço.' },
-      { name: 'Sala — Entrada e Sofá', tag: 'Foto 07', pos: [0.55 - CX, 1.52, 4.75 - CZ], target: [4.5 - CX, 1.15, 4.9 - CZ], desc: 'Parede cinza recuada com porta P1, janela gradeada J4, sofá retrátil e TV sobre a canaleta.' },
-      { name: 'Sala — Banheiro e Lavanderia', tag: 'Foto 11', pos: [2.45 - CX, 1.52, 6.1 - CZ], target: [2.1 - CX, 1.2, 2.2 - CZ], desc: 'Parede norte branca (5,24 m), porta P2 do banheiro, vão V1 com soleira preta e mesa de jantar.' },
-      { name: 'Lavanderia (Janela + Tanque)', tag: 'Foto 05', pos: [4.6 - CX, 1.48, 1.55 - CZ], target: [2.15 - CX, 1.1, 1.25 - CZ], desc: 'Janela maxim-ar 4 módulos com película rosada, basculante interno, tanque e Electrolux.' },
-      { name: 'Banheiro (Box + Pia + Vaso)', tag: 'Fotos 13–16', pos: [0.65 - CX, 1.45, 2.1 - CZ], target: [1.05 - CX, 1.15, 0.55 - CZ], desc: 'Azulejo 25×25 com faixa decorativa a 1,55 m, viga inclinada NO, box vidro verde e cuba.' },
-      { name: 'Quarto (Cama + Guarda-roupa)', tag: 'Fotos 4–10', pos: [3.75 - CX, 2.15, 10.55 - CZ], target: [2.05 - CX, 0.80, 7.65 - CZ], desc: 'Compare o layout Otimizado (guarda-roupa na parede norte + cama Queen com 93 cm de passagem) vs. Estado Atual!' },
-      { name: 'Cozinha (Layout Medido)', tag: 'Croqui', pos: [1.35 - CX, 2.05, 13.40 - CZ], target: [2.95 - CX, 0.85, 11.75 - CZ], desc: 'Pia 1,50×0,55, fogão 74×47, geladeira 60×66 e bancada 85×60 em escala real.' }
+      { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [12.8, 13.8, 10.2], target: [0.1, 0.3, 0.2], desc: 'Vista panorâmica 3D da Casita inteira com porta P1 corrigida, corredor externo 1m (Nova Lavanderia), Nova Cozinha e Escritório.' },
+      { name: 'Planta 3D (Topo)', tag: 'Topo', pos: [0, 18.8, 0.3], target: [0, 0, 0], desc: 'Vista superior em 3D para conferir circulação, porta P1 no encontro com a janela e distribuição dos ambientes.' },
+      { name: 'Sala — Porta P1, Janela e Sofá', tag: 'Sala', pos: [0.55 - CX, 1.55, 4.75 - CZ], target: [4.5 - CX, 1.15, 4.65 - CZ], desc: 'Porta P1 na parede que encontra a janela J4 abrindo para o corredor de 1 m, mesa de jantar colada na Nova Cozinha e TV na canaleta.' },
+      { name: 'Nova Lavanderia (Corredor 1m)', tag: 'Lavanderia', pos: [4.72 - CX, 2.25, 7.30 - CZ], target: [4.75 - CX, 0.85, 5.15 - CZ], desc: 'Corredor externo lateral (~1 m) saindo pela porta P1 ao lado da janela J4, com Máquina Electrolux (63×68,5) e Tanque (59×42).' },
+      { name: 'Nova Cozinha (ant. Lavanderia)', tag: 'Cozinha', pos: [4.75 - CX, 1.58, 1.85 - CZ], target: [2.75 - CX, 0.95, 0.65 - CZ], desc: 'Antiga lavanderia transformada em Nova Cozinha: Pia 1,50 + Fogão 74 + Geladeira 60 sob a janela J1 de 3 m + Bancada 85×60.' },
+      { name: 'Banheiro (Box + Pia + Vaso)', tag: 'Banheiro', pos: [0.65 - CX, 1.45, 2.1 - CZ], target: [1.05 - CX, 1.15, 0.55 - CZ], desc: 'Azulejo 25×25 com faixa decorativa a 1,55 m, viga inclinada NO, box vidro verde e cuba.' },
+      { name: 'Quarto (Cama Queen + Guarda-roupa)', tag: 'Quarto', pos: [3.75 - CX, 2.15, 10.55 - CZ], target: [2.05 - CX, 0.80, 7.65 - CZ], desc: 'Guarda-roupa na parede norte + penteadeira + Cama Queen com 93 cm livres aos pés.' },
+      { name: 'Escritório (ant. Cozinha)', tag: 'Escritório', pos: [1.35 - CX, 1.95, 13.40 - CZ], target: [2.55 - CX, 0.85, 11.50 - CZ], desc: 'Antiga cozinha transformada em Escritório do casal: bancada dupla de 2,30 m com 2 cadeiras, estante de livros e armário de apoio.' }
     ];
 
     let animCam = null;
