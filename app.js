@@ -7,13 +7,13 @@
 
   // ================== ROOM BOUNDS FOR SMART PLACEMENT & COLLISION ==================
   const ROOM_BOUNDS = {
-    banheiro:   { x0: 0.02, x1: 1.85, y0: 0.02, y1: 2.27, name: 'Banheiro' },
-    lavanderia: { x0: 2.04, x1: 5.22, y0: 0.22, y1: 2.27, name: 'Lavanderia' },
-    sala:       { x0: 0.02, x1: 4.04, y0: 2.46, y1: 6.51, name: 'Sala' },
-    hall:       { x0: 4.06, x1: 5.22, y0: 2.46, y1: 4.39, name: 'Hall Entrada' },
-    corredor:   { x0: 0.02, x1: 0.84, y0: 6.55, y1: 13.34, name: 'Corredor' },
-    quarto:     { x0: 1.03, x1: 3.92, y0: 6.70, y1: 10.80, name: 'Quarto' },
-    cozinha:    { x0: 1.03, x1: 3.92, y0: 10.99, y1: 13.62, name: 'Cozinha' }
+    banheiro:   { x0: 0.00, x1: 1.87, y0: 0.00, y1: 2.29, name: 'Banheiro' },
+    lavanderia: { x0: 2.02, x1: 5.24, y0: 0.20, y1: 2.29, name: 'Lavanderia' },
+    sala:       { x0: 0.00, x1: 4.06, y0: 2.44, y1: 6.53, name: 'Sala' },
+    hall:       { x0: 4.06, x1: 5.24, y0: 2.44, y1: 4.41, name: 'Hall Entrada' },
+    corredor:   { x0: 0.00, x1: 0.86, y0: 6.53, y1: 13.36, name: 'Corredor' },
+    quarto:     { x0: 1.01, x1: 3.94, y0: 6.68, y1: 10.82, name: 'Quarto' },
+    cozinha:    { x0: 1.01, x1: 3.94, y0: 10.97, y1: 13.64, name: 'Cozinha' }
   };
 
   // Door swing clearance boxes (kept clear in optimizer!)
@@ -1206,14 +1206,14 @@
 
     // Camera Presets
     const CAMERAS = [
-      { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [10.5, 11.2, 8.5], target: [0, 0.5, 0], desc: 'Vista panorâmica 3D da Casita inteira (54,99 m²). Clique em qualquer móvel para editar ou alterne os layouts à esquerda.' },
-      { name: 'Planta 3D (Topo)', tag: 'Topo', pos: [0, 17.8, 0.3], target: [0, 0, 0], desc: 'Vista superior em 3D para conferir circulação, abertura de portas e aproveitamento de espaço.' },
+      { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [12.8, 13.8, 10.2], target: [0.1, 0.3, 0.2], desc: 'Vista panorâmica 3D da Casita inteira (54,99 m²). Clique em qualquer móvel para editar ou alterne os layouts à esquerda.' },
+      { name: 'Planta 3D (Topo)', tag: 'Topo', pos: [0, 18.8, 0.3], target: [0, 0, 0], desc: 'Vista superior em 3D para conferir circulação, abertura de portas e aproveitamento de espaço.' },
       { name: 'Sala — Entrada e Sofá', tag: 'Foto 07', pos: [0.55 - CX, 1.52, 4.75 - CZ], target: [4.5 - CX, 1.15, 4.9 - CZ], desc: 'Parede cinza recuada com porta P1, janela gradeada J4, sofá retrátil e TV sobre a canaleta.' },
       { name: 'Sala — Banheiro e Lavanderia', tag: 'Foto 11', pos: [2.45 - CX, 1.52, 6.1 - CZ], target: [2.1 - CX, 1.2, 2.2 - CZ], desc: 'Parede norte branca (5,24 m), porta P2 do banheiro, vão V1 com soleira preta e mesa de jantar.' },
       { name: 'Lavanderia (Janela + Tanque)', tag: 'Foto 05', pos: [4.6 - CX, 1.48, 1.55 - CZ], target: [2.15 - CX, 1.1, 1.25 - CZ], desc: 'Janela maxim-ar 4 módulos com película rosada, basculante interno, tanque e Electrolux.' },
       { name: 'Banheiro (Box + Pia + Vaso)', tag: 'Fotos 13–16', pos: [0.65 - CX, 1.45, 2.1 - CZ], target: [1.05 - CX, 1.15, 0.55 - CZ], desc: 'Azulejo 25×25 com faixa decorativa a 1,55 m, viga inclinada NO, box vidro verde e cuba.' },
-      { name: 'Quarto (Cama + Guarda-roupa)', tag: 'Fotos 4–10', pos: [3.45 - CX, 1.58, 10.3 - CZ], target: [1.8 - CX, 1.0, 7.6 - CZ], desc: 'Compare o layout Otimizado (guarda-roupa na parede norte + cama Queen com 93 cm de passagem) vs. Estado Atual!' },
-      { name: 'Cozinha (Layout Medido)', tag: 'Croqui', pos: [1.45 - CX, 1.55, 13.15 - CZ], target: [2.95 - CX, 0.95, 11.75 - CZ], desc: 'Pia 1,50×0,55, fogão 74×47, geladeira 60×66 e bancada 85×60 em escala real.' }
+      { name: 'Quarto (Cama + Guarda-roupa)', tag: 'Fotos 4–10', pos: [3.75 - CX, 2.15, 10.55 - CZ], target: [2.05 - CX, 0.80, 7.65 - CZ], desc: 'Compare o layout Otimizado (guarda-roupa na parede norte + cama Queen com 93 cm de passagem) vs. Estado Atual!' },
+      { name: 'Cozinha (Layout Medido)', tag: 'Croqui', pos: [1.35 - CX, 2.05, 13.40 - CZ], target: [2.95 - CX, 0.85, 11.75 - CZ], desc: 'Pia 1,50×0,55, fogão 74×47, geladeira 60×66 e bancada 85×60 em escala real.' }
     ];
 
     let animCam = null;
