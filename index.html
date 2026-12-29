@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Casita 3D Studio — Projeto Interativo, Otimizador de Espaço &amp; Upload de Móveis</title>
-  <link rel="stylesheet" href="./style.css?v=7" />
+  <link rel="stylesheet" href="./style.css?v=8" />
 </head>
 <body>
 <div class="app">
@@ -87,7 +87,20 @@
           <p>Vista panorâmica 3D da Casita inteira (54,99 m²). Clique em qualquer móvel para editar ou use "+ Subir Foto de Produto" no topo.</p>
         </div>
         <div class="hud-overlay">
-          <strong>Controles:</strong> Arrastar = Orbitar • Botão Dir. = Mover • Scroll = Zoom • <strong>Clique no móvel</strong> para editar
+          <strong>Teclado:</strong> W/A/S/D ou Setas = Andar • Q/E = Altura • Arrastar = Olhar
+        </div>
+        <div class="nav-dock" id="nav-dock">
+          <button class="nav-btn" onclick="stepRoom(-1)" title="Cômodo Anterior">◀</button>
+          <span class="nav-room-label" id="nav-room-name">Maquete Geral</span>
+          <button class="nav-btn" onclick="stepRoom(1)" title="Próximo Cômodo">▶</button>
+          <div class="nav-sep"></div>
+          <button class="nav-btn" onclick="walkMove('left')" title="Andar p/ Esquerda (A)">←</button>
+          <button class="nav-btn accent" onclick="walkMove('fwd')" title="Andar p/ Frente (W)">↑</button>
+          <button class="nav-btn" onclick="walkMove('back')" title="Andar p/ Trás (S)">↓</button>
+          <button class="nav-btn" onclick="walkMove('right')" title="Andar p/ Direita (D)">→</button>
+          <div class="nav-sep"></div>
+          <button class="nav-btn" onclick="walkZoom(0.75)" title="Aproximar Zoom">+</button>
+          <button class="nav-btn" onclick="walkZoom(1.30)" title="Afastar Zoom">−</button>
         </div>
       </div>
 
@@ -786,6 +799,6 @@ window.CASITA_WALLS = [[-0.15,-0.15,0.15,13.66,"ext"],[0,-0.15,0.22,0.15,"ext"],
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="./app.js?v=7"></script>
+<script src="./app.js?v=8"></script>
 </body>
 </html>
