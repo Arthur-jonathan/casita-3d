@@ -813,8 +813,10 @@
     const camera = new THREE.PerspectiveCamera(48, Math.max(1, wrap.clientWidth) / Math.max(1, wrap.clientHeight), 0.05, 100);
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.dampingFactor = 0.08;
+    controls.screenSpacePanning = true;
+    controls.minDistance = 0.25;
+    controls.maxPolarAngle = Math.PI * 0.92;
 
     const hemi = new THREE.HemisphereLight(0xf8fafc, 0x334155, 0.9);
     scene.add(hemi);
@@ -1447,13 +1449,64 @@
     ];
 
     let animCam = null;
+    let currentCamIdx = 0;
+    controls.addEventListener('start', () => { animCam = null; });
+
     function goCam(idx, btn) {
-      const c = CAMERAS[idx];
-      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      currentCamIdx = (idx + CAMERAS.length) % CAMERAS.length;
+      const c = CAMERAS[currentCamIdx];
+      document.querySelectorAll('.cam-btn').forEach((b, i) => b.classList.toggle('active', i === currentCamIdx));
       if (btn) btn.classList.add('active');
       document.getElementById('cam-info').innerHTML = '<h3>' + c.name + '</h3><p>' + c.desc + '</p>';
+      const lbl = document.getElementById('nav-room-name');
+      if (lbl) lbl.textContent = c.tag;
       animCam = { t: 0, fp: camera.position.clone(), tp: new THREE.Vector3(...c.pos), ft: controls.target.clone(), tt: new THREE.Vector3(...c.target) };
     }
+
+    // Room-by-room walkthrough navigation (buttons + WASD / arrow keys!)
+    window.stepRoom = function (delta) {
+      goCam(currentCamIdx + delta);
+    };
+    window.walkMove = function (dir, step = 0.9) {
+      animCam = null;
+      const forward = new THREE.Vector3();
+      camera.getWorldDirection(forward);
+      forward.y = 0;
+      if (forward.lengthSq() < 0.0001) forward.set(0, 0, -1);
+      forward.normalize();
+      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+      const delta = new THREE.Vector3();
+      if (dir === 'fwd') delta.addScaledVector(forward, step);
+      if (dir === 'back') delta.addScaledVector(forward, -step);
+      if (dir === 'right') delta.addScaledVector(right, step);
+      if (dir === 'left') delta.addScaledVector(right, -step);
+      if (dir === 'up') delta.y += step * 0.65;
+      if (dir === 'down') delta.y -= step * 0.65;
+      camera.position.add(delta);
+      controls.target.add(delta);
+      controls.update();
+    };
+    window.walkZoom = function (factor) {
+      animCam = null;
+      const offset = camera.position.clone().sub(controls.target);
+      offset.multiplyScalar(factor);
+      if (offset.length() < 0.28) offset.setLength(0.28);
+      if (offset.length() > 38) offset.setLength(38);
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    };
+
+    // Keyboard walkthrough (W/A/S/D, Arrow keys, Q/E elevation)
+    const keysDown = new Set();
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (['w','a','s','d','q','e','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) {
+        keysDown.add(k);
+        if (k.startsWith('arrow')) e.preventDefault();
+      }
+    });
+    window.addEventListener('keyup', (e) => keysDown.delete(e.key.toLowerCase()));
     const camBox = document.getElementById('cam-buttons');
     CAMERAS.forEach((c, idx) => {
       const b = document.createElement('button');
@@ -1496,6 +1549,15 @@
 
     (function animate() {
       requestAnimationFrame(animate);
+      if (keysDown.size > 0) {
+        const sp = 0.085;
+        if (keysDown.has('w') || keysDown.has('arrowup')) window.walkMove('fwd', sp);
+        if (keysDown.has('s') || keysDown.has('arrowdown')) window.walkMove('back', sp);
+        if (keysDown.has('a') || keysDown.has('arrowleft')) window.walkMove('left', sp);
+        if (keysDown.has('d') || keysDown.has('arrowright')) window.walkMove('right', sp);
+        if (keysDown.has('e')) window.walkMove('up', sp);
+        if (keysDown.has('q')) window.walkMove('down', sp);
+      }
       if (animCam) {
         animCam.t = Math.min(1, animCam.t + 0.06);
         const e = 1 - Math.pow(1 - animCam.t, 3);
