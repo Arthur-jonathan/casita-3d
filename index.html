@@ -41,8 +41,8 @@
           <div class="sec-title">Combinação de Espaço (Presets)</div>
           <div class="preset-grid">
             <button class="preset-btn active" data-preset="otimizado" onclick="applyPreset('otimizado')">
-              <strong>★ Otimizado Casal (Melhor Espaço)</strong>
-              <span>Guarda-roupa parede norte + Cama Queen (93 cm livres) + Sala c/ TV na canaleta + Jantar 4L</span>
+              <strong>★ Projeto Novo do Casal (Rev. 02)</strong>
+              <span>Nova Cozinha (ant. Lavanderia) + Escritório (ant. Cozinha) + Lavanderia no Corredor 1m + Cama Queen</span>
             </button>
             <button class="preset-btn" data-preset="atual" onclick="applyPreset('atual')">
               <strong>Estado Atual (100% Fotos)</strong>
@@ -154,160 +154,98 @@
   </defs>
   
     <g id="abnt-panel" font-family="Segoe UI, Arial, sans-serif">
-      <!-- Outer Blueprint Frame -->
       <rect x="16" y="16" width="1148" height="948" fill="none" stroke="#0f172a" stroke-width="2"/>
       <rect x="22" y="22" width="1136" height="936" fill="none" stroke="#334155" stroke-width="0.8"/>
 
-      <!-- North Arrow & Scale -->
-      <g transform="translate(1080, 78)">
+      <g transform="translate(1085, 76)">
         <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
         <polygon points="0,-20 7,6 0,0 -7,6" fill="#0f172a"/>
         <text x="0" y="-27" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">N</text>
-        <text x="0" y="36" text-anchor="middle" font-size="8" fill="#475569">FACHADA NORTE</text>
       </g>
 
-      <!-- Quadro de Áreas -->
-      <g transform="translate(560, 44)">
-        <rect x="0" y="0" width="460" height="196" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
-        <rect x="0" y="0" width="460" height="26" fill="#0f172a"/>
-        <text x="12" y="17" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.8">QUADRO DE ÁREAS — LEVANTAMENTO AS-BUILT</text>
-        <g font-size="9.5" fill="#0f172a">
-          <text x="12" y="44" font-weight="700">AMBIENTE</text>
-          <text x="155" y="44" font-weight="700">DIMENSÕES MEDIDAS</text>
-          <text x="330" y="44" font-weight="700">PÉ-DIREITO</text>
-          <text x="448" y="44" text-anchor="end" font-weight="700">ÁREA ÚTIL</text>
-          <line x1="8" y1="50" x2="452" y2="50" stroke="#cbd5e1"/>
-          <text x="12" y="67">1. Banheiro</text><text x="155" y="67">1,87 × 2,29 m</text><text x="330" y="67">2,65 m</text><text x="448" y="67" text-anchor="end" font-weight="600">4,28 m²</text>
-          <text x="12" y="86">2. Lavanderia</text><text x="155" y="86">3,12 × 1,95 / 2,09 m</text><text x="330" y="86">2,65 m</text><text x="448" y="86" text-anchor="end" font-weight="600">6,30 m²</text>
-          <text x="12" y="105">3. Sala + Hall Entrada</text><text x="155" y="105">5,24 / 4,06 × 4,09 m</text><text x="330" y="105">2,65 m</text><text x="448" y="105" text-anchor="end" font-weight="600">18,93 m²</text>
-          <text x="12" y="124">4. Corredor</text><text x="155" y="124">0,86 × 6,68 m</text><text x="330" y="124">2,65 m</text><text x="448" y="124" text-anchor="end" font-weight="600">5,74 m²</text>
-          <text x="12" y="143">5. Quarto</text><text x="155" y="143">2,90 / 2,93 × 4,14 / 4,04 m</text><text x="330" y="143">2,65 m</text><text x="448" y="143" text-anchor="end" font-weight="600">11,92 m²</text>
-          <text x="12" y="162">6. Cozinha</text><text x="155" y="162">2,93 × 2,67 m</text><text x="330" y="162">2,65 m</text><text x="448" y="162" text-anchor="end" font-weight="600">7,82 m²</text>
-          <line x1="8" y1="170" x2="452" y2="170" stroke="#0f172a" stroke-width="1"/>
-          <text x="12" y="187" font-weight="800">TOTAL ÁREA ÚTIL / CONSTRUÍDA (c/ paredes 15cm)</text>
-          <text x="448" y="187" text-anchor="end" font-weight="800" fill="#0369a1">54,99 m² / 66,20 m²</text>
+      <g transform="translate(575, 44)">
+        <rect x="0" y="0" width="455" height="214" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+        <rect x="0" y="0" width="455" height="26" fill="#0f172a"/>
+        <text x="12" y="17" font-size="10.5" font-weight="700" fill="#ffffff">QUADRO DE ÁREAS — PROJETO NOVO DO CASAL</text>
+        <g font-size="9.2" fill="#0f172a">
+          <text x="12" y="44" font-weight="700">AMBIENTE (NOVO USO)</text>
+          <text x="200" y="44" font-weight="700">DIMENSÕES</text>
+          <text x="442" y="44" text-anchor="end" font-weight="700">ÁREA ÚTIL</text>
+          <line x1="8" y1="50" x2="447" y2="50" stroke="#cbd5e1"/>
+          <text x="12" y="67">1. Banheiro</text><text x="200" y="67">1,87 × 2,29 m</text><text x="442" y="67" text-anchor="end" font-weight="600">4,28 m²</text>
+          <text x="12" y="85">2. Nova Cozinha (ant. Lavanderia)</text><text x="200" y="85">3,12 × 2,09 m</text><text x="442" y="85" text-anchor="end" font-weight="600">6,30 m²</text>
+          <text x="12" y="103">3. Sala + Hall Entrada</text><text x="200" y="103">5,24 / 4,06 × 4,09 m</text><text x="442" y="103" text-anchor="end" font-weight="600">18,93 m²</text>
+          <text x="12" y="121">4. Nova Lavanderia (Corr. Ext. 1m)</text><text x="200" y="121">~1,03 × 2,12 m</text><text x="442" y="121" text-anchor="end" font-weight="600">2,20 m²</text>
+          <text x="12" y="139">5. Corredor Interno</text><text x="200" y="139">0,86 × 6,68 m</text><text x="442" y="139" text-anchor="end" font-weight="600">5,74 m²</text>
+          <text x="12" y="157">6. Quarto Casal</text><text x="200" y="157">2,93 × 4,14 m</text><text x="442" y="157" text-anchor="end" font-weight="600">11,92 m²</text>
+          <text x="12" y="175">7. Escritório (ant. Cozinha)</text><text x="200" y="175">2,93 × 2,67 m</text><text x="442" y="175" text-anchor="end" font-weight="600">7,82 m²</text>
+          <line x1="8" y1="184" x2="447" y2="184" stroke="#0f172a"/>
+          <text x="12" y="201" font-weight="800">TOTAL ÚTIL (c/ Lavanderia Externa)</text>
+          <text x="442" y="201" text-anchor="end" font-weight="800" fill="#0369a1">57,19 m²</text>
         </g>
       </g>
 
-      <!-- Quadro de Esquadrias -->
-      <g transform="translate(560, 256)">
-        <rect x="0" y="0" width="580" height="248" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
-        <rect x="0" y="0" width="580" height="26" fill="#0f172a"/>
-        <text x="12" y="17" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.8">QUADRO DE ESQUADRIAS (PORTAS, VÃOS E JANELAS)</text>
-        <g font-size="9" fill="#0f172a">
-          <text x="12" y="43" font-weight="700">CÓD.</text>
-          <text x="52" y="43" font-weight="700">DESCRIÇÃO FIEL ÀS FOTOS</text>
-          <text x="385" y="43" font-weight="700">LARG. × ALT.</text>
-          <text x="485" y="43" font-weight="700">PEITORIL</text>
-          <line x1="8" y1="48" x2="572" y2="48" stroke="#cbd5e1"/>
-          <text x="12" y="64" font-weight="700">P1</text><text x="52" y="64">Porta Entrada — Alumínio c/ grade superior + veneziana inferior</text><text x="385" y="64">0,86 × 2,10 m</text><text x="485" y="64">0,00 m</text>
-          <text x="12" y="81" font-weight="700">P2</text><text x="52" y="81">Porta Banheiro — Madeira branca, abre p/ dentro (esq.)</text><text x="385" y="81">0,74 × 2,10 m</text><text x="485" y="81">0,00 m</text>
-          <text x="12" y="98" font-weight="700">P3</text><text x="52" y="98">Porta Quarto — Madeira branca, abre p/ dentro (sul)</text><text x="385" y="98">0,85 × 2,10 m</text><text x="485" y="98">0,00 m</text>
-          <text x="12" y="115" font-weight="700">V1</text><text x="52" y="115">Vão Lavanderia — Sem folha, soleira de pedra preta</text><text x="385" y="115">0,88 × 2,15 m</text><text x="485" y="115">0,00 m</text>
-          <text x="12" y="132" font-weight="700">V2</text><text x="52" y="132">Vão Corredor — Passagem aberta Sala → Corredor</text><text x="385" y="132">0,87 × 2,15 m</text><text x="485" y="132">0,00 m</text>
-          <text x="12" y="149" font-weight="700">V3</text><text x="52" y="149">Vão Cozinha — Passagem aberta Corredor → Cozinha</text><text x="385" y="149">0,97 × 2,15 m</text><text x="485" y="149">0,00 m</text>
-          <line x1="8" y1="156" x2="572" y2="156" stroke="#e2e8f0"/>
-          <text x="12" y="172" font-weight="700" fill="#0369a1">J1</text><text x="52" y="172">Janela Lavanderia — Alumínio 4 módulos maxim-ar + película rosada</text><text x="385" y="172">3,00 × 1,15 m</text><text x="485" y="172">1,05 m</text>
-          <text x="12" y="189" font-weight="700" fill="#0369a1">J2</text><text x="52" y="189">Basculante Banheiro Norte — Alumínio 3 folhas vidro fosco</text><text x="385" y="189">0,56 × 0,58 m</text><text x="485" y="189">1,72 m</text>
-          <text x="12" y="206" font-weight="700" fill="#0369a1">J3</text><text x="52" y="206">Basculante Interno Banheiro/Lavanderia — 3 folhas alumínio</text><text x="385" y="206">0,56 × 0,58 m</text><text x="485" y="206">1,62 m</text>
-          <text x="12" y="223" font-weight="700" fill="#0369a1">J4</text><text x="52" y="223">Janela Sala — 4 folhas correr alumínio c/ grade de proteção</text><text x="385" y="223">1,46 × 1,00 m</text><text x="485" y="223">1,05 m</text>
-          <text x="12" y="240" font-weight="700" fill="#0369a1">J5</text><text x="52" y="240">Janela Quarto — Veneziana 3 folhas alumínio (centro vidro)</text><text x="385" y="240">1,50 × 1,00 m</text><text x="485" y="240">1,05 m</text>
+      <g transform="translate(575, 276)">
+        <rect x="0" y="0" width="565" height="240" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+        <rect x="0" y="0" width="565" height="26" fill="#0f172a"/>
+        <text x="12" y="17" font-size="10.5" font-weight="700" fill="#ffffff">CORREÇÃO ARQUITETÔNICA &amp; REPROGRAMAÇÃO DOS AMBIENTES</text>
+        <g font-size="9.2" fill="#0f172a">
+          <text x="12" y="46" font-weight="700" fill="#0369a1">• Porta P1 (0,86×2,10 m) — Parede de encontro com a Janela J4:</text>
+          <text x="22" y="61">Posicionada na parede perpendicular (Y=4,41 m) que encontra a parede da janela J4,</text>
+          <text x="22" y="75">abrindo direto para o corredor externo lateral de ~1 m de largura.</text>
+          <text x="12" y="98" font-weight="700" fill="#059669">• Nova Lavanderia (Corredor Externo ~1 m × 2,12 m):</text>
+          <text x="22" y="113">Abriga Máquina Electrolux (63×68,5) e Tanque (59×42) no corredor lateral externo.</text>
+          <text x="12" y="136" font-weight="700" fill="#059669">• Nova Cozinha (antiga Lavanderia — 3,12 × 2,09 m):</text>
+          <text x="22" y="151">Aproveita hidráulica pronta e janela J1 (3 m) p/ Pia 1,50 + Fogão 74 + Geladeira 60</text>
+          <text x="22" y="165">em linha norte + Bancada 85×60 na parede sul, colada à mesa de jantar da Sala.</text>
+          <text x="12" y="188" font-weight="700" fill="#059669">• Novo Escritório (antiga Cozinha — 2,93 × 2,67 m):</text>
+          <text x="22" y="203">Ambiente silencioso no fundo do corredor c/ bancada dupla 2,30 m para o casal,</text>
+          <text x="22" y="217">estante de livros (1,50 m) e armário de apoio sem interferir no vão V3 (0,97 m).</text>
         </g>
       </g>
 
-      <!-- Quadro de Móveis & Eletrodomésticos Medidos -->
-      <g transform="translate(560, 520)">
-        <rect x="0" y="0" width="580" height="156" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
-        <rect x="0" y="0" width="580" height="24" fill="#334155"/>
-        <text x="12" y="16" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing="0.6">MOBILIÁRIO E ELETRODOMÉSTICOS MEDIDOS (FOLHA DE LEVANTAMENTO)</text>
-        <g font-size="9" fill="#0f172a">
-          <text x="12" y="42">• <tspan font-weight="700">Máquina de Lavar (Electrolux):</tspan> 63 × 68,5 cm (Lavanderia)</text>
-          <text x="12" y="59">• <tspan font-weight="700">Tanque:</tspan> 59 × 42 cm (Lavanderia, parede oeste)</text>
-          <text x="12" y="76">• <tspan font-weight="700">Guarda-roupa (3 portas + espelho + 9 gav.):</tspan> 1,78 × 0,46 m (Quarto)</text>
-          <text x="12" y="93">• <tspan font-weight="700">Box Banheiro (vidro verde):</tspan> 1,00 × 0,75 m livre / 0,90 m eixo</text>
-          <text x="330" y="42">• <tspan font-weight="700">Pia Cozinha:</tspan> 1,50 × 0,55 m</text>
-          <text x="330" y="59">• <tspan font-weight="700">Fogão:</tspan> 74 × 47 cm</text>
-          <text x="330" y="76">• <tspan font-weight="700">Geladeira:</tspan> 60 × 66 cm</text>
-          <text x="330" y="93">• <tspan font-weight="700">Bancada:</tspan> 85 × 60 cm</text>
-          <line x1="10" y1="104" x2="570" y2="104" stroke="#cbd5e1"/>
-          <text x="12" y="120" font-weight="700" fill="#475569">LEGENDA TÉCNICA:</text>
-          <line x1="120" y1="117" x2="146" y2="117" stroke="#64748b" stroke-width="3"/>
-          <text x="152" y="120" font-size="8.5">Parede Cinza (Sala)</text>
-          <rect x="260" y="112" width="14" height="9" fill="#fed7aa" stroke="#c2410c" stroke-dasharray="2,1"/>
-          <text x="280" y="120" font-size="8.5">Viga Inclinada (NO/NE)</text>
-          <circle cx="408" cy="117" r="3.5" fill="#16a34a"/><text x="416" y="120" font-size="8.5">Tomada</text>
-          <circle cx="468" cy="117" r="3.5" fill="#d97706"/><text x="476" y="120" font-size="8.5">Interr./Canaleta</text>
-          <text x="12" y="140" font-size="8.2" fill="#475569">Piso cerâmico 45×45 cm bege marmorizado c/ rodapé em toda a residência. Banheiro revestido até o teto c/ faixa decorativa a 1,55 m.</text>
-        </g>
-      </g>
-
-      <!-- Escala Gráfica -->
-      <g transform="translate(560, 694)">
-        <text x="0" y="12" font-size="9" font-weight="700" fill="#0f172a">ESCALA GRÁFICA (1:50) — METROS</text>
-        <rect x="0" y="18" width="56" height="8" fill="#0f172a"/>
-        <rect x="56" y="18" width="56" height="8" fill="#ffffff" stroke="#0f172a"/>
-        <rect x="112" y="18" width="56" height="8" fill="#0f172a"/>
-        <rect x="168" y="18" width="56" height="8" fill="#ffffff" stroke="#0f172a"/>
-        <rect x="224" y="18" width="56" height="8" fill="#0f172a"/>
-        <text x="0" y="38" font-size="8.5" fill="#0f172a">0</text>
-        <text x="56" y="38" text-anchor="middle" font-size="8.5" fill="#0f172a">1m</text>
-        <text x="112" y="38" text-anchor="middle" font-size="8.5" fill="#0f172a">2m</text>
-        <text x="168" y="38" text-anchor="middle" font-size="8.5" fill="#0f172a">3m</text>
-        <text x="224" y="38" text-anchor="middle" font-size="8.5" fill="#0f172a">4m</text>
-        <text x="280" y="38" text-anchor="middle" font-size="8.5" fill="#0f172a">5m</text>
-      </g>
-
-      <!-- Carimbo ABNT -->
-      <g transform="translate(560, 756)">
-        <rect x="0" y="0" width="580" height="190" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
-        <rect x="0" y="0" width="580" height="44" fill="#0f172a"/>
-        <text x="16" y="21" font-size="14" font-weight="800" fill="#ffffff" letter-spacing="1.2">PROJETO ARQUITETÔNICO — CASITA</text>
-        <text x="16" y="36" font-size="9.5" fill="#cbd5e1">LEVANTAMENTO FIEL (AS-BUILT) — PLANTA BAIXA TÉCNICA COTADA</text>
-        <line x1="0" y1="88" x2="580" y2="88" stroke="#0f172a" stroke-width="0.9"/>
-        <line x1="0" y1="138" x2="580" y2="138" stroke="#0f172a" stroke-width="0.9"/>
-        <line x1="290" y1="44" x2="290" y2="190" stroke="#0f172a" stroke-width="0.9"/>
-        <line x1="445" y1="88" x2="445" y2="190" stroke="#0f172a" stroke-width="0.9"/>
-
-        <text x="14" y="60" font-size="8" fill="#64748b" font-weight="700">DESENHO / CONTEÚDO</text>
-        <text x="14" y="77" font-size="11" font-weight="700" fill="#0f172a">Planta Baixa Cotada + Mobiliário Medido</text>
-        <text x="304" y="60" font-size="8" fill="#64748b" font-weight="700">BASE DE REFERÊNCIA</text>
-        <text x="304" y="77" font-size="10.5" font-weight="600" fill="#0f172a">17 Fotos Internas + Croqui Cotado</text>
-
-        <text x="14" y="104" font-size="8" fill="#64748b" font-weight="700">ÁREA ÚTIL / CONSTRUÍDA</text>
-        <text x="14" y="123" font-size="11.5" font-weight="800" fill="#0369a1">54,99 m² útil  |  66,20 m² total</text>
-        <text x="304" y="104" font-size="8" fill="#64748b" font-weight="700">ESCALA</text>
-        <text x="304" y="123" font-size="12" font-weight="800" fill="#0f172a">1:50</text>
-        <text x="459" y="104" font-size="8" fill="#64748b" font-weight="700">UNIDADES</text>
-        <text x="459" y="123" font-size="11.5" font-weight="700" fill="#0f172a">Metros (m)</text>
-
-        <text x="14" y="155" font-size="8" fill="#64748b" font-weight="700">OBSERVAÇÃO TÉCNICA</text>
-        <text x="14" y="171" font-size="8.2" fill="#334155">Tolerâncias reais de alvenaria preservadas nas cotas.</text>
-        <text x="14" y="182" font-size="8.2" fill="#334155">Cozinha modelada por cotas (sem registro fotográfico).</text>
-        <text x="304" y="155" font-size="8" fill="#64748b" font-weight="700">DATA</text>
-        <text x="304" y="174" font-size="11" font-weight="700" fill="#0f172a">29/12/2026</text>
-        <text x="459" y="155" font-size="8" fill="#64748b" font-weight="700">PRANCHA</text>
-        <text x="459" y="177" font-size="15" font-weight="800" fill="#0f172a">01 / 02</text>
+      <g transform="translate(575, 756)">
+        <rect x="0" y="0" width="565" height="190" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+        <rect x="0" y="0" width="565" height="44" fill="#0f172a"/>
+        <text x="16" y="21" font-size="14" font-weight="800" fill="#ffffff">PROJETO ARQUITETÔNICO — CASITA (REV. 02)</text>
+        <text x="16" y="36" font-size="9.5" fill="#cbd5e1">PORTA P1 CORRIGIDA • NOVA COZINHA • ESCRITÓRIO • LAVANDERIA NO CORREDOR 1M</text>
+        <line x1="0" y1="88" x2="565" y2="88" stroke="#0f172a" stroke-width="0.9"/>
+        <line x1="0" y1="138" x2="565" y2="138" stroke="#0f172a" stroke-width="0.9"/>
+        <line x1="285" y1="44" x2="285" y2="190" stroke="#0f172a" stroke-width="0.9"/>
+        <text x="14" y="60" font-size="8" fill="#64748b" font-weight="700">CONTEÚDO</text>
+        <text x="14" y="77" font-size="11" font-weight="700" fill="#0f172a">Planta Baixa Cotada + Layout Otimizado</text>
+        <text x="298" y="60" font-size="8" fill="#64748b" font-weight="700">ÁREA TOTAL ÚTIL</text>
+        <text x="298" y="77" font-size="11.5" font-weight="800" fill="#0369a1">57,19 m² (54,99 int. + 2,20 ext.)</text>
+        <text x="14" y="106" font-size="8" fill="#64748b" font-weight="700">ESCALA / UNIDADES</text>
+        <text x="14" y="124" font-size="11.5" font-weight="700" fill="#0f172a">1:50 • Metros (m)</text>
+        <text x="298" y="106" font-size="8" fill="#64748b" font-weight="700">REVISÃO</text>
+        <text x="298" y="124" font-size="11.5" font-weight="700" fill="#059669">Rev. 02 — Validada pelo Cliente</text>
+        <text x="14" y="156" font-size="8" fill="#64748b" font-weight="700">DATA</text>
+        <text x="14" y="174" font-size="11" font-weight="700" fill="#0f172a">29/12/2026</text>
+        <text x="298" y="156" font-size="8" fill="#64748b" font-weight="700">PRANCHA</text>
+        <text x="298" y="177" font-size="15" font-weight="800" fill="#0f172a">01 / 02</text>
       </g>
     </g>
   <g id="plan-geometry">
     <rect x="155" y="115" width="104.72" height="128.24" fill="#edf4f6"/>
 <rect x="155" y="115" width="104.72" height="128.24" fill="url(#tileGrid)" fill-opacity="0.55" class="layer-tiles"/>
-<rect x="268.12" y="126.2" width="180.32" height="117.04" fill="#f1f5f2"/>
+<rect x="268.12" y="126.2" width="180.32" height="117.04" fill="#f0fdf4"/>
 <rect x="268.12" y="126.2" width="180.32" height="117.04" fill="url(#tileGrid)" fill-opacity="0.55" class="layer-tiles"/>
+<rect x="390.76" y="370.36" width="57.68" height="118.72" fill="#ecfeff"/>
+<rect x="390.76" y="370.36" width="57.68" height="118.72" fill="url(#tileGrid)" fill-opacity="0.55" class="layer-tiles"/>
 <polygon points="155,251.64 448.44,251.64 448.44,361.96 382.36,361.96 382.36,480.68 155,480.68" fill="#faf8f4" stroke="none"/>
 <polygon points="155,251.64 448.44,251.64 448.44,361.96 382.36,361.96 382.36,480.68 155,480.68" fill="url(#tileGrid)" fill-opacity="0.55" stroke="none" class="layer-tiles"/>
 <rect x="155" y="480.68" width="48.16" height="382.48" fill="#f6f4ef"/>
 <rect x="155" y="480.68" width="48.16" height="382.48" fill="url(#tileGrid)" fill-opacity="0.55" class="layer-tiles"/>
 <rect x="211.56" y="489.08" width="164.08" height="231.84" fill="#f9f7f2"/>
 <rect x="211.56" y="489.08" width="164.08" height="231.84" fill="url(#tileGrid)" fill-opacity="0.55" class="layer-tiles"/>
-<rect x="211.56" y="729.32" width="164.08" height="149.52" fill="#f5f7f0"/>
+<rect x="211.56" y="729.32" width="164.08" height="149.52" fill="#eff6ff"/>
 <rect x="211.56" y="729.32" width="164.08" height="149.52" fill="url(#tileGrid)" fill-opacity="0.55" class="layer-tiles"/>
-
+<rect x="448.44" y="370.36" width="8.4" height="118.72" fill="#64748b" stroke="#334155" stroke-width="0.8"/>
     
     <g class="layer-finishes" stroke="#64748b" stroke-width="2.4" stroke-linecap="square" opacity="0.85">
       <line x1="156.12" y1="252.76" x2="156.12" y2="479.56"/>
-      <line x1="447.32" y1="252.76" x2="447.32" y2="309.88"/>
-      <line x1="383.48" y1="360.84" x2="447.32" y2="360.84"/>
+      <line x1="447.32" y1="252.76" x2="447.32" y2="360.84"/>
       <line x1="381.24" y1="363.08" x2="381.24" y2="380.44"/>
       <line x1="381.24" y1="462.2" x2="381.24" y2="479.56"/>
     </g>
@@ -324,12 +262,12 @@
 <rect x="259.72" y="203.48" width="8.4" height="39.76" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
 <rect x="268.12" y="117.8" width="5.6" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
 <rect x="441.72" y="117.8" width="15.12" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
-<rect x="448.44" y="126.2" width="8.4" height="183.68" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
-<rect x="448.44" y="358.04" width="8.4" height="12.32" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+<rect x="448.44" y="126.2" width="8.4" height="244.16" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
 <rect x="155" y="243.24" width="19.04" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
 <rect x="215.48" y="243.24" width="80.64" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
 <rect x="345.4" y="243.24" width="103.04" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
-<rect x="382.36" y="361.96" width="66.08" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+<rect x="382.36" y="361.96" width="6.72" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+<rect x="437.24" y="361.96" width="11.2" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
 <rect x="382.36" y="361.96" width="8.4" height="18.48" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
 <rect x="382.36" y="462.2" width="8.4" height="26.88" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
 <rect x="203.16" y="480.68" width="179.2" height="8.4" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
@@ -344,17 +282,17 @@
 
     
     <g class="openings">
-      <!-- P1: Front Aluminum Door (X=5.24, Y=3.48..4.34, hinged at south Y=4.34, opens inward West) -->
-      <line x1="448.44" y1="358.04" x2="400.28" y2="358.04" stroke="#0f172a" stroke-width="2.2"/>
-      <path d="M 400.28,358.04 A 48.16,48.16 0 0,1 448.44,309.88" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,2"/>
-      <text x="430.52" y="337.88" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">P1 (0,86)</text>
+      <!-- P1: Front Aluminum Door ON Y=4.41 (X=4.18..5.04), hinged West X=4.18 (corner of window wall), opens inward North -->
+      <line x1="389.08" y1="361.96" x2="389.08" y2="313.8" stroke="#0f172a" stroke-width="2.2"/>
+      <path d="M 389.08,313.8 A 48.16,48.16 0 0,1 437.24,361.96" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,2"/>
+      <text x="415.4" y="353" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">P1 (0,86)</text>
 
-      <!-- P2: Bathroom Door (X=0.34..1.08, Y=2.29, hinged West X=0.34, opens inward North into Banheiro) -->
+      <!-- P2: Bathroom Door -->
       <line x1="174.04" y1="243.24" x2="174.04" y2="201.8" stroke="#0f172a" stroke-width="2.2"/>
       <path d="M 174.04,201.8 A 41.44,41.44 0 0,1 215.48,243.24" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,2"/>
       <text x="195.32" y="229.8" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">P2</text>
 
-      <!-- V1: Lavanderia Archway (no door leaf, black threshold) -->
+      <!-- V1: Nova Cozinha Archway -->
       <line x1="296.12" y1="243.24" x2="345.4" y2="243.24" stroke="#334155" stroke-width="0.7" stroke-dasharray="2,2"/>
       <line x1="296.12" y1="251.64" x2="345.4" y2="251.64" stroke="#334155" stroke-width="0.7" stroke-dasharray="2,2"/>
       <text x="320.76" y="260.6" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">V1 (0,88) Soleira</text>
@@ -364,12 +302,12 @@
       <line x1="155" y1="489.08" x2="203.16" y2="489.08" stroke="#334155" stroke-width="0.7" stroke-dasharray="2,2"/>
       <text x="179.08" y="477.88" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">V2 (0,87)</text>
 
-      <!-- P3: Bedroom Door (X=1.01, Y=9.75..10.60, hinged South Y=10.60, opens inward East into Quarto) -->
+      <!-- P3: Bedroom Door -->
       <line x1="211.56" y1="708.6" x2="259.16" y2="708.6" stroke="#0f172a" stroke-width="2.2"/>
       <path d="M 259.16,708.6 A 47.6,47.6 0 0,0 211.56,661" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="3,2"/>
       <text x="232.28" y="694.6" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">P3 (0,85)</text>
 
-      <!-- V3: Kitchen Archway -->
+      <!-- V3: Escritório Archway -->
       <line x1="203.16" y1="807.72" x2="203.16" y2="862.04" stroke="#334155" stroke-width="0.7" stroke-dasharray="2,2"/>
       <line x1="211.56" y1="807.72" x2="211.56" y2="862.04" stroke="#334155" stroke-width="0.7" stroke-dasharray="2,2"/>
       <text x="227.8" y="836.28" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">V3 (0,97)</text>
@@ -401,7 +339,7 @@
         <rect x="382.36" y="380.44" width="8.4" height="81.76" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.9"/>
         <line x1="385.3" y1="380.44" x2="385.3" y2="462.2" stroke="#0284c7" stroke-width="1.1"/>
         <line x1="387.82" y1="380.44" x2="387.82" y2="462.2" stroke="#0284c7" stroke-width="1.1"/>
-        <text x="400.76" y="424.32" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">J4</text>
+        <text x="372.36" y="424.32" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">J4</text>
       </g>
       
       <g class="opening-window">
@@ -413,89 +351,65 @@
     </g>
     
     <g class="layer-furniture" stroke="#334155" stroke-width="0.9">
-      <!-- Banheiro: Box Vidro Verde -->
+      <!-- Banheiro fixo -->
       <rect x="203.72" y="115" width="56" height="50.4" fill="#ccfbf1" fill-opacity="0.55" stroke="#0f766e" stroke-width="1.2"/>
       <line x1="203.72" y1="115" x2="259.72" y2="165.4" stroke="#0f766e" stroke-width="0.5" stroke-dasharray="3,2"/>
       <line x1="259.72" y1="115" x2="203.72" y2="165.4" stroke="#0f766e" stroke-width="0.5" stroke-dasharray="3,2"/>
-      <circle cx="231.72" cy="140.2" r="3.5" fill="#ffffff" stroke="#0f766e" stroke-width="0.9"/>
-      <text x="231.72" y="157.56" text-anchor="middle" font-size="7" fill="#115e59" font-weight="600">Box 1,00×0,75</text>
-
-      <!-- Banheiro: Vaso Sanitário c/ caixa acoplada -->
       <rect x="168.44" y="117.24" width="22.4" height="11.2" rx="2" fill="#ffffff"/>
       <ellipse cx="179.64" cy="139.64" rx="10.08" ry="12.88" fill="#ffffff"/>
-      <circle cx="166.2" cy="160.92" r="3" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
-
-      <!-- Banheiro: Gabinete + Cuba quadrada -->
       <rect x="236.2" y="207.96" width="23.52" height="33.6" fill="#ffffff"/>
-      <rect x="239" y="212.44" width="17.92" height="24.64" rx="1.5" fill="#f8fafc" stroke="#64748b"/>
-      <circle cx="247.96" cy="224.76" r="2" fill="#64748b"/>
 
-      <!-- Lavanderia: Tanque 59x42 -->
-      <rect x="269.24" y="207.96" width="23.52" height="33.04" fill="#f8fafc"/>
-      <rect x="272.04" y="211.32" width="17.92" height="26.32" rx="2" fill="#e2e8f0" stroke="#64748b"/>
-      <text x="281" y="225.88" text-anchor="middle" font-size="6.5" fill="#334155">Tanque</text>
+      <!-- NOVA COZINHA (antiga Lavanderia): Pia 1,50x0,55 + Fogão 74x47 + Geladeira 60x66 sob J1 + Bancada 85x60 -->
+      <rect x="270.36" y="127.32" width="84" height="30.8" fill="#f8fafc"/>
+      <rect x="299.48" y="131.8" width="25.76" height="20.16" rx="2" fill="#e2e8f0"/>
+      <text x="312.36" y="144.68" text-anchor="middle" font-size="6.3" fill="#334155">Pia 1,50×0,55</text>
 
-      <!-- Lavanderia: Máquina Electrolux 63x68.5 -->
-      <rect x="272.6" y="167.64" width="38.36" height="35.28" rx="2" fill="#ffffff"/>
-      <line x1="308.44" y1="172.12" x2="308.44" y2="197.88" stroke="#0f172a" stroke-width="1.6"/>
-      <text x="291.64" y="183.32" text-anchor="middle" font-size="6.5" fill="#334155">Máquina</text>
-      <text x="291.64" y="191.16" text-anchor="middle" font-size="6" fill="#64748b">63×68,5</text>
+      <rect x="361.08" y="127.32" width="41.44" height="26.32" fill="#ffffff"/>
+      <text x="381.8" y="143" text-anchor="middle" font-size="6.2" fill="#334155">Fogão 74×47</text>
 
-      <!-- Lavanderia: Eletro embalado (foto) -->
-      <rect x="390.2" y="205.72" width="36.4" height="36.4" fill="#f1f5f9" stroke-dasharray="3,2"/>
-      <text x="408.4" y="225.32" text-anchor="middle" font-size="6" fill="#64748b">Eletro (foto)</text>
+      <rect x="410.36" y="127.32" width="33.6" height="36.96" fill="#e2e8f0"/>
+      <text x="427.16" y="147.48" text-anchor="middle" font-size="6.2" fill="#334155">Gelad.</text>
 
-      <!-- Quarto: Guarda-roupa 1,78 x 0,46 -->
-      <rect x="212.12" y="491.32" width="25.76" height="99.68" fill="#ffffff"/>
-      <line x1="237.88" y1="491.32" x2="212.12" y2="591" stroke="#cbd5e1" stroke-width="0.6"/>
-      <line x1="212.12" y1="491.32" x2="237.88" y2="591" stroke="#cbd5e1" stroke-width="0.6"/>
-      <g transform="translate(225,541.16) rotate(-90)">
-        <text x="0" y="2.5" text-anchor="middle" font-size="7" font-weight="600" fill="#334155">Guarda-roupa 1,78×0,46</text>
-      </g>
+      <rect x="359.4" y="208.52" width="47.6" height="33.6" fill="#f8fafc"/>
+      <text x="383.2" y="227" text-anchor="middle" font-size="6.2" fill="#334155">Bancada 85×60</text>
 
-      <!-- Quarto: Cômoda -->
-      <rect x="212.12" y="593.24" width="25.2" height="47.6" fill="#fef3c7" stroke="#92400e"/>
-      <g transform="translate(225,616.76) rotate(-90)">
-        <text x="0" y="2.5" text-anchor="middle" font-size="6.5" fill="#78350f">Cômoda</text>
-      </g>
+      <!-- NOVA LAVANDERIA (Corredor Externo 1m): Tanque 59x42 + Máquina Electrolux 63x68.5 -->
+      <rect x="411.48" y="405.08" width="35.28" height="38.36" fill="#fefce8"/>
+      <text x="429.12" y="425.8" text-anchor="middle" font-size="5.8" fill="#334155">Máquina</text>
+      <rect x="422.68" y="447.64" width="23.52" height="33.04" fill="#f8fafc"/>
+      <text x="434.44" y="465.56" text-anchor="middle" font-size="5.6" fill="#334155">Tanque</text>
 
-      <!-- Cozinha: Pia 1,50 x 0,55 -->
-      <rect x="344.84" y="739.4" width="30.8" height="84" fill="#f8fafc"/>
-      <rect x="350.44" y="767.4" width="19.6" height="26.88" rx="2" fill="#e2e8f0"/>
-      <circle cx="360.52" cy="780.84" r="2" fill="#475569"/>
-      <g transform="translate(359.96,754.52) rotate(-90)">
-        <text x="0" y="2" text-anchor="middle" font-size="6.2" fill="#334155">Pia 1,50×0,55</text>
-      </g>
+      <!-- SALA OTIMIZADA: Rack TV + Sofá + Mesa Jantar 4L + Aparador -->
+      <rect x="250.2" y="458.28" width="112" height="21.28" fill="#fde68a"/>
+      <text x="306.2" y="470.6" text-anchor="middle" font-size="6.5" fill="#78350f">Rack + TV 55"</text>
+      <rect x="245.72" y="323.32" width="120.4" height="51.52" fill="#cbd5e1"/>
+      <text x="305.92" y="351.32" text-anchor="middle" font-size="6.8" fill="#1e293b">Sofá 3L (2,15×0,92)</text>
+      <rect x="361.08" y="259.48" width="64.4" height="40.32" fill="#fed7aa"/>
+      <text x="393.28" y="281.32" text-anchor="middle" font-size="6.2" fill="#7c2d12">Jantar 4L</text>
+      <rect x="156.68" y="330.6" width="19.04" height="78.4" fill="#e2e8f0"/>
 
-      <!-- Cozinha: Fogão 74 x 47 -->
-      <rect x="349.32" y="829.56" width="26.32" height="41.44" fill="#ffffff"/>
-      <circle cx="356.6" cy="838.52" r="4.5" fill="none" stroke="#334155"/>
-      <circle cx="368.36" cy="838.52" r="4.5" fill="none" stroke="#334155"/>
-      <circle cx="356.6" cy="862.04" r="4.5" fill="none" stroke="#334155"/>
-      <circle cx="368.36" cy="862.04" r="4.5" fill="none" stroke="#334155"/>
-      <circle cx="362.2" cy="850.28" r="5.5" fill="none" stroke="#334155"/>
-      <text x="331.96" y="851.4" text-anchor="middle" font-size="6.2" fill="#334155">Fogão 74×47</text>
+      <!-- QUARTO OTIMIZADO: Guarda-roupa Norte + Escrivaninha + Cama Queen -->
+      <rect x="213.8" y="490.2" width="99.68" height="25.76" fill="#ffffff"/>
+      <text x="263.64" y="505.32" text-anchor="middle" font-size="6.5" fill="#334155">Guarda-roupa 1,78×0,46</text>
+      <rect x="317.4" y="490.2" width="56" height="25.76" fill="#fef3c7"/>
+      <text x="345.4" y="505.32" text-anchor="middle" font-size="6.0" fill="#78350f">Penteadeira</text>
+      <rect x="213.24" y="550.68" width="110.88" height="88.48" fill="#e0e7ff"/>
+      <text x="268.68" y="596.6" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1e3a8a">Cama Queen 1,58×1,98</text>
 
-      <!-- Cozinha: Geladeira 60 x 66 -->
-      <rect x="217.72" y="731" width="33.6" height="36.96" fill="#ffffff"/>
-      <text x="234.52" y="747.8" text-anchor="middle" font-size="6.5" font-weight="600" fill="#334155">Gelad.</text>
-      <text x="234.52" y="756.2" text-anchor="middle" font-size="6" fill="#64748b">60×66</text>
-
-      <!-- Cozinha: Bancada 85 x 60 -->
-      <rect x="256.92" y="731" width="47.6" height="33.6" fill="#f8fafc"/>
-      <text x="280.72" y="746.68" text-anchor="middle" font-size="6.5" font-weight="600" fill="#334155">Bancada</text>
-      <text x="280.72" y="754.52" text-anchor="middle" font-size="6" fill="#64748b">85×60</text>
+      <!-- ESCRITÓRIO (antiga Cozinha): Bancada Dupla 2,30x0,62 + Estante + Armário -->
+      <rect x="227.8" y="730.44" width="128.8" height="34.72" fill="#dbeafe"/>
+      <text x="292.2" y="750.04" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1e3a8a">Mesa Dupla Home Office (2,30×0,62)</text>
+      <rect x="352.12" y="784.2" width="22.4" height="84" fill="#f8fafc"/>
+      <rect x="255.8" y="853.08" width="67.2" height="24.64" fill="#f8fafc"/>
     </g>
     <g class="layer-electrical"><circle cx="228.92" cy="242.68" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="0.9"><title>Tomada ao lado da pia (parede sul)</title></circle><circle cx="230.6" cy="115.56" r="3.4" fill="#0284c7" stroke="#ffffff" stroke-width="0.9"><title>Ponto chuveiro elétrico + registro</title></circle><circle cx="268.68" cy="197.88" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="0.9"><title>Tomada máquina/tanque + canaleta</title></circle><circle cx="268.68" cy="158.68" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="0.9"><title>Interruptor parede oeste</title></circle><circle cx="447.88" cy="179.4" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="0.9"><title>Dois pontos médios + tomada baixa c/ canaleta na parede leste</title></circle><circle cx="230.6" cy="252.2" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="0.9"><title>Interruptor entre porta do banheiro e vão da lavanderia</title></circle><circle cx="381.8" cy="463.32" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="0.9"><title>Tomada baixa abaixo da janela + caixa passagem superior</title></circle><circle cx="292.2" cy="480.12" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="0.9"><title>Canaleta branca horizontal TV/dados + tomada baixa parede sul</title></circle><circle cx="212.12" cy="648.12" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="0.9"><title>Interruptor ao lado da porta</title></circle><circle cx="253" cy="489.64" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="0.9"><title>Tomada baixa parede norte</title></circle><line x1="275.4" y1="479" x2="381.24" y2="479" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,2"/></g>
     
     <g class="layer-sections" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="8,4,2,4">
-      <!-- Corte A-A (Longitudinal N-S at X=1.55) -->
       <line x1="241.8" y1="84.2" x2="241.8" y2="907.4"/>
       <circle cx="241.8" cy="84.2" r="8" fill="#7c3aed" stroke="none"/>
       <text x="241.8" y="87.7" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" stroke="none">A</text>
       <circle cx="241.8" cy="907.4" r="8" fill="#7c3aed" stroke="none"/>
       <text x="241.8" y="910.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" stroke="none">A</text>
-      <!-- Corte B-B (Transversal E-W at Y=1.28) -->
       <line x1="124.2" y1="186.68" x2="478.68" y2="186.68"/>
       <circle cx="124.2" cy="186.68" r="8" fill="#7c3aed" stroke="none"/>
       <text x="124.2" y="190.18" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" stroke="none">B</text>
@@ -504,43 +418,42 @@
     </g>
     <g class="layer-labels">
       <g transform="translate(205.4,188.92)">
-        <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="0.8">BANHEIRO</text>
-        <text x="0" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">4,28 m²</text>
-        <text x="0" y="24" text-anchor="middle" font-size="8" fill="#475569">1,87 × 2,29 m</text>
+        <text x="0" y="0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" letter-spacing="0.5">BANHEIRO</text>
+        <text x="0" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">4,28 m²</text>
+        <text x="0" y="22" text-anchor="middle" font-size="7.5" fill="#475569">1,87 × 2,29 m</text>
       </g>
-      <g transform="translate(359.4,173.8)">
-        <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="0.8">LAVANDERIA</text>
-        <text x="0" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">6,30 m²</text>
-        <text x="0" y="24" text-anchor="middle" font-size="8" fill="#475569">3,12 × 2,09 m</text>
+      <g transform="translate(339.8,184.44)">
+        <text x="0" y="0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" letter-spacing="0.5">NOVA COZINHA</text>
+        <text x="0" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">6,30 m²</text>
+        <text x="0" y="22" text-anchor="middle" font-size="7.5" fill="#475569">(ant. Lavanderia)</text>
       </g>
-      <g transform="translate(275.4,367)">
-        <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="0.8">SALA</text>
-        <text x="0" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">18,93 m²</text>
-        <text x="0" y="24" text-anchor="middle" font-size="8" fill="#475569">5,24 / 4,06 × 4,09 m</text>
+      <g transform="translate(258.6,409)">
+        <text x="0" y="0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" letter-spacing="0.5">SALA</text>
+        <text x="0" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">18,93 m²</text>
+        <text x="0" y="22" text-anchor="middle" font-size="7.5" fill="#475569">5,24 / 4,06 × 4,09 m</text>
       </g>
-      <g transform="translate(415.4,299.8)">
-        <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="0.8">HALL</text>
-        
-        <text x="0" y="12" text-anchor="middle" font-size="8" fill="#475569">1,18 × 1,97</text>
+      <g transform="translate(419.32,387.16)">
+        <text x="0" y="0" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a" letter-spacing="0.5">NOVA LAVANDERIA</text>
+        <text x="0" y="12" text-anchor="middle" font-size="7" font-weight="700" fill="#0369a1">2,20 m²</text>
+        <text x="0" y="22" text-anchor="middle" font-size="6.5" fill="#475569">Corredor Ext. 1m</text>
       </g>
       <g transform="translate(179.08,661) rotate(-90)">
-        <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="0.8">CORREDOR</text>
-        <text x="0" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">5,74 m²</text>
-        <text x="0" y="24" text-anchor="middle" font-size="8" fill="#475569">0,86 × 6,68 m</text>
+        <text x="0" y="0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" letter-spacing="0.5">CORREDOR</text>
+        <text x="0" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">5,74 m²</text>
+        <text x="0" y="22" text-anchor="middle" font-size="7.5" fill="#475569">0,86 × 6,68 m</text>
       </g>
-      <g transform="translate(297.8,599.4)">
-        <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="0.8">QUARTO</text>
-        <text x="0" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">11,92 m²</text>
-        <text x="0" y="24" text-anchor="middle" font-size="8" fill="#475569">2,93 × 4,14 m</text>
+      <g transform="translate(339.8,672.2)">
+        <text x="0" y="0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" letter-spacing="0.5">QUARTO</text>
+        <text x="0" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">11,92 m²</text>
+        <text x="0" y="22" text-anchor="middle" font-size="7.5" fill="#475569">2,93 × 4,14 m</text>
       </g>
-      <g transform="translate(286.6,806.6)">
-        <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" letter-spacing="0.8">COZINHA</text>
-        <text x="0" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">7,82 m²</text>
-        <text x="0" y="24" text-anchor="middle" font-size="8" fill="#475569">2,93 × 2,67 m</text>
+      <g transform="translate(286.6,808.28)">
+        <text x="0" y="0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" letter-spacing="0.5">ESCRITÓRIO</text>
+        <text x="0" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">7,82 m²</text>
+        <text x="0" y="22" text-anchor="middle" font-size="7.5" fill="#475569">(ant. Cozinha) 2,93×2,67</text>
       </g></g>
     
     <g class="layer-dims">
-      <!-- Top horizontal dimensions (Banheiro & Lavanderia) -->
       
       <g class="dim">
         <line x1="155" y1="88.6" x2="259.72" y2="88.6" stroke="#b91c1c" stroke-width="0.9"/>
@@ -548,7 +461,7 @@
         <line x1="259.72" y1="82.6" x2="259.72" y2="94.6" stroke="#b91c1c" stroke-width="0.8"/>
         <line x1="151.5" y1="92.1" x2="158.5" y2="85.1" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="256.22" y1="92.1" x2="263.22" y2="85.1" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="189.36" y="76.1" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+        <rect x="187.36" y="76.1" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
         <text x="207.36" y="84.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">1,87</text>
       </g>
       
@@ -558,7 +471,7 @@
         <line x1="448.44" y1="82.6" x2="448.44" y2="94.6" stroke="#b91c1c" stroke-width="0.8"/>
         <line x1="264.62" y1="92.1" x2="271.62" y2="85.1" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="444.94" y1="92.1" x2="451.94" y2="85.1" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="340.28" y="76.1" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+        <rect x="338.28" y="76.1" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
         <text x="358.28" y="84.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">3,12</text>
       </g>
       
@@ -568,95 +481,19 @@
         <line x1="448.44" y1="58.599999999999994" x2="448.44" y2="70.6" stroke="#b91c1c" stroke-width="0.8"/>
         <line x1="151.5" y1="68.1" x2="158.5" y2="61.099999999999994" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="444.94" y1="68.1" x2="451.94" y2="61.099999999999994" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="283.72" y="52.099999999999994" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+        <rect x="281.72" y="52.099999999999994" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
         <text x="301.72" y="60.599999999999994" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">5,24 (TOTAL)</text>
       </g>
-
-      <!-- North Sala internal segments -->
       
       <g class="dim">
-        <line x1="155" y1="269.64" x2="174.04" y2="269.64" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="155" y1="263.64" x2="155" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="174.04" y1="263.64" x2="174.04" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="151.5" y1="273.14" x2="158.5" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="170.54" y1="273.14" x2="177.54" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="146.51999999999998" y="257.14" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-        <text x="164.51999999999998" y="265.64" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">0,34</text>
+        <line x1="390.76" y1="507.08" x2="448.44" y2="507.08" stroke="#b91c1c" stroke-width="0.9"/>
+        <line x1="390.76" y1="501.08" x2="390.76" y2="513.0799999999999" stroke="#b91c1c" stroke-width="0.8"/>
+        <line x1="448.44" y1="501.08" x2="448.44" y2="513.0799999999999" stroke="#b91c1c" stroke-width="0.8"/>
+        <line x1="387.26" y1="510.58" x2="394.26" y2="503.58" stroke="#b91c1c" stroke-width="1.3"/>
+        <line x1="444.94" y1="510.58" x2="451.94" y2="503.58" stroke="#b91c1c" stroke-width="1.3"/>
+        <rect x="399.6" y="494.58" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
+        <text x="419.6" y="503.08" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">~1,03 (LAV. EXT)</text>
       </g>
-      
-      <g class="dim">
-        <line x1="174.04" y1="269.64" x2="215.48" y2="269.64" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="174.04" y1="263.64" x2="174.04" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="215.48" y1="263.64" x2="215.48" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="170.54" y1="273.14" x2="177.54" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="211.98" y1="273.14" x2="218.98" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="176.76" y="257.14" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-        <text x="194.76" y="265.64" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">0,74</text>
-      </g>
-      
-      <g class="dim">
-        <line x1="215.48" y1="269.64" x2="296.12" y2="269.64" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="215.48" y1="263.64" x2="215.48" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="296.12" y1="263.64" x2="296.12" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="211.98" y1="273.14" x2="218.98" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="292.62" y1="273.14" x2="299.62" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="237.8" y="257.14" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-        <text x="255.8" y="265.64" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">1,52</text>
-      </g>
-      
-      <g class="dim">
-        <line x1="296.12" y1="269.64" x2="345.4" y2="269.64" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="296.12" y1="263.64" x2="296.12" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="345.4" y1="263.64" x2="345.4" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="292.62" y1="273.14" x2="299.62" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="341.9" y1="273.14" x2="348.9" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="302.76" y="257.14" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-        <text x="320.76" y="265.64" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">0,88</text>
-      </g>
-      
-      <g class="dim">
-        <line x1="345.4" y1="269.64" x2="448.44" y2="269.64" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="345.4" y1="263.64" x2="345.4" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="448.44" y1="263.64" x2="448.44" y2="275.64" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="341.9" y1="273.14" x2="348.9" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="444.94" y1="273.14" x2="451.94" y2="266.14" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="378.91999999999996" y="257.14" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-        <text x="396.91999999999996" y="265.64" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">1,84 / 1,58</text>
-      </g>
-
-      <!-- Sala South & Alcove -->
-      
-      <g class="dim">
-        <line x1="155" y1="466.68" x2="203.16" y2="466.68" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="155" y1="460.68" x2="155" y2="472.68" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="203.16" y1="460.68" x2="203.16" y2="472.68" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="151.5" y1="470.18" x2="158.5" y2="463.18" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="199.66" y1="470.18" x2="206.66" y2="463.18" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="161.07999999999998" y="454.18" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-        <text x="179.07999999999998" y="462.68" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">0,87</text>
-      </g>
-      
-      <g class="dim">
-        <line x1="203.16" y1="466.68" x2="382.36" y2="466.68" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="203.16" y1="460.68" x2="203.16" y2="472.68" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="382.36" y1="460.68" x2="382.36" y2="472.68" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="199.66" y1="470.18" x2="206.66" y2="463.18" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="378.86" y1="470.18" x2="385.86" y2="463.18" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="274.76" y="454.18" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-        <text x="292.76" y="462.68" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">3,43</text>
-      </g>
-      
-      <g class="dim">
-        <line x1="382.36" y1="388.36" x2="448.44" y2="388.36" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="382.36" y1="382.36" x2="382.36" y2="394.36" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="448.44" y1="382.36" x2="448.44" y2="394.36" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="378.86" y1="391.86" x2="385.86" y2="384.86" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="444.94" y1="391.86" x2="451.94" y2="384.86" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="397.4" y="375.86" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-        <text x="415.4" y="384.36" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">1,18 (1,24)</text>
-      </g>
-
-      <!-- Bottom horizontal dimensions (Corredor + Cozinha) -->
       
       <g class="dim">
         <line x1="155" y1="905.24" x2="203.16" y2="905.24" stroke="#b91c1c" stroke-width="0.9"/>
@@ -664,7 +501,7 @@
         <line x1="203.16" y1="899.24" x2="203.16" y2="911.24" stroke="#b91c1c" stroke-width="0.8"/>
         <line x1="151.5" y1="908.74" x2="158.5" y2="901.74" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="199.66" y1="908.74" x2="206.66" y2="901.74" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="161.07999999999998" y="892.74" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+        <rect x="159.07999999999998" y="892.74" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
         <text x="179.07999999999998" y="901.24" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">0,86</text>
       </g>
       
@@ -674,7 +511,7 @@
         <line x1="375.64" y1="899.24" x2="375.64" y2="911.24" stroke="#b91c1c" stroke-width="0.8"/>
         <line x1="208.06" y1="908.74" x2="215.06" y2="901.74" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="372.14" y1="908.74" x2="379.14" y2="901.74" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="275.6" y="892.74" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+        <rect x="273.6" y="892.74" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
         <text x="293.6" y="901.24" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">2,93</text>
       </g>
       
@@ -684,11 +521,9 @@
         <line x1="375.64" y1="921.24" x2="375.64" y2="933.24" stroke="#b91c1c" stroke-width="0.8"/>
         <line x1="151.5" y1="930.74" x2="158.5" y2="923.74" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="372.14" y1="930.74" x2="379.14" y2="923.74" stroke="#b91c1c" stroke-width="1.3"/>
-        <rect x="247.32" y="914.74" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+        <rect x="245.32" y="914.74" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
         <text x="265.32" y="923.24" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">4,06 (SUL)</text>
       </g>
-
-      <!-- Left vertical dimensions (West side) -->
       
       <g class="dim">
         <line x1="124.6" y1="115" x2="124.6" y2="243.24" stroke="#b91c1c" stroke-width="0.9"/>
@@ -697,7 +532,7 @@
         <line x1="121.1" y1="118.5" x2="128.1" y2="111.5" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="121.1" y1="246.74" x2="128.1" y2="239.74" stroke="#b91c1c" stroke-width="1.3"/>
         <g transform="translate(120.6, 179.12) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
           <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">2,29</text>
         </g>
       </g>
@@ -709,7 +544,7 @@
         <line x1="121.1" y1="255.14" x2="128.1" y2="248.14" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="121.1" y1="484.18" x2="128.1" y2="477.18" stroke="#b91c1c" stroke-width="1.3"/>
         <g transform="translate(120.6, 366.15999999999997) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
           <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">4,09</text>
         </g>
       </g>
@@ -721,7 +556,7 @@
         <line x1="121.1" y1="492.58" x2="128.1" y2="485.58" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="121.1" y1="866.66" x2="128.1" y2="859.66" stroke="#b91c1c" stroke-width="1.3"/>
         <g transform="translate(120.6, 676.12) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
           <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">6,68 (CORREDOR)</text>
         </g>
       </g>
@@ -733,12 +568,10 @@
         <line x1="93.1" y1="110.1" x2="100.1" y2="103.1" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="93.1" y1="890.74" x2="100.1" y2="883.74" stroke="#b91c1c" stroke-width="1.3"/>
         <g transform="translate(92.6, 496.92) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
           <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">13,94 TOTAL</text>
         </g>
       </g>
-
-      <!-- Right vertical dimensions (East side) -->
       
       <g class="dim">
         <line x1="478.84" y1="126.2" x2="478.84" y2="243.24" stroke="#b91c1c" stroke-width="0.9"/>
@@ -747,8 +580,8 @@
         <line x1="475.34" y1="129.7" x2="482.34" y2="122.7" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="475.34" y1="246.74" x2="482.34" y2="239.74" stroke="#b91c1c" stroke-width="1.3"/>
         <g transform="translate(474.84, 184.72) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">2,09 (1,95)</text>
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">2,09</text>
         </g>
       </g>
       
@@ -759,20 +592,20 @@
         <line x1="475.34" y1="255.14" x2="482.34" y2="248.14" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="475.34" y1="365.46" x2="482.34" y2="358.46" stroke="#b91c1c" stroke-width="1.3"/>
         <g transform="translate(474.84, 306.79999999999995) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
           <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">1,97 (1,85)</text>
         </g>
       </g>
       
       <g class="dim">
-        <line x1="414.76" y1="361.96" x2="414.76" y2="480.68" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="408.76" y1="361.96" x2="420.76" y2="361.96" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="408.76" y1="480.68" x2="420.76" y2="480.68" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="411.26" y1="365.46" x2="418.26" y2="358.46" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="411.26" y1="484.18" x2="418.26" y2="477.18" stroke="#b91c1c" stroke-width="1.3"/>
-        <g transform="translate(410.76, 421.32) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">2,12</text>
+        <line x1="478.84" y1="370.36" x2="478.84" y2="489.08" stroke="#b91c1c" stroke-width="0.9"/>
+        <line x1="472.84" y1="370.36" x2="484.84" y2="370.36" stroke="#b91c1c" stroke-width="0.8"/>
+        <line x1="472.84" y1="489.08" x2="484.84" y2="489.08" stroke="#b91c1c" stroke-width="0.8"/>
+        <line x1="475.34" y1="373.86" x2="482.34" y2="366.86" stroke="#b91c1c" stroke-width="1.3"/>
+        <line x1="475.34" y1="492.58" x2="482.34" y2="485.58" stroke="#b91c1c" stroke-width="1.3"/>
+        <g transform="translate(474.84, 429.72) rotate(-90)">
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">2,12 (CORR. EXT)</text>
         </g>
       </g>
       
@@ -783,8 +616,8 @@
         <line x1="408.54" y1="492.58" x2="415.54" y2="485.58" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="408.54" y1="724.42" x2="415.54" y2="717.42" stroke="#b91c1c" stroke-width="1.3"/>
         <g transform="translate(408.04, 605) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">4,14 / 4,04</text>
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">4,14</text>
         </g>
       </g>
       
@@ -795,46 +628,8 @@
         <line x1="408.54" y1="732.82" x2="415.54" y2="725.82" stroke="#b91c1c" stroke-width="1.3"/>
         <line x1="408.54" y1="882.34" x2="415.54" y2="875.34" stroke="#b91c1c" stroke-width="1.3"/>
         <g transform="translate(408.04, 804.08) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
+          <rect x="-20" y="-9.5" width="40" height="11" fill="#ffffff" fill-opacity="0.9"/>
           <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">2,67</text>
-        </g>
-      </g>
-
-      <!-- Quarto West wall detail (3,07 / 0,85 / 0,22) -->
-      
-      <g class="dim">
-        <line x1="253.56" y1="489.08" x2="253.56" y2="661" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="247.56" y1="489.08" x2="259.56" y2="489.08" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="247.56" y1="661" x2="259.56" y2="661" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="250.06" y1="492.58" x2="257.06" y2="485.58" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="250.06" y1="664.5" x2="257.06" y2="657.5" stroke="#b91c1c" stroke-width="1.3"/>
-        <g transform="translate(249.56, 575.04) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">3,07</text>
-        </g>
-      </g>
-      
-      <g class="dim">
-        <line x1="187.56" y1="729.32" x2="187.56" y2="807.72" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="181.56" y1="729.32" x2="193.56" y2="729.32" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="181.56" y1="807.72" x2="193.56" y2="807.72" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="184.06" y1="732.82" x2="191.06" y2="725.82" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="184.06" y1="811.22" x2="191.06" y2="804.22" stroke="#b91c1c" stroke-width="1.3"/>
-        <g transform="translate(183.56, 768.52) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">1,40</text>
-        </g>
-      </g>
-      
-      <g class="dim">
-        <line x1="187.56" y1="862.04" x2="187.56" y2="878.84" stroke="#b91c1c" stroke-width="0.9"/>
-        <line x1="181.56" y1="862.04" x2="193.56" y2="862.04" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="181.56" y1="878.84" x2="193.56" y2="878.84" stroke="#b91c1c" stroke-width="0.8"/>
-        <line x1="184.06" y1="865.54" x2="191.06" y2="858.54" stroke="#b91c1c" stroke-width="1.3"/>
-        <line x1="184.06" y1="882.34" x2="191.06" y2="875.34" stroke="#b91c1c" stroke-width="1.3"/>
-        <g transform="translate(183.56, 870.44) rotate(-90)">
-          <rect x="-18" y="-9.5" width="36" height="11" fill="#ffffff" fill-opacity="0.9"/>
-          <text x="0" y="-1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#991b1b">0,30</text>
         </g>
       </g>
     </g>
@@ -858,130 +653,49 @@
         <div class="svg-stage">
           <div class="svg-paper" id="sec-paper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 820" width="1140" height="820" style="background:#ffffff;font-family:'Segoe UI',Arial,sans-serif">
   <rect x="14" y="14" width="1112" height="792" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="90" y="54" font-size="13" font-weight="800" fill="#0f172a">CORTE B-B — BANHEIRO &amp; NOVA COZINHA (OLHANDO NORTE)</text>
+  <text x="90" y="70" font-size="9.5" fill="#475569">Pé-direito 2,65 m • Vigas NO/NE • Pia 1,50 + Fogão 74 + Geladeira 60 sob janela J1 de 3,00 m</text>
 
-  <!-- ================= CORTE B-B: BANHEIRO + LAVANDERIA (VISTA NORTE) ================= -->
-  <text x="90" y="54" font-size="13" font-weight="800" fill="#0f172a">CORTE B-B — BANHEIRO &amp; LAVANDERIA (OLHANDO NORTE)</text>
-  <text x="90" y="70" font-size="9.5" fill="#475569">Pé-direito 2,65 m • Vigas inclinadas NO/NE • Faixa decorativa a 1,55 m • Maxim-ar 4 módulos c/ película rosada</text>
-
-  <!-- Room interiors -->
   <rect x="90" y="136.3" width="108.5" height="153.7" fill="#f3efe6"/>
   <rect x="207.2" y="136.3" width="186.8" height="153.7" fill="#f8fafc"/>
-
-  <!-- Banheiro tile grid + decorative border at 1.55m -->
-  <g stroke="#d6cfc2" stroke-width="0.5">
-    <line x1="90" y1="290" x2="90" y2="136.3"/><line x1="104.5" y1="290" x2="104.5" y2="136.3"/><line x1="119" y1="290" x2="119" y2="136.3"/><line x1="133.5" y1="290" x2="133.5" y2="136.3"/><line x1="148" y1="290" x2="148" y2="136.3"/><line x1="162.5" y1="290" x2="162.5" y2="136.3"/><line x1="177" y1="290" x2="177" y2="136.3"/><line x1="191.5" y1="290" x2="191.5" y2="136.3"/>
-    <line x1="90" y1="290" x2="198.5" y2="290"/><line x1="90" y1="275.5" x2="198.5" y2="275.5"/><line x1="90" y1="261" x2="198.5" y2="261"/><line x1="90" y1="246.5" x2="198.5" y2="246.5"/><line x1="90" y1="232" x2="198.5" y2="232"/><line x1="90" y1="217.5" x2="198.5" y2="217.5"/><line x1="90" y1="203" x2="198.5" y2="203"/><line x1="90" y1="188.5" x2="198.5" y2="188.5"/><line x1="90" y1="174" x2="198.5" y2="174"/><line x1="90" y1="159.5" x2="198.5" y2="159.5"/><line x1="90" y1="145" x2="198.5" y2="145"/>
-  </g>
-  <rect x="90" y="195.5" width="108.5" height="4.6" fill="#a16207" fill-opacity="0.35" stroke="#78350f" stroke-width="0.6"/>
-
-  <!-- Diagonal concrete beams NW (Banheiro) & NE (Lavanderia) -->
-  <polygon points="90,136.3 106.2,136.3 90,168.2" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
-  <polygon points="393.9,136.3 377.7,136.3 393.9,168.2" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
-
-  <!-- Banheiro J2 window above toilet -->
+  <rect x="90" y="195.5" width="108.5" height="4.6" fill="#a16207" fill-opacity="0.35"/>
+  <polygon points="90,136.3 106.2,136.3 90,168.2" fill="#e2e8f0" stroke="#334155"/>
+  <polygon points="393.9,136.3 377.7,136.3 393.9,168.2" fill="#e2e8f0" stroke="#334155"/>
   <rect x="102.8" y="156.6" width="32.5" height="33.6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.2"/>
-  <line x1="102.8" y1="168.2" x2="135.2" y2="168.2" stroke="#0369a1"/>
-  <line x1="102.8" y1="179.8" x2="135.2" y2="179.8" stroke="#0369a1"/>
-
-  <!-- Toilet silhouette -->
-  <rect x="106.2" y="244.8" width="20.9" height="20.9" rx="2" fill="#ffffff" stroke="#475569"/>
-  <rect x="108.6" y="265.6" width="16.2" height="24.4" rx="4" fill="#ffffff" stroke="#475569"/>
-
-  <!-- Green glass shower box -->
   <rect x="140.5" y="176.9" width="58" height="113.1" fill="#14b8a6" fill-opacity="0.22" stroke="#0f766e" stroke-width="1.4"/>
-  <rect x="140.5" y="173.4" width="58" height="3.5" fill="#ffffff" stroke="#475569"/>
-  <circle cx="169.5" cy="159.5" r="3.5" fill="#78350f"/>
-
-  <!-- J3 internal basculante window in partition wall -->
-  <rect x="198.5" y="162.4" width="8.7" height="33.6" fill="#bae6fd" stroke="#0369a1" stroke-width="1"/>
-
-  <!-- Lavanderia J1 4-bay maxim-ar window with pink/purple top transom -->
   <rect x="213" y="162.4" width="174" height="66.7" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.3"/>
   <rect x="213" y="162.4" width="174" height="19.7" fill="#d946ef" fill-opacity="0.28"/>
-  <line x1="213" y1="182.1" x2="387" y2="182.1" stroke="#475569" stroke-width="1.2"/>
-  <line x1="256.5" y1="162.4" x2="256.5" y2="229.1" stroke="#475569" stroke-width="1.2"/>
-  <line x1="300" y1="162.4" x2="300" y2="229.1" stroke="#475569" stroke-width="1.2"/>
-  <line x1="343.5" y1="162.4" x2="343.5" y2="229.1" stroke="#475569" stroke-width="1.2"/>
-
-  <!-- Electrolux washer silhouette -->
-  <rect x="213" y="240.7" width="39.7" height="49.3" rx="2" fill="#fefce8" stroke="#64748b"/>
-  <circle cx="232.7" cy="268" r="12.8" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-
-  <!-- Cut Slab & Walls -->
+  <!-- Nova Cozinha: Pia + Fogao + Geladeira -->
+  <rect x="209.5" y="239" width="87" height="51" fill="#f1f5f9" stroke="#475569"/>
+  <rect x="303.4" y="240.1" width="42.9" height="49.9" fill="#ffffff" stroke="#475569"/>
+  <rect x="354.5" y="188.5" width="34.8" height="101.5" fill="#cbd5e1" stroke="#475569"/>
   <rect x="81.3" y="128.2" width="321.3" height="8.1" fill="#1e293b"/>
   <rect x="81.3" y="290" width="321.3" height="8.1" fill="#334155"/>
   <rect x="81.3" y="136.3" width="8.7" height="153.7" fill="#1e293b"/>
-  <rect x="198.5" y="136.3" width="8.7" height="26.1" fill="#1e293b"/>
-  <rect x="198.5" y="196" width="8.7" height="94" fill="#1e293b"/>
+  <rect x="198.5" y="136.3" width="8.7" height="153.7" fill="#1e293b"/>
   <rect x="393.9" y="136.3" width="8.7" height="153.7" fill="#1e293b"/>
-
-  <!-- Dimensions B-B -->
-  <line x1="63.9" y1="290" x2="63.9" y2="136.3" stroke="#b91c1c" stroke-width="1"/>
-  <text x="58.1" y="213.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b" transform="rotate(-90 58.1 213.4)">PD 2,65 m</text>
   <text x="143.9" y="310.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">BANHEIRO (1,87 m)</text>
-  <text x="300.5" y="310.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">LAVANDERIA (3,12 m)</text>
+  <text x="300.5" y="310.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">NOVA COZINHA (3,12 m)</text>
 
-  <!-- ================= ELEVAÇÃO INTERNA SALA — PAREDE LESTE (FOTO 7) ================= -->
-  <text x="620" y="54" font-size="13" font-weight="800" fill="#0f172a">ELEVAÇÃO INTERNA SALA — FACE LESTE (REF. FOTO 07)</text>
-  <text x="620" y="70" font-size="9.5" fill="#475569">Hall recuado (1,18 m) c/ porta alumínio P1 (0,86×2,10) + parede saliente cinza (2,12 m) c/ janela gradeada J4</text>
+  <text x="620" y="54" font-size="13" font-weight="800" fill="#0f172a">ELEVAÇÃO SALA — PORTA P1 (ENCONTRO C/ J4) + CORREDOR 1M</text>
+  <text x="620" y="70" font-size="9.5" fill="#475569">Parede perpendicular c/ porta P1 (0,86×2,10) abrindo p/ o corredor externo da Nova Lavanderia</text>
+  <rect x="620" y="136.3" width="123" height="153.7" fill="#a8adb2" stroke="#334155"/>
+  <rect x="639.1" y="171.1" width="84.7" height="58" fill="#e0f2fe" stroke="#334155" stroke-width="1.4"/>
+  <rect x="743" y="136.3" width="68.4" height="153.7" fill="#94a3b8" stroke="#334155"/>
+  <rect x="749.9" y="168.2" width="49.9" height="121.8" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="611.3" y="128.2" width="208.8" height="8.1" fill="#1e293b"/>
+  <rect x="611.3" y="290" width="208.8" height="8.1" fill="#334155"/>
+  <text x="681.5" y="310.3" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">JANELA SALA J4 (2,12 m)</text>
+  <text x="777.2" y="310.3" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">PORTA P1 (1,18 m)</text>
 
-  <!-- Recessed gray alcove (0..1.97) -->
-  <rect x="620" y="136.3" width="114.3" height="153.7" fill="#94a3b8"/>
-  <!-- Aluminum Front Door P1 (1.04..1.90) -->
-  <rect x="680.3" y="168.2" width="49.9" height="121.8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
-  <rect x="683.8" y="171.7" width="42.9" height="82.4" fill="#f8fafc" stroke="#475569"/>
-  <line x1="697.7" y1="171.7" x2="697.7" y2="254" stroke="#64748b" stroke-width="1.2"/>
-  <line x1="712.8" y1="171.7" x2="712.8" y2="254" stroke="#64748b" stroke-width="1.2"/>
-  <line x1="683.8" y1="211.7" x2="726.7" y2="211.7" stroke="#64748b" stroke-width="1.2"/>
-  <rect x="683.8" y="257.5" width="42.9" height="29" fill="#cbd5e1" stroke="#475569"/>
-
-  <!-- Protruding gray window wall (1.97..4.09) -->
-  <rect x="734.3" y="136.3" width="123" height="153.7" fill="#a8adb2" stroke="#334155" stroke-width="1.2"/>
-  <!-- 4-panel sliding window J4 with vertical grille (centered on 1.97..4.09 -> 2.30..3.76) -->
-  <rect x="753.4" y="171.1" width="84.7" height="58" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
-  <line x1="760.5" y1="171.1" x2="760.5" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="767.5" y1="171.1" x2="767.5" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="774.6" y1="171.1" x2="774.6" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="781.6" y1="171.1" x2="781.6" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="788.7" y1="171.1" x2="788.7" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="795.7" y1="171.1" x2="795.7" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="802.8" y1="171.1" x2="802.8" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="809.9" y1="171.1" x2="809.9" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="816.9" y1="171.1" x2="816.9" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="824" y1="171.1" x2="824" y2="229.1" stroke="#64748b" stroke-width="0.9"/><line x1="831" y1="171.1" x2="831" y2="229.1" stroke="#64748b" stroke-width="0.9"/>
-  <line x1="774.6" y1="171.1" x2="774.6" y2="229.1" stroke="#1e293b" stroke-width="1.5"/>
-  <line x1="795.7" y1="171.1" x2="795.7" y2="229.1" stroke="#1e293b" stroke-width="1.5"/>
-  <line x1="816.9" y1="171.1" x2="816.9" y2="229.1" stroke="#1e293b" stroke-width="1.5"/>
-
-  <!-- Slab & Floor -->
-  <rect x="611.3" y="128.2" width="254.6" height="8.1" fill="#1e293b"/>
-  <rect x="611.3" y="290" width="254.6" height="8.1" fill="#334155"/>
-  <text x="676.8" y="310.3" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">HALL RECUADO (1,97 m)</text>
-  <text x="795.7" y="310.3" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">PAREDE JANELA (2,12 m)</text>
-
-  <!-- ================= CORTE A-A: LONGITUDINAL COMPLETO (NORTE → SUL = 13,94 m) ================= -->
-  <text x="90" y="454" font-size="13" font-weight="800" fill="#0f172a">CORTE A-A — LONGITUDINAL COMPLETO (BANHEIRO → SALA → QUARTO → COZINHA)</text>
-  <text x="90" y="470" font-size="9.5" fill="#475569">Extensão total 13,94 m • Piso nivelado contínuo em cerâmica 45×45 cm • Laje plana 2,65 m • Esquadrias em cota real</text>
-
-  <!-- Scale longitudinal cleanly so 13.94m fits 960px (scale = 68 px/m) -->
+  <text x="90" y="454" font-size="13" font-weight="800" fill="#0f172a">CORTE A-A — LONGITUDINAL (BANHEIRO → SALA → QUARTO → ESCRITÓRIO)</text>
+  <text x="90" y="470" font-size="9.5" fill="#475569">Extensão total 13,94 m • Pé-direito 2,65 m • Antiga cozinha reprogramada para Escritório do Casal</text>
   
-      <!-- Rooms background -->
       <rect x="95" y="537.5" width="153.4" height="177.5" fill="#f3efe6"/>
       <rect x="258.5" y="537.5" width="274" height="177.5" fill="#f8fafc"/>
       <rect x="542.6" y="537.5" width="277.4" height="177.5" fill="#ffffff"/>
-      <rect x="830" y="537.5" width="178.9" height="177.5" fill="#f8fafc"/>
-
-      <!-- Banheiro stripe & J3 window & vanity -->
-      <rect x="95" y="605.8" width="153.4" height="5.4" fill="#a16207" fill-opacity="0.35"/>
-      <rect x="163.3" y="567.6" width="37.5" height="38.9" fill="#e0f2fe" stroke="#0369a1" stroke-width="1"/>
-      <rect x="206.2" y="658" width="40.2" height="56.9" fill="#ffffff" stroke="#475569"/>
-
-      <!-- Sala gray East wall background + J4 window -->
-      <rect x="390.5" y="537.5" width="142" height="177.5" fill="#cbd5e1" fill-opacity="0.45"/>
-      <rect x="412.6" y="577.6" width="97.8" height="67" fill="#e0f2fe" stroke="#0369a1" stroke-width="1"/>
-      <!-- Sala P1 door background -->
-      <rect x="328.2" y="574.3" width="57.6" height="140.7" fill="#e2e8f0" stroke="#475569"/>
-
-      <!-- Quarto J5 3-panel veneziana window -->
-      <rect x="631" y="577.6" width="100.5" height="67" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
-      <rect x="664.5" y="577.6" width="33.5" height="67" fill="#e0f2fe" stroke="#0369a1"/>
-
-      <!-- Cozinha Pia & Fogão -->
-      <rect x="842.1" y="656" width="100.5" height="59" fill="#f1f5f9" stroke="#475569"/>
-      <rect x="949.9" y="657.4" width="49.6" height="57.6" fill="#ffffff" stroke="#475569"/>
-
-      <!-- Cut Walls & Slab -->
+      <rect x="830" y="537.5" width="178.9" height="177.5" fill="#eff6ff"/>
+      <rect x="832" y="664.1" width="41.5" height="50.9" fill="#bfdbfe" stroke="#1e3a8a"/>
       <rect x="85" y="528.1" width="934" height="9.4" fill="#1e293b"/>
       <rect x="85" y="715" width="934" height="10.7" fill="#334155"/>
       <rect x="85" y="537.5" width="10" height="177.5" fill="#1e293b"/>
@@ -989,13 +703,10 @@
       <rect x="532.5" y="537.5" width="10" height="177.5" fill="#1e293b"/>
       <rect x="819.9" y="537.5" width="10" height="177.5" fill="#1e293b"/>
       <rect x="1008.9" y="537.5" width="10" height="177.5" fill="#1e293b"/>
-
-      <!-- Room Labels & Dimension ticks -->
       <text x="171.4" y="743.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">BANHEIRO (2,29)</text>
       <text x="395.2" y="743.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">SALA (4,09)</text>
       <text x="681.3" y="743.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">QUARTO (4,14)</text>
-      <text x="919.1" y="743.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">COZINHA (2,67)</text>
-      <text x="551.9" y="765.9" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">EXTENSÃO TOTAL EXTERNA: 13,94 m   |   PÉ-DIREITO INTERNO: 2,65 m</text>
+      <text x="919.1" y="743.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">ESCRITÓRIO (2,67)</text>
     
 </svg></div>
         </div>
@@ -1013,11 +724,12 @@
             <div class="kpi"><div class="val">2,65 m</div><div class="lbl">Pé-Direito Interno (Laje Plana)</div></div>
           </div>
           <div class="spec-card">
-            <h2>1. Por que o Layout "Otimizado Casal" aproveita melhor cada cm²?</h2>
+            <h2>1. Reprogramação dos Ambientes + Otimização de Espaço (Rev. 02)</h2>
             <div class="note-box" style="background:rgba(16,185,129,0.12);border-color:#10b981;color:#d1fae5;">
-              • <strong>Quarto (11,92 m²):</strong> Girar o guarda-roupa existente (1,78×0,46 m) para a <strong>parede Norte (2,90 m)</strong> libera toda a lateral Oeste e cria espaço para uma <strong>escrivaninha/penteadeira de 1,00 m</strong> ao lado dele, além de permitir uma <strong>Cama Queen (1,58×1,98 m)</strong> com <strong>93 cm livres</strong> aos pés, <strong>74 cm</strong> para abrir todas as gavetas do guarda-roupa e 100% da porta P3 desobstruída!<br/>
-              • <strong>Sala (18,93 m²):</strong> O rack + TV 55" fica na parede Sul aproveitando a <strong>canaleta branca existente</strong> (zero quebra-quebra); o sofá 3 lugares (2,15 m) fica a 1,50 m de distância sem bloquear nem a porta do banheiro nem o corredor; a <strong>mesa de jantar 4 lugares</strong> aproveita o canto Nordeste entre a Lavanderia e o Hall; e a parede cinza Oeste recebe um aparador slim de 34 cm mantendo corredor livre de 1,23 m.<br/>
-              • <strong>Cozinha (7,82 m²) &amp; Lavanderia (6,30 m²):</strong> Triângulo de trabalho livre na Cozinha com os 4 eletros medidos + despensa slim na parede sul; Lavanderia com tanque + Electrolux sob o basculante + armário multiuso e bancada de passar/dobrar do lado oposto.
+              • <strong>Porta P1 da Sala + Corredor Externo de 1 m (Nova Lavanderia):</strong> Porta P1 corrigida na parede perpendicular que encontra a janela J4, saindo direto para o corredor lateral externo (~1,03 × 2,12 m) onde entram a Máquina Electrolux (63×68,5) e o Tanque (59×42).<br/>
+              • <strong>Nova Cozinha (antiga Lavanderia — 3,12 × 2,09 m):</strong> Aproveita a hidráulica já pronta na parede oeste e toda a iluminação/ventilação da janela J1 (3,00 m) para alinhar Pia (1,50×0,55) + Fogão (74×47) + Geladeira (60×66) sob a janela e a Bancada (85×60) na parede sul — a 1 passo da mesa de jantar!<br/>
+              • <strong>Escritório (antiga Cozinha — 2,93 × 2,67 m):</strong> Ambiente silencioso no fundo do corredor com bancada dupla de 2,30 m para o casal trabalhar lado a lado, estante de livros (1,50 m) e armário de apoio.<br/>
+              • <strong>Sala (18,93 m²) &amp; Quarto (11,92 m²):</strong> TV 55" na canaleta sul da Sala + sofá 3L + mesa de jantar 4L colada na Nova Cozinha; no Quarto, guarda-roupa na parede norte libera 93 cm aos pés da Cama Queen e espaço para penteadeira.
             </div>
           </div>
           <div class="spec-card">
@@ -1081,9 +793,10 @@
             <label>Cômodo (encaixe automático)</label>
             <select id="up-room">
               <option value="sala">Sala</option>
+              <option value="lavanderia">Nova Cozinha (ant. Lavanderia)</option>
+              <option value="lavanderia_ext">Nova Lavanderia (Corredor 1m)</option>
               <option value="quarto">Quarto</option>
-              <option value="cozinha">Cozinha</option>
-              <option value="lavanderia">Lavanderia</option>
+              <option value="cozinha">Escritório (ant. Cozinha)</option>
               <option value="hall">Hall de Entrada</option>
               <option value="banheiro">Banheiro</option>
               <option value="corredor">Corredor</option>
@@ -1128,8 +841,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-window.CASITA_MODEL = {"project":{"name":"Projeto Arquitetônico — Casita","subtitle":"Levantamento Arquitetônico Fiel (As-Built 2D & 3D)","date":"2026-12-29","units":"meters","ceilingHeight":2.65,"wallThicknessExt":0.15,"wallThicknessInt":0.15,"slabThickness":0.12,"floorTileSize":0.45,"baseboardHeight":0.08,"bathWallTileSize":0.25,"bathDecoStripeY":1.55,"bathDecoStripeH":0.08},"rooms":[{"id":"banheiro","name":"Banheiro","x":0,"y":0,"w":1.87,"h":2.29,"measuredLabel":"1,87 × 2,29 m","area":4.28,"floorType":"ceramic_beige","wallFinish":"bath_tile_beige_stripe","notes":"Piso cerâmico 45x45, revestimento cerâmico 25x25 com faixa decorativa a 1,55 m, viga inclinada no canto NO, box vidro temperado verde (1,00 x 0,75 m livre / 0,96 m eixo), 2 basculantes 3 folhas."},{"id":"lavanderia","name":"Lavanderia","x":2.02,"y":0.2,"w":3.22,"h":2.09,"measuredLabel":"3,12 × 1,95 / 2,09 m","area":6.3,"floorType":"ceramic_beige","wallFinish":"white_paint","notes":"Vão livre 0,88 m com soleira preta para Sala; paredão norte com janela maxim-ar alumínio 4 módulos com película rosada superior; viga inclinada no canto NE; tanque 59x42 e máquina 63x68,5 na parede oeste sob basculante do banheiro."},{"id":"sala","name":"Sala","polygon":[[0,2.44],[5.24,2.44],[5.24,4.41],[4.06,4.41],[4.06,6.53],[0,6.53]],"labelPos":[2.25,4.55],"measuredLabel":"5,24 / 4,06 × 4,09 m","area":18.93,"floorType":"ceramic_beige","wallFinish":"sala_mixed","notes":"Paredes Norte e Sul brancas; parede Oeste e conjunto Leste (hall de entrada + janela) em cinza médio. Recuo de entrada de 1,18 m (medido 1,24 m) com porta alumínio gradeada 0,86 m; janela 4 folhas correr com grade na parede saliente de 2,12 m; canaleta branca aparente na parede sul."},{"id":"corredor","name":"Corredor","x":0,"y":6.53,"w":0.86,"h":6.83,"measuredLabel":"0,86 × 6,68 m","area":5.74,"floorType":"ceramic_beige","wallFinish":"white_paint","notes":"Circulação longitudinal oeste (0,86 m largura x 6,68 m extensão livre a partir do vão da Sala), interligando Sala, Quarto e Cozinha."},{"id":"quarto","name":"Quarto","x":1.01,"y":6.68,"w":2.93,"h":4.14,"measuredLabel":"2,90 / 2,93 × 4,14 / 4,04 m","area":11.92,"floorType":"ceramic_beige","wallFinish":"white_paint","notes":"Paredes brancas, piso cerâmico 45x45 com rodapé, janela veneziana alumínio 3 folhas (folha central vidro) na parede Leste, porta madeira branca 0,85 m abrindo para dentro (parede Oeste, 3,07 m do canto norte e 0,22 m do canto sul), guarda-roupa 1,78x0,46 e cômoda."},{"id":"cozinha","name":"Cozinha","x":1.01,"y":10.97,"w":2.93,"h":2.67,"measuredLabel":"2,93 × 2,67 m","area":7.82,"floorType":"ceramic_beige","wallFinish":"white_paint","notes":"Sem fotos internas na pasta; reconstruída fielmente pelas cotas manuscritas (2,93 x 2,67 m; vão oeste 0,97 m a 1,40 m do norte e 0,30 m do sul) com layout dos eletros medidos (pia 1,50x0,55, fogão 74x47, geladeira 60x66, bancada 85x60)."}],"walls":[{"id":"w_west_full","x1":-0.075,"y1":-0.15,"x2":-0.075,"y2":13.79,"thickness":0.15,"colorInt":"mixed_west","colorExt":"#d6d3cd","roomLeft":"ext","roomRight":"west_rooms"},{"id":"w_bath_north","x1":0,"y1":-0.075,"x2":2.02,"y2":-0.075,"thickness":0.15,"colorInt":"bath_tile","colorExt":"#d6d3cd"},{"id":"w_bath_lav_step","x1":1.945,"y1":-0.15,"x2":1.945,"y2":2.365,"thickness":0.15,"colorInt":"bath_lav","colorExt":"#d6d3cd"},{"id":"w_lav_north","x1":1.87,"y1":0.125,"x2":5.39,"y2":0.125,"thickness":0.15,"colorInt":"#f2f1ed","colorExt":"#b56952"},{"id":"w_lav_east","x1":5.315,"y1":0.05,"x2":5.315,"y2":4.56,"thickness":0.15,"colorInt":"mixed_east_north","colorExt":"#d6d3cd"},{"id":"w_north_sala","x1":0,"y1":2.365,"x2":5.24,"y2":2.365,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#f3f2ef"},{"id":"w_alcove_return","x1":4.06,"y1":4.485,"x2":5.39,"y2":4.485,"thickness":0.15,"colorInt":"#9da1a4","colorExt":"#d6d3cd"},{"id":"w_sala_win_east","x1":4.135,"y1":4.41,"x2":4.135,"y2":6.68,"thickness":0.15,"colorInt":"#9da1a4","colorExt":"#d6d3cd"},{"id":"w_sala_south","x1":0.86,"y1":6.605,"x2":4.21,"y2":6.605,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#f3f2ef"},{"id":"w_corredor_east","x1":0.935,"y1":6.53,"x2":0.935,"y2":13.79,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#f3f2ef"},{"id":"w_corredor_south","x1":-0.15,"y1":13.435,"x2":1.01,"y2":13.435,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#d6d3cd"},{"id":"w_quarto_coz","x1":0.935,"y1":10.895,"x2":4.09,"y2":10.895,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#f3f2ef"},{"id":"w_quarto_coz_east","x1":4.015,"y1":6.53,"x2":4.015,"y2":13.79,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#d6d3cd"},{"id":"w_coz_south","x1":0.86,"y1":13.715,"x2":4.09,"y2":13.715,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#d6d3cd"}],"openings":[{"id":"P1","kind":"door","subtype":"aluminum_grille","label":"P1 — Porta Entrada (Alumínio c/ Grade e Veneziana)","wall":"east_alcove","orientation":"V","x":5.24,"y":3.48,"width":0.86,"height":2.1,"hingeAt":"south","swingDir":"inward_west"},{"id":"P2","kind":"door","subtype":"wood_white","label":"P2 — Porta Banheiro (Madeira Branca)","wall":"north_sala","orientation":"H","x":0.34,"y":2.29,"width":0.74,"height":2.1,"hingeAt":"west","swingDir":"inward_north"},{"id":"V1","kind":"archway","subtype":"open_threshold_black","label":"V1 — Vão Lavanderia (c/ Soleira Preta)","wall":"north_sala","orientation":"H","x":2.52,"y":2.29,"width":0.88,"height":2.15,"hasBlackThreshold":true},{"id":"V2","kind":"archway","subtype":"open_corridor","label":"V2 — Vão Corredor","wall":"sala_south","orientation":"H","x":0,"y":6.53,"width":0.86,"height":2.15},{"id":"P3","kind":"door","subtype":"wood_white","label":"P3 — Porta Quarto (Madeira Branca)","wall":"corredor_east","orientation":"V","x":0.86,"y":9.75,"width":0.85,"height":2.1,"hingeAt":"south","swingDir":"inward_east"},{"id":"V3","kind":"archway","subtype":"open_kitchen","label":"V3 — Vão Cozinha","wall":"corredor_east","orientation":"V","x":0.86,"y":12.37,"width":0.97,"height":2.15},{"id":"J1","kind":"window","subtype":"maxim_ar_4bay_pink","label":"J1 — Janela Lavanderia (4 módulos Maxim-Ar + película rosada)","wall":"lav_north","orientation":"H","x":2.12,"y":0.2,"width":3,"height":1.15,"sill":1.05},{"id":"J2","kind":"window","subtype":"basculante_3slat","label":"J2 — Basculante Banheiro Norte (3 folhas vidro fosco)","wall":"bath_north","orientation":"H","x":0.22,"y":0,"width":0.56,"height":0.58,"sill":1.72},{"id":"J3","kind":"window","subtype":"basculante_3slat_internal","label":"J3 — Basculante Interno Banheiro/Lavanderia (3 folhas)","wall":"bath_lav","orientation":"V","x":1.87,"y":1.02,"width":0.56,"height":0.58,"sill":1.62},{"id":"J4","kind":"window","subtype":"sliding_4panel_grille","label":"J4 — Janela Sala (4 folhas correr c/ grade)","wall":"sala_win_east","orientation":"V","x":4.06,"y":4.74,"width":1.46,"height":1,"sill":1.05},{"id":"J5","kind":"window","subtype":"veneziana_3panel","label":"J5 — Janela Quarto (Veneziana 3 folhas alumínio)","wall":"quarto_east","orientation":"V","x":3.94,"y":8,"width":1.5,"height":1,"sill":1.05}],"structural":[{"id":"viga_bath_nw","room":"banheiro","corner":"NW","x":0,"y":0,"desc":"Viga / mão-francesa inclinada no canto NO do Banheiro"},{"id":"viga_lav_ne","room":"lavanderia","corner":"NE","x":5.24,"y":0.2,"desc":"Viga / mão-francesa inclinada no canto NE da Lavanderia"}],"furniture":[{"id":"box_banheiro","room":"banheiro","name":"Box Vidro Verde","x":0.87,"y":0,"w":1,"d":0.9,"h":1.95,"measured":"1,00 × 0,75 m (livre)","category":"fixed"},{"id":"vaso_banheiro","room":"banheiro","name":"Vaso c/ Caixa Acoplada","x":0.24,"y":0.04,"w":0.4,"d":0.64,"h":0.78,"measured":"padrão","category":"fixed"},{"id":"gabinete_banheiro","room":"banheiro","name":"Gabinete + Cuba Apoio","x":1.45,"y":1.66,"w":0.42,"d":0.6,"h":0.85,"measured":"foto","category":"fixed"},{"id":"tanque","room":"lavanderia","name":"Tanque","x":2.04,"y":1.66,"w":0.42,"d":0.59,"h":0.88,"measured":"59 × 42 cm","category":"measured"},{"id":"maquina","room":"lavanderia","name":"Máquina Electrolux","x":2.1,"y":0.94,"w":0.685,"d":0.63,"h":0.85,"measured":"63 × 68,5 cm","category":"measured"},{"id":"eletro_embalado","room":"lavanderia","name":"Máquina/Eletro Embalado","x":4.2,"y":1.62,"w":0.65,"d":0.65,"h":0.96,"measured":"foto","category":"photo_only"},{"id":"guarda_roupa","room":"quarto","name":"Guarda-roupa 3 portas + 9 gav.","x":1.02,"y":6.72,"w":0.46,"d":1.78,"h":2.15,"measured":"1,78 × 0,46 m","category":"measured"},{"id":"comoda","room":"quarto","name":"Cômoda Madeira","x":1.02,"y":8.54,"w":0.45,"d":0.85,"h":0.72,"measured":"foto","category":"photo_only"},{"id":"pia_cozinha","room":"cozinha","name":"Pia Cozinha","x":3.39,"y":11.15,"w":0.55,"d":1.5,"h":0.88,"measured":"1,50 × 0,55 m","category":"measured"},{"id":"fogao","room":"cozinha","name":"Fogão","x":3.47,"y":12.76,"w":0.47,"d":0.74,"h":0.86,"measured":"74 × 47 cm","category":"measured"},{"id":"geladeira","room":"cozinha","name":"Geladeira","x":1.12,"y":11,"w":0.6,"d":0.66,"h":1.75,"measured":"60 × 66 cm","category":"measured"},{"id":"bancada","room":"cozinha","name":"Bancada","x":1.82,"y":11,"w":0.85,"d":0.6,"h":0.88,"measured":"85 × 60 cm","category":"measured"}],"electrical":[{"room":"banheiro","x":1.32,"y":2.28,"h":1.1,"type":"tomada","note":"Tomada ao lado da pia (parede sul)"},{"room":"banheiro","x":1.35,"y":0.01,"h":2.2,"type":"chuveiro","note":"Ponto chuveiro elétrico + registro"},{"room":"lavanderia","x":2.03,"y":1.48,"h":1.15,"type":"tomada","note":"Tomada máquina/tanque + canaleta"},{"room":"lavanderia","x":2.03,"y":0.78,"h":1.25,"type":"interruptor","note":"Interruptor parede oeste"},{"room":"lavanderia","x":5.23,"y":1.15,"h":1.2,"type":"tomada_dupla","note":"Dois pontos médios + tomada baixa c/ canaleta na parede leste"},{"room":"sala","x":1.35,"y":2.45,"h":1.15,"type":"interruptor","note":"Interruptor entre porta do banheiro e vão da lavanderia"},{"room":"sala","x":4.05,"y":6.22,"h":0.45,"type":"tomada","note":"Tomada baixa abaixo da janela + caixa passagem superior"},{"room":"sala","x":2.45,"y":6.52,"h":0.4,"type":"tomada_canaleta","note":"Canaleta branca horizontal TV/dados + tomada baixa parede sul"},{"room":"quarto","x":1.02,"y":9.52,"h":1.15,"type":"interruptor","note":"Interruptor ao lado da porta"},{"room":"quarto","x":1.75,"y":6.69,"h":0.45,"type":"tomada","note":"Tomada baixa parede norte"}]};
-window.CASITA_WALLS = [[-0.15,-0.15,0.15,13.66,"ext"],[0,-0.15,0.22,0.15,"ext"],[0.78,-0.15,1.24,0.15,"ext"],[1.87,0,0.15,1.02,"int"],[1.87,1.58,0.15,0.71,"int"],[2.02,0.05,0.1,0.15,"ext"],[5.12,0.05,0.27,0.15,"ext"],[5.24,0.2,0.15,3.28,"ext"],[5.24,4.34,0.15,0.22,"ext"],[0,2.29,0.34,0.15,"int"],[1.08,2.29,1.44,0.15,"int"],[3.4,2.29,1.84,0.15,"int"],[4.06,4.41,1.18,0.15,"ext"],[4.06,4.41,0.15,0.33,"ext"],[4.06,6.2,0.15,0.48,"ext"],[0.86,6.53,3.2,0.15,"int"],[0.86,6.68,0.15,3.07,"int"],[0.86,10.6,0.15,1.77,"int"],[0.86,13.34,0.15,0.45,"int"],[0,13.36,0.86,0.15,"ext"],[1.01,10.82,2.93,0.15,"int"],[3.94,6.68,0.15,1.32,"ext"],[3.94,9.5,0.15,4.29,"ext"],[1.01,13.64,2.93,0.15,"ext"]];
+window.CASITA_MODEL = {"project":{"name":"Projeto Arquitetônico — Casita","subtitle":"Levantamento Arquitetônico Fiel (As-Built 2D & 3D)","date":"2026-12-29","units":"meters","ceilingHeight":2.65,"wallThicknessExt":0.15,"wallThicknessInt":0.15,"slabThickness":0.12,"floorTileSize":0.45,"baseboardHeight":0.08,"bathWallTileSize":0.25,"bathDecoStripeY":1.55,"bathDecoStripeH":0.08},"rooms":[{"id":"banheiro","name":"Banheiro","x":0,"y":0,"w":1.87,"h":2.29,"measuredLabel":"1,87 × 2,29 m","area":4.28,"floorType":"ceramic_beige","wallFinish":"bath_tile_beige_stripe","notes":"Piso cerâmico 45x45, revestimento cerâmico 25x25 com faixa decorativa a 1,55 m, viga inclinada no canto NO, box vidro temperado verde (1,00 x 0,75 m livre / 0,96 m eixo), 2 basculantes 3 folhas."},{"id":"lavanderia","name":"Nova Cozinha (ant. Lavanderia)","x":2.02,"y":0.2,"w":3.22,"h":2.09,"measuredLabel":"3,12 × 1,95 / 2,09 m","area":6.3,"floorType":"ceramic_beige","wallFinish":"white_paint","notes":"Antiga lavanderia reprogramada para Nova Cozinha: aproveita hidráulica pronta, vão livre 0,88 m c/ soleira preta p/ Sala e janela maxim-ar 3,00 m p/ Pia 1,50 + Fogão 74 + Geladeira 60 + Bancada 85."},{"id":"lavanderia_ext","name":"Nova Lavanderia (Corredor Ext. 1m)","x":4.21,"y":4.56,"w":1.03,"h":2.12,"measuredLabel":"~1,03 × 2,12 m","area":2.2,"floorType":"ceramic_beige","wallFinish":"ext_corridor","notes":"Corredor externo lateral (~1 m de largura) logo fora da porta P1 da Sala e ao lado da janela J4, destinado à Nova Lavanderia (Tanque 59×42 + Máquina Electrolux 63×68,5)."},{"id":"sala","name":"Sala","polygon":[[0,2.44],[5.24,2.44],[5.24,4.41],[4.06,4.41],[4.06,6.53],[0,6.53]],"labelPos":[2.25,4.55],"measuredLabel":"5,24 / 4,06 × 4,09 m","area":18.93,"floorType":"ceramic_beige","wallFinish":"sala_mixed","notes":"Paredes Norte e Sul brancas; parede Oeste e conjunto Leste (hall de entrada + janela) em cinza médio. Recuo de entrada de 1,18 m (medido 1,24 m) com porta alumínio gradeada 0,86 m; janela 4 folhas correr com grade na parede saliente de 2,12 m; canaleta branca aparente na parede sul."},{"id":"corredor","name":"Corredor","x":0,"y":6.53,"w":0.86,"h":6.83,"measuredLabel":"0,86 × 6,68 m","area":5.74,"floorType":"ceramic_beige","wallFinish":"white_paint","notes":"Circulação longitudinal oeste (0,86 m largura x 6,68 m extensão livre a partir do vão da Sala), interligando Sala, Quarto e Cozinha."},{"id":"quarto","name":"Quarto","x":1.01,"y":6.68,"w":2.93,"h":4.14,"measuredLabel":"2,90 / 2,93 × 4,14 / 4,04 m","area":11.92,"floorType":"ceramic_beige","wallFinish":"white_paint","notes":"Paredes brancas, piso cerâmico 45x45 com rodapé, janela veneziana alumínio 3 folhas (folha central vidro) na parede Leste, porta madeira branca 0,85 m abrindo para dentro (parede Oeste, 3,07 m do canto norte e 0,22 m do canto sul), guarda-roupa 1,78x0,46 e cômoda."},{"id":"cozinha","name":"Escritório (ant. Cozinha)","x":1.01,"y":10.97,"w":2.93,"h":2.67,"measuredLabel":"2,93 × 2,67 m","area":7.82,"floorType":"ceramic_beige","wallFinish":"white_paint","notes":"Antiga cozinha reprogramada para Escritório do casal (2,93 × 2,67 m; vão oeste 0,97 m a 1,40 m do norte e 0,30 m do sul), com bancada dupla 2,30 m, estante de livros e armário de apoio."}],"walls":[{"id":"w_west_full","x1":-0.075,"y1":-0.15,"x2":-0.075,"y2":13.79,"thickness":0.15,"colorInt":"mixed_west","colorExt":"#d6d3cd","roomLeft":"ext","roomRight":"west_rooms"},{"id":"w_bath_north","x1":0,"y1":-0.075,"x2":2.02,"y2":-0.075,"thickness":0.15,"colorInt":"bath_tile","colorExt":"#d6d3cd"},{"id":"w_bath_lav_step","x1":1.945,"y1":-0.15,"x2":1.945,"y2":2.365,"thickness":0.15,"colorInt":"bath_lav","colorExt":"#d6d3cd"},{"id":"w_lav_north","x1":1.87,"y1":0.125,"x2":5.39,"y2":0.125,"thickness":0.15,"colorInt":"#f2f1ed","colorExt":"#b56952"},{"id":"w_lav_east","x1":5.315,"y1":0.05,"x2":5.315,"y2":4.56,"thickness":0.15,"colorInt":"mixed_east_north","colorExt":"#d6d3cd"},{"id":"w_north_sala","x1":0,"y1":2.365,"x2":5.24,"y2":2.365,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#f3f2ef"},{"id":"w_alcove_return","x1":4.06,"y1":4.485,"x2":5.39,"y2":4.485,"thickness":0.15,"colorInt":"#9da1a4","colorExt":"#d6d3cd"},{"id":"w_sala_win_east","x1":4.135,"y1":4.41,"x2":4.135,"y2":6.68,"thickness":0.15,"colorInt":"#9da1a4","colorExt":"#d6d3cd"},{"id":"w_sala_south","x1":0.86,"y1":6.605,"x2":4.21,"y2":6.605,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#f3f2ef"},{"id":"w_corredor_east","x1":0.935,"y1":6.53,"x2":0.935,"y2":13.79,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#f3f2ef"},{"id":"w_corredor_south","x1":-0.15,"y1":13.435,"x2":1.01,"y2":13.435,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#d6d3cd"},{"id":"w_quarto_coz","x1":0.935,"y1":10.895,"x2":4.09,"y2":10.895,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#f3f2ef"},{"id":"w_quarto_coz_east","x1":4.015,"y1":6.53,"x2":4.015,"y2":13.79,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#d6d3cd"},{"id":"w_coz_south","x1":0.86,"y1":13.715,"x2":4.09,"y2":13.715,"thickness":0.15,"colorInt":"#f3f2ef","colorExt":"#d6d3cd"}],"openings":[{"id":"P1","kind":"door","subtype":"aluminum_grille","label":"P1 — Porta Entrada (Alumínio c/ Grade — Parede de encontro c/ J4)","wall":"alcove_return","orientation":"H","x":4.18,"y":4.41,"width":0.86,"height":2.1,"hingeAt":"west","swingDir":"inward_north"},{"id":"P2","kind":"door","subtype":"wood_white","label":"P2 — Porta Banheiro (Madeira Branca)","wall":"north_sala","orientation":"H","x":0.34,"y":2.29,"width":0.74,"height":2.1,"hingeAt":"west","swingDir":"inward_north"},{"id":"V1","kind":"archway","subtype":"open_threshold_black","label":"V1 — Vão Lavanderia (c/ Soleira Preta)","wall":"north_sala","orientation":"H","x":2.52,"y":2.29,"width":0.88,"height":2.15,"hasBlackThreshold":true},{"id":"V2","kind":"archway","subtype":"open_corridor","label":"V2 — Vão Corredor","wall":"sala_south","orientation":"H","x":0,"y":6.53,"width":0.86,"height":2.15},{"id":"P3","kind":"door","subtype":"wood_white","label":"P3 — Porta Quarto (Madeira Branca)","wall":"corredor_east","orientation":"V","x":0.86,"y":9.75,"width":0.85,"height":2.1,"hingeAt":"south","swingDir":"inward_east"},{"id":"V3","kind":"archway","subtype":"open_kitchen","label":"V3 — Vão Cozinha","wall":"corredor_east","orientation":"V","x":0.86,"y":12.37,"width":0.97,"height":2.15},{"id":"J1","kind":"window","subtype":"maxim_ar_4bay_pink","label":"J1 — Janela Lavanderia (4 módulos Maxim-Ar + película rosada)","wall":"lav_north","orientation":"H","x":2.12,"y":0.2,"width":3,"height":1.15,"sill":1.05},{"id":"J2","kind":"window","subtype":"basculante_3slat","label":"J2 — Basculante Banheiro Norte (3 folhas vidro fosco)","wall":"bath_north","orientation":"H","x":0.22,"y":0,"width":0.56,"height":0.58,"sill":1.72},{"id":"J3","kind":"window","subtype":"basculante_3slat_internal","label":"J3 — Basculante Interno Banheiro/Lavanderia (3 folhas)","wall":"bath_lav","orientation":"V","x":1.87,"y":1.02,"width":0.56,"height":0.58,"sill":1.62},{"id":"J4","kind":"window","subtype":"sliding_4panel_grille","label":"J4 — Janela Sala (4 folhas correr c/ grade)","wall":"sala_win_east","orientation":"V","x":4.06,"y":4.74,"width":1.46,"height":1,"sill":1.05},{"id":"J5","kind":"window","subtype":"veneziana_3panel","label":"J5 — Janela Quarto (Veneziana 3 folhas alumínio)","wall":"quarto_east","orientation":"V","x":3.94,"y":8,"width":1.5,"height":1,"sill":1.05}],"structural":[{"id":"viga_bath_nw","room":"banheiro","corner":"NW","x":0,"y":0,"desc":"Viga / mão-francesa inclinada no canto NO do Banheiro"},{"id":"viga_lav_ne","room":"lavanderia","corner":"NE","x":5.24,"y":0.2,"desc":"Viga / mão-francesa inclinada no canto NE da Lavanderia"}],"furniture":[{"id":"box_banheiro","room":"banheiro","name":"Box Vidro Verde","x":0.87,"y":0,"w":1,"d":0.9,"h":1.95,"measured":"1,00 × 0,75 m (livre)","category":"fixed"},{"id":"vaso_banheiro","room":"banheiro","name":"Vaso c/ Caixa Acoplada","x":0.24,"y":0.04,"w":0.4,"d":0.64,"h":0.78,"measured":"padrão","category":"fixed"},{"id":"gabinete_banheiro","room":"banheiro","name":"Gabinete + Cuba Apoio","x":1.45,"y":1.66,"w":0.42,"d":0.6,"h":0.85,"measured":"foto","category":"fixed"},{"id":"tanque","room":"lavanderia","name":"Tanque","x":2.04,"y":1.66,"w":0.42,"d":0.59,"h":0.88,"measured":"59 × 42 cm","category":"measured"},{"id":"maquina","room":"lavanderia","name":"Máquina Electrolux","x":2.1,"y":0.94,"w":0.685,"d":0.63,"h":0.85,"measured":"63 × 68,5 cm","category":"measured"},{"id":"eletro_embalado","room":"lavanderia","name":"Máquina/Eletro Embalado","x":4.2,"y":1.62,"w":0.65,"d":0.65,"h":0.96,"measured":"foto","category":"photo_only"},{"id":"guarda_roupa","room":"quarto","name":"Guarda-roupa 3 portas + 9 gav.","x":1.02,"y":6.72,"w":0.46,"d":1.78,"h":2.15,"measured":"1,78 × 0,46 m","category":"measured"},{"id":"comoda","room":"quarto","name":"Cômoda Madeira","x":1.02,"y":8.54,"w":0.45,"d":0.85,"h":0.72,"measured":"foto","category":"photo_only"},{"id":"pia_cozinha","room":"cozinha","name":"Pia Cozinha","x":3.39,"y":11.15,"w":0.55,"d":1.5,"h":0.88,"measured":"1,50 × 0,55 m","category":"measured"},{"id":"fogao","room":"cozinha","name":"Fogão","x":3.47,"y":12.76,"w":0.47,"d":0.74,"h":0.86,"measured":"74 × 47 cm","category":"measured"},{"id":"geladeira","room":"cozinha","name":"Geladeira","x":1.12,"y":11,"w":0.6,"d":0.66,"h":1.75,"measured":"60 × 66 cm","category":"measured"},{"id":"bancada","room":"cozinha","name":"Bancada","x":1.82,"y":11,"w":0.85,"d":0.6,"h":0.88,"measured":"85 × 60 cm","category":"measured"}],"electrical":[{"room":"banheiro","x":1.32,"y":2.28,"h":1.1,"type":"tomada","note":"Tomada ao lado da pia (parede sul)"},{"room":"banheiro","x":1.35,"y":0.01,"h":2.2,"type":"chuveiro","note":"Ponto chuveiro elétrico + registro"},{"room":"lavanderia","x":2.03,"y":1.48,"h":1.15,"type":"tomada","note":"Tomada máquina/tanque + canaleta"},{"room":"lavanderia","x":2.03,"y":0.78,"h":1.25,"type":"interruptor","note":"Interruptor parede oeste"},{"room":"lavanderia","x":5.23,"y":1.15,"h":1.2,"type":"tomada_dupla","note":"Dois pontos médios + tomada baixa c/ canaleta na parede leste"},{"room":"sala","x":1.35,"y":2.45,"h":1.15,"type":"interruptor","note":"Interruptor entre porta do banheiro e vão da lavanderia"},{"room":"sala","x":4.05,"y":6.22,"h":0.45,"type":"tomada","note":"Tomada baixa abaixo da janela + caixa passagem superior"},{"room":"sala","x":2.45,"y":6.52,"h":0.4,"type":"tomada_canaleta","note":"Canaleta branca horizontal TV/dados + tomada baixa parede sul"},{"room":"quarto","x":1.02,"y":9.52,"h":1.15,"type":"interruptor","note":"Interruptor ao lado da porta"},{"room":"quarto","x":1.75,"y":6.69,"h":0.45,"type":"tomada","note":"Tomada baixa parede norte"}]};
+window.CASITA_WALLS = [[-0.15,-0.15,0.15,13.66,"ext"],[0,-0.15,0.22,0.15,"ext"],[0.78,-0.15,1.24,0.15,"ext"],[1.87,0,0.15,1.02,"int"],[1.87,1.58,0.15,0.71,"int"],[2.02,0.05,0.1,0.15,"ext"],[5.12,0.05,0.27,0.15,"ext"],[5.24,0.2,0.15,4.36,"ext"],[0,2.29,0.34,0.15,"int"],[1.08,2.29,1.44,0.15,"int"],[3.4,2.29,1.84,0.15,"int"],[4.06,4.41,0.12,0.15,"ext"],[5.04,4.41,0.2,0.15,"ext"],[4.06,4.41,0.15,0.33,"ext"],[4.06,6.2,0.15,0.48,"ext"],[0.86,6.53,3.2,0.15,"int"],[0.86,6.68,0.15,3.07,"int"],[0.86,10.6,0.15,1.77,"int"],[0.86,13.34,0.15,0.45,"int"],[0,13.36,0.86,0.15,"ext"],[1.01,10.82,2.93,0.15,"int"],[3.94,6.68,0.15,1.32,"ext"],[3.94,9.5,0.15,4.29,"ext"],[1.01,13.64,2.93,0.15,"ext"]];
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
