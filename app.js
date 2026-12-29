@@ -1011,6 +1011,8 @@
     addBox(gWalls, matWhiteWall, 1.87, 0, 1.02, T, 1.62, 0.56); addBox(gWalls, matWhiteWall, 1.87, 2.20, 1.02, T, H - 2.20, 0.56);
     addBox(gWalls, matWhiteWall, 4.06, 0, 4.74, T, 1.05, 1.46); addBox(gWalls, matWhiteWall, 4.06, 2.05, 4.74, T, H - 2.05, 1.46);
     addBox(gWalls, matWhiteWall, 3.94, 0, 8.00, T, 1.05, 1.50); addBox(gWalls, matWhiteWall, 3.94, 2.05, 8.00, T, H - 2.05, 1.50);
+    // J6 Escritório window facing Corredor (X=0.86..1.01, Z=11.17..12.17, sill 1.05, h 1.00)
+    addBox(gWalls, matWhiteWall, 0.86, 0, 11.17, T, 1.05, 1.00); addBox(gWalls, matWhiteWall, 0.86, 2.05, 11.17, T, H - 2.05, 1.00);
 
     // Sala Gray Accent Walls (East wall X=5.24 is now SOLID GRAY; Y=4.41 return wall has P1 cutout!)
     const eps = 0.005;
@@ -1090,6 +1092,14 @@
       for (let j = 1; j < 10; j++) addBox(gWalls, matSteelDark, 3.98, 1.05 + j * 0.10, zs + 0.03, 0.012, 0.012, 0.42, false);
     });
     const j5g = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.92, 0.50), matGlass); j5g.position.set(4.015, 1.55, 8.75); gWalls.add(j5g);
+
+    // J6 Escritório 2-panel sliding aluminum window facing the Corredor!
+    addBox(gWalls, matAlum, 0.895, 1.05, 11.17, 0.08, 0.04, 1.00);
+    addBox(gWalls, matAlum, 0.895, 2.01, 11.17, 0.08, 0.04, 1.00);
+    addBox(gWalls, matAlum, 0.905, 1.05, 11.17, 0.06, 1.00, 0.035);
+    addBox(gWalls, matAlum, 0.905, 1.05, 11.655, 0.06, 1.00, 0.03);
+    addBox(gWalls, matAlum, 0.905, 1.05, 12.135, 0.06, 1.00, 0.035);
+    const j6g = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.92, 0.94), matGlass); j6g.position.set(0.935, 1.55, 11.67); gWalls.add(j6g);
 
     // P1 Aluminum Front Door — ON Y=4.41 (X=4.18..5.04) meeting window wall J4, opening into 1m exterior corridor!
     addBox(gWalls, matAlum, 4.18, 0, 4.45, 0.04, 2.10, 0.06);
