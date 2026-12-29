@@ -54,13 +54,14 @@
     { id: 'opt_tanque', name: 'Tanque Existente (59×42)', room: 'lavanderia_ext', cat: 'tanque', x: 4.78, y: 5.15, w: 0.42, d: 0.59, h: 0.88, color: '#f3f2ed', style: 'tanque' },
     { id: 'opt_maq', name: 'Máquina Electrolux (63×68,5)', room: 'lavanderia_ext', cat: 'eletro', x: 4.55, y: 5.82, w: 0.685, d: 0.63, h: 0.85, color: '#ece8da', style: 'washer' },
 
-    // SALA (Design de Interiores harmonizado c/ paredes cinza + piso bege + móveis existentes!):
-    { id: 'opt_rack', name: 'Painel Ripado + Rack TV 55" (canaleta)', room: 'sala', cat: 'rack', x: 1.65, y: 6.13, w: 2.10, d: 0.38, h: 0.55, color: '#9c7350', style: 'rack_ripado' },
-    { id: 'opt_sofa', name: 'Sofá 3L Retrátil Linho (2,15×0,92)', room: 'sala', cat: 'sofa', x: 1.62, y: 3.72, w: 2.15, d: 0.92, h: 0.86, color: '#847f78', style: 'sofa' },
-    { id: 'opt_tapete', name: 'Tapete Sala Off-White (2,20×1,60)', room: 'sala', cat: 'tapete', x: 1.58, y: 4.48, w: 2.20, d: 1.60, h: 0.015, color: '#e3ddd2', style: 'rug' },
-    { id: 'opt_mesa', name: 'Mesa Jantar 4L Madeira (1,15×0,75)', room: 'sala', cat: 'mesa', x: 3.72, y: 2.58, w: 1.15, d: 0.75, h: 0.76, color: '#9c7350', style: 'dining_table' },
-    { id: 'opt_arm_sala', name: 'Armarinho Branco (Foto Sala) + Espelho', room: 'sala', cat: 'armario', x: 0.03, y: 4.10, w: 0.36, d: 0.85, h: 0.75, color: '#f4f4f2', style: 'buffet_mirror' },
-    { id: 'opt_planta', name: 'Planta Decorativa (Vaso)', room: 'sala', cat: 'custom', x: 0.08, y: 5.50, w: 0.36, d: 0.36, h: 1.35, color: '#2f6f4e', style: 'plant' },
+    // SALA (Design de Interiores c/ MESA 6 LUGARES — Canto Alemão + Zero conflito com portas!):
+    { id: 'opt_mesa6', name: 'Mesa 6L + Canto Alemão (1,60×0,80)', room: 'sala', cat: 'mesa', x: 0.03, y: 3.25, w: 1.24, d: 1.60, h: 0.76, color: '#9c7350', style: 'dining_6_bench' },
+    { id: 'opt_arm_sala', name: 'Armarinho Branco (Foto Sala) + Espelho', room: 'sala', cat: 'armario', x: 1.32, y: 2.46, w: 0.85, d: 0.36, h: 0.75, color: '#f4f4f2', style: 'buffet_mirror_n' },
+    { id: 'opt_sapateira', name: 'Sapateira Hall + Ganchos (1,10×0,32)', room: 'hall', cat: 'armario', x: 4.08, y: 2.46, w: 1.10, d: 0.32, h: 0.50, color: '#7a5236', style: 'dresser' },
+    { id: 'opt_rack', name: 'Painel Ripado + Rack TV 55" (canaleta)', room: 'sala', cat: 'rack', x: 1.90, y: 6.13, w: 2.00, d: 0.38, h: 0.55, color: '#9c7350', style: 'rack_ripado' },
+    { id: 'opt_sofa', name: 'Sofá 3L Compacto Linho (1,98×0,88)', room: 'sala', cat: 'sofa', x: 1.96, y: 3.92, w: 1.98, d: 0.88, h: 0.86, color: '#847f78', style: 'sofa' },
+    { id: 'opt_tapete', name: 'Tapete Sala Off-White (2,00×1,45)', room: 'sala', cat: 'tapete', x: 1.92, y: 4.65, w: 2.00, d: 1.45, h: 0.015, color: '#e3ddd2', style: 'rug' },
+    { id: 'opt_planta', name: 'Planta Decorativa (Vaso)', room: 'sala', cat: 'custom', x: 0.08, y: 5.55, w: 0.36, d: 0.36, h: 1.35, color: '#2f6f4e', style: 'plant' },
 
     // QUARTO (Preservando 100% o Guarda-roupa + Cômoda marrom das fotos na parede Norte + Cama Queen!):
     { id: 'opt_gr', name: 'Guarda-roupa Existente (1,78×0,46)', room: 'quarto', cat: 'armario', x: 1.05, y: 6.70, w: 1.78, d: 0.46, h: 2.15, color: '#f4f4f2', style: 'wardrobe_h' },
@@ -76,9 +77,9 @@
 
   // Quick-Add Catalog Items
   const QUICK_CATALOG = [
-    { name: 'Sofá 3L Compacto', cat: 'sofa', room: 'sala', w: 2.10, d: 0.90, h: 0.86, color: '#5c6670', style: 'sofa' },
+    { name: 'Mesa 6L Canto Alemão', cat: 'mesa', room: 'sala', w: 1.24, d: 1.60, h: 0.76, color: '#9c7350', style: 'dining_6_bench' },
+    { name: 'Sofá 3L Compacto', cat: 'sofa', room: 'sala', w: 1.98, d: 0.88, h: 0.86, color: '#847f78', style: 'sofa' },
     { name: 'Rack + TV 55"', cat: 'rack', room: 'sala', w: 1.80, d: 0.38, h: 0.55, color: '#8d6748', style: 'rack_tv' },
-    { name: 'Mesa Jantar 4L', cat: 'mesa', room: 'sala', w: 1.15, d: 0.75, h: 0.76, color: '#9c7350', style: 'dining_table' },
     { name: 'Mesa Home Office', cat: 'mesa', room: 'cozinha', w: 1.50, d: 0.60, h: 0.76, color: '#a88463', style: 'office_double' },
     { name: 'Estante Livros', cat: 'armario', room: 'cozinha', w: 0.40, d: 1.20, h: 2.00, color: '#f4f4f2', style: 'bookshelf' },
     { name: 'Cama Queen', cat: 'cama', room: 'quarto', w: 1.98, d: 1.58, h: 0.56, color: '#e2e8f0', style: 'bed_e' },
@@ -104,7 +105,7 @@
 
   // Persist to localStorage & load from URL hash if shared!
   function saveLocal() {
-    try { localStorage.setItem('casita_studio_v4', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('casita_studio_v6', JSON.stringify(state)); } catch (e) {}
   }
   function loadInitialState() {
     // 1. Try URL hash (#layout=...)
@@ -120,9 +121,9 @@
         }
       } catch (e) {}
     }
-    // 2. Try localStorage (v4)
+    // 2. Try localStorage (v6)
     try {
-      const saved = localStorage.getItem('casita_studio_v4');
+      const saved = localStorage.getItem('casita_studio_v6');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -1270,6 +1271,33 @@
         // Existing white low Sala cabinet + Large designer wall mirror above it on the gray West wall!
         addBox(grp, matWoodWhite, x, 0, y, w, h, d);
         addBox(grp, matMirror, x - 0.01, 0.95, y - 0.20, 0.018, 1.20, d + 0.40, false);
+      } else if (style === 'buffet_mirror_n') {
+        // Existing white low Sala cabinet on North wall (between P2 & V1) + designer mirror above!
+        addBox(grp, matWoodWhite, x, 0, y, w, h, d);
+        addBox(grp, matMirror, x + 0.08, 0.95, y - 0.01, w - 0.16, 1.10, 0.018, false);
+      } else if (style === 'dining_6_bench') {
+        // 6-SEAT DINING SET ("Canto Alemão") — Upholstered bench flush on West wall (3 seats) + Oak table + 3 tucked chairs (3 seats)!
+        const matBench = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.85 });
+        const matChair = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.72 });
+        // Upholstered bench base, seat cushion & tall backrest flush against West wall
+        addBox(grp, matWoodOak, x, 0.00, y, 0.40, 0.42, d);
+        addBox(grp, matBench, x + 0.04, 0.42, y, 0.38, 0.06, d);
+        addBox(grp, matBench, x, 0.42, y, 0.09, 0.56, d);
+        // Oak dining table (0.80 x 1.60 m) centered next to bench
+        const tx = x + 0.34, tw = Math.min(0.80, w - 0.34);
+        addBox(grp, matMain, tx, h - 0.045, y + 0.02, tw, 0.045, d - 0.04);
+        [[0.06, 0.08], [tw - 0.10, 0.08], [0.06, d - 0.16], [tw - 0.10, d - 0.16]].forEach(([lx, lz]) => {
+          addBox(grp, matSteelDark, tx + lx, 0, y + lz, 0.045, h - 0.045, 0.045);
+        });
+        // 3 tucked dining chairs on the East side (facing West toward the bench!)
+        [0.14, 0.62, 1.10].forEach(cz => {
+          addBox(grp, matChair, tx + tw - 0.14, 0.43, y + cz, 0.38, 0.05, 0.38);
+          addBox(grp, matChair, tx + tw + 0.19, 0.43, y + cz, 0.05, 0.44, 0.38);
+          addBox(grp, matSteelDark, tx + tw - 0.12, 0, y + cz + 0.02, 0.03, 0.43, 0.03);
+          addBox(grp, matSteelDark, tx + tw + 0.18, 0, y + cz + 0.02, 0.03, 0.43, 0.03);
+          addBox(grp, matSteelDark, tx + tw - 0.12, 0, y + cz + 0.33, 0.03, 0.43, 0.03);
+          addBox(grp, matSteelDark, tx + tw + 0.18, 0, y + cz + 0.33, 0.03, 0.43, 0.03);
+        });
       } else if (style === 'plant') {
         const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.34, 16), matWoodOak);
         pot.position.set(x + w / 2, 0.17, y + d / 2); grp.add(pot);
@@ -1391,7 +1419,7 @@
       { name: 'Maquete Geral (Isométrica)', tag: 'Geral', pos: [14.2, 13.8, 10.8], target: [0.1, -0.3, 0.2], desc: 'Vista panorâmica 3D da Casita elevada sobre a Garagem, com escada de acesso até a Nova Lavanderia, corredor 60 cm com grade, Nova Cozinha e Escritório.' },
       { name: 'Planta 3D (Topo)', tag: 'Topo', pos: [0, 18.8, 0.3], target: [0, 0, 0], desc: 'Vista superior em 3D para conferir circulação, porta P1 no encontro com a janela e distribuição dos ambientes.' },
       { name: 'Garagem (Térreo) + Escada', tag: 'Garagem', pos: [10.5, -0.2, -5.5], target: [0.5, -1.2, -1.5], desc: 'Pavimento térreo com garagem sob toda a casa, portão frontal, pilares estruturais e escada lateral subindo até a Nova Lavanderia.' },
-      { name: 'Sala — Porta P1, Janela e Sofá', tag: 'Sala', pos: [0.55 - CX, 1.55, 4.75 - CZ], target: [4.5 - CX, 1.15, 4.65 - CZ], desc: 'Porta P1 na parede que encontra a janela J4 abrindo para o corredor da Nova Lavanderia, mesa de jantar colada na Nova Cozinha e TV na canaleta.' },
+      { name: 'Sala — Mesa 6L + Sofá + TV', tag: 'Sala', pos: [4.70 - CX, 2.35, 3.15 - CZ], target: [1.55 - CX, 0.80, 4.75 - CZ], desc: 'Mesa de jantar para 6 pessoas com Canto Alemão encostado na parede cinza oeste (sem bloquear banheiro nem corredor!), Sofá 3L compacto, TV 55" na canaleta sul e sapateira no hall.' },
       { name: 'Nova Lavanderia + Grade 60cm + Escada', tag: 'Lavanderia', pos: [8.40 - CX, 3.85, 9.20 - CZ], target: [4.65 - CX, -0.30, 7.60 - CZ], desc: 'Lavanderia (>1 m) com Electrolux e Tanque, corredor lateral de 60 cm com grade metálica e escada descendo até a garagem.' },
       { name: 'Nova Cozinha (Pia Mármore + Suggar)', tag: 'Cozinha', pos: [4.45 - CX, 1.55, 1.95 - CZ], target: [2.25 - CX, 1.10, 1.05 - CZ], desc: 'Pia de mármore em toda a parede divisa c/ banheiro (2,09×0,60 m), Cuba Gourmet 72 cm, Fogão na ponta norte + Suggar de parede (1,58 m), Geladeira e Bancada na parede leste.' },
       { name: 'Banheiro (Box + Pia + Vaso)', tag: 'Banheiro', pos: [0.65 - CX, 1.45, 2.1 - CZ], target: [1.05 - CX, 1.15, 0.55 - CZ], desc: 'Azulejo 25×25 com faixa decorativa a 1,55 m, viga inclinada NO, box vidro verde e cuba.' },
