@@ -958,9 +958,9 @@
       const sh = (s + 1) * 0.18;
       addBox(gWalls, matConcrete, 4.71, 0, 6.76 + s * 0.28, 0.85, sh, 0.28);
     }
-    // Handrail sloped North -> South matching stair ascent!
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.04, 4.25), matGrille);
-    rail.position.set(4.76, 2.15, 8.75); rail.rotation.x = -0.56; gWalls.add(rail);
+    // Handrail aligned cleanly along the 14 steps (North -> South ascent!)
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.04, 4.05), matGrille);
+    rail.position.set(4.76, 1.95, 8.72); rail.rotation.x = -0.57; gWalls.add(rail);
 
     addBox(gWalls, matWhiteWall, 4.18, 2.10, 4.41, 0.86, H - 2.10, T); // P1 header on Y=4.41
     addBox(gWalls, matWhiteWall, 0.34, 2.10, 2.29, 0.74, H - 2.10, T);
